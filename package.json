@@ -1,0 +1,7 @@
+{
+  "name": "longline",
+  "private": true,
+  "type": "module",
+  "scripts": { "build": "node build.mjs" },
+  "devDependencies": { "@fontsource/barlow": "5.2.5", "@fontsource/barlow-condensed": "5.2.5", "esbuild": "0.25.9", "three": "0.180.0" }
+}
