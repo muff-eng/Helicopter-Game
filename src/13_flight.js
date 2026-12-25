@@ -25,16 +25,17 @@ class Heli {
   step(h, inp) {
     const ac = this.ac, pf = this.pf, p = this.p, v = this.v, w = this.w, q = this.q, asst = settings.assist !== 'manual'; const c = ac.cond, t = U.time.value;
     // engines
-    const has = this.eng && ac.fuel > 0; const spool = has ? .16 * lerp(.6, 1, c.engine / 100) : -.05 - this.coll * .16 + clamp(-v.y * .02, 0, .14); this.rpm = clamp(this.rpm + spool * h * (has && this.rpm > .97 ? (1 - this.rpm) * 30 : 1), 0, 1);
+    const has = this.eng && ac.fuel > 0; const spool = has ? .16 * lerp(.6, 1, c.engine / 100) : -.05 - this.coll * .16 + clamp(-v.y * .02, 0, .3); this.rpm = clamp(this.rpm + spool * h * (has && this.rpm > .97 ? (1 - this.rpm) * 30 : 1), 0, 1);
     this.mass = pf.empty + pf.crew + ac.fuel + (ac.cabinKg || 0); const m = this.mass, up = this.dir(0, 1, 0, _a), wind = Weather.wind(p, t, _b); const va = _c.copy(v).sub(wind), vl = _d.copy(va).applyQuaternion(_q.copy(q).invert()); const vh = hyp(vl.x, vl.z); this.ias = -vl.z; this.agl = p.y - this.cg - Col.floor(p.x, p.z, p.y);
     const rho = 1 - Math.max(0, p.y) / pf.hotK, Tm = pf.tmax * rho * pf.eff * this.rpm * this.rpm, vk = vh / pf.vne; let ind = 1 - .34 * sstep(5, 30, vh); ind *= 1 - .17 * Math.exp(-Math.max(0, this.agl) / (pf.R * .55)); const par = .34 * vk * vk * vk, clb = clamp(v.y * .017, -.16, .35);
     // vortex ring state: fast vertical descent at low airspeed
-    const vrs = sstep(-6.2, -9.5, v.y) * sstep(11, 5, vh) * (this.agl > 6 ? 1 : 0); this.vrs = vrs;
+    const vrs = sstep(-6.2, -9.5, v.y) * sstep(11, 5, vh) * (this.agl > 6 && has ? 1 : 0); this.vrs = vrs;
     // ---- collective ----
     _eu.setFromQuaternion(q, 'YXZ'); let pitch = _eu.x, roll = _eu.z; const lim = pf.trqLim, onG = this.contact >= 2;
     if (asst) {
       let vs = this.cIn > 0 ? this.cIn * pf.climb : this.cIn * 7.5; if (this.cIn < 0) { const lo = this.load ? Math.min(this.agl, this.lo ?? 9) : this.agl; vs = Math.max(vs, lo < 3 ? -1.2 : lo < 16 ? -1.8 - (lo - 3) * .24 : vh < 13 ? -5 : -8.5); } if (this.hold && this.cIn !== 0) this.hold.y = p.y; if (this.hold && this.cIn === 0 && !onG) vs = clamp((this.hold.y - p.y) * .7, -3, 3); else if (this.cIn === 0 && !onG && Math.abs(v.y) < .35 && this.agl > 2) { if (this.altH === undefined) this.altH = p.y; vs = clamp((this.altH - p.y) * .6, -1, 1); } else this.altH = undefined;
-      let cT; if (onG && this.cIn <= 0) cT = 0; else { const az = clamp((vs - v.y) * 1.7, -5.5, 4.5), Td = (m * (GRAV + az) - this.tenV.y) / Math.max(.6, up.y); cT = Tm > 100 ? (Td * ind / Tm + par + clb) : 0; if (onG) cT = Math.min(cT, this.coll + .4); } const top = this.cIn > .5 && v.y < .8 ? lim : 1; this.coll = approach(this.coll, clamp(cT, 0, top), (onG ? .5 : 1.6) * h);
+      const dead = !has && !onG; if (dead && this.agl < 22) vs = -Math.max(1.2, this.agl * .5); // unpowered: govern rotor speed, then flare
+      let cT; if (onG && this.cIn <= 0) cT = 0; else { const az = clamp((vs - v.y) * 1.7, -5.5, 4.5), Td = (m * (GRAV + az) - this.tenV.y) / Math.max(.6, up.y); cT = Tm > 100 ? (Td * ind / Tm + par + clb) : 0; if (onG) cT = Math.min(cT, this.coll + .4); } if (dead && this.agl >= 22) cT = Math.min(cT, clamp(.4 + (this.rpm - .94) * 8, 0, .9)); const top = this.cIn > .5 && v.y < .8 ? lim : 1; this.coll = approach(this.coll, clamp(cT, 0, top), (onG ? .5 : 1.6) * h);
     } else this.coll = clamp(this.coll + this.cIn * .32 * h, 0, lim);
     this.trq = this.rpm > .2 ? this.coll : 0; let Th = Math.max(0, Tm * (this.coll - par - clb) / ind); Th *= 1 - .42 * vrs; if (!has) Th *= .95;
     // ---- forces ----

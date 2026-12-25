@@ -168,7 +168,8 @@ const World = {
       B[k] = g * 255; B[k + 1] = sat((this.hAt(x, z) + 12) / 24) * 255; B[k + 2] = KK[k / 4]; B[k + 3] = 255;
     }
     const mk = (d, n) => { const t = new T.DataTexture(d, n, n, T.RGBAFormat); t.magFilter = T.LinearFilter; t.minFilter = T.LinearMipmapLinearFilter; t.generateMipmaps = true; t.anisotropy = 8; t.needsUpdate = true; return t; };
-    this.A = A; this.AN = N; this.ctlA = mk(A, N); this.ctlB = mk(B, M);
+    this.A = A; this.AN = N; this.B = B; this.BN = M; this.ctlA = mk(A, N); this.ctlB = mk(B, M);
   },
+  gravel(x, z) { const N = this.BN, i = clamp((x + WH) / (WH * 2) * N | 0, 0, N - 1), j = clamp((z + WH) / (WH * 2) * N | 0, 0, N - 1); return this.B[(j * N + i) * 4] / 255; },
   ctl(x, z, ch) { const N = this.AN, i = clamp((x + WH) / (WH * 2) * N | 0, 0, N - 1), j = clamp((z + WH) / (WH * 2) * N | 0, 0, N - 1); return this.A[(j * N + i) * 4 + ch] / 255; }
 };
