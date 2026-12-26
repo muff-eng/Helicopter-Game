@@ -43,7 +43,7 @@ The Osprey's nacelles tilt by themselves: it hovers like a helicopter and turns 
 
 Plug the stick in, press any button on it, then open **Flight stick** from the main or pause menu. Separate sticks, throttles and pedals work together. The game guesses a layout; **Guided setup** asks you to move each control and press a few buttons. Every axis and button can be set by hand, reversed or cleared, with a dead zone and response curve.
 
-In assisted flight the middle of the throttle holds height, forward climbs and back descends. In manual flight the throttle is the collective and takes over once it matches the current setting. In the gunner seat the stick aims the gun. Gamepads need no setup.
+In assisted flight the middle of the throttle holds height, forward climbs and back descends. In manual flight the throttle is the collective and takes over once it matches the current setting. In the gunner seat the stick aims the gun. The keyboard keeps working with a stick connected: a held key overrides the stick on that axis, and a collective key or hover hold takes over from the throttle until you move the lever again. Gamepads need no setup.
 
 ## Gunner seat
 
