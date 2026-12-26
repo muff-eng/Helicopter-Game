@@ -3,6 +3,7 @@ const FLY = { // how the pilot flies each weapon: side = broadside circle, face 
   door: ['side', 280, 95, 26], tw14: ['side', 300, 95, 27], dual20: ['side', 290, 95, 26], c46: ['side', 380, 120, 26], mgun: ['side', 240, 85, 24], ramp: ['tail', 260, 85, 11], how1: ['tail', 620, 150, 9],
   gat: ['face', 420, 90, 12], rocket: ['face', 520, 100, 12], hell: ['face', 950, 130, 14], how: ['face', 650, 150, 9], tag: ['ring', 700, 170, 28], loit: ['ring', 800, 170, 28], bomb: ['run', 60, 150, 28], b250: ['run', 60, 150, 28], b500: ['run', 60, 190, 28], torp: ['run', 40, 45, 24],
   m762: ['side', 230, 80, 25], p7: ['face', 400, 80, 14], p12: ['face', 420, 85, 14], p14: ['face', 430, 85, 14], p20: ['face', 440, 85, 14], mine: ['run', 50, 34, 24], line: ['face', 150, 42, 7], chin: ['face', 620, 120, 14], c50: ['face', 760, 130, 14], inc30: ['face', 560, 115, 14], c27: ['face', 560, 115, 14], x14: ['face', 560, 115, 14], mav: ['face', 1100, 150, 14],
+  p16: ['face', 430, 85, 14], p30: ['face', 520, 95, 14], n14: ['face', 480, 90, 14],
   rgat: ['tail', 280, 90, 11], s27: ['side', 420, 140, 27], h105: ['side', 500, 155, 28], h155: ['face', 900, 95, 11], vls: ['ring', 900, 170, 28]
 };
 const SIGHT = [-2.5, 2.5, -1.5, .5];
@@ -19,7 +20,7 @@ const Gunner = {
   hide(h, v) { if (h) for (const k of ['gunner', 'gunL', 'gunR', 'gun27']) if (h.model[k]) h.model[k].visible = !!v; },
   lim(g) { return GUNMESH[g] ? GUNS[g].arc : SIGHT; },
   // eye position in the world for the current gun
-  eye(h, g, d) { if (h.model.chin) return h.world(V3(0, .95 - h.cg, h.model.dims.nose - .4)); if (GUNMESH[g]) { const p = Weapons.gz(h, g, this.sd), hw = GUNS[g].how, E = GUNS[g].eye, u = h.dir(0, 1, 0, V3()); return p.addScaledVector(d, E ? E[0] : hw ? -.5 : -.95).addScaledVector(u, E ? E[1] : hw ? .66 : .44); } const m = h.model; return h.world(V3(0, .2 - h.cg, (m.dims ? m.dims.nose : -5) + .4)); },
+  eye(h, g, d) { if (h.model.chin) return h.world(V3(0, .95 - h.cg, h.model.dims.nose - .4)); if (GUNMESH[g]) { if (g === 'n14') return h.world(V3(0, 1.62 - h.cg, h.model.dims.nose - .25)); const p = Weapons.gz(h, g, this.sd), hw = GUNS[g].how, E = GUNS[g].eye, u = h.dir(0, 1, 0, V3()); return p.addScaledVector(d, E ? E[0] : hw ? -.5 : -.95).addScaledVector(u, E ? E[1] : hw ? .66 : .44); } const m = h.model; return h.world(V3(0, .2 - h.cg, (m.dims ? m.dims.nose : -5) + .4)); },
   look(dt, h, g) {
     const L = this.lim(g), s = .0022 * settings.sens * this.fov / 62, inv = settings.invert ? -1 : 1, mv = Keys.mx || Keys.my; if (mv && Game.cam === 4) this.auto = 0; if (Keys.wheel) this.fov = clamp(this.fov * (1 + Keys.wheel * .0012), 11, 62);
     if (this.auto) { const t = this.tg ? Weapons.at(this.tg) : this.hot ? this.c.clone() : null, out = t && FLY[g][0] === 'tail' && !Weapons.fit(L, ...Weapons.ang(h, t.clone().sub(h.p)), .2)[2]; if (t && !out) this.pt.lerp(t, 1 - Math.exp(-dt * 6)); else this.pt.copy(h.p).addScaledVector(Weapons.vec(h, clamp(GUNMESH[g] ? (L.mir ? this.sd * (FLY[g][0] === 'tail' ? 2.95 : 1.5) : (L[0] + L[1]) / 2) : 0, -PI, PI), -.28), 300); }

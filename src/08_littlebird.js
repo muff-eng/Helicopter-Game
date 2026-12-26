@@ -1,15 +1,4 @@
 // MH-6 Little Bird: benches, door gunners, attack stores and the engineer suite
-const POD_G = M(0x2a2d2b, .55, .35);
-// slim gunpods for the Little Bird. k: 7 = 7.62 mm, 12 = 12.7 mm gatling, 14 = twin 14.5 mm, 20 = 20 mm
-function gunPod(b, x, y, z, k) {
-  b.push(x, y, z); const r = k > 12 ? .17 : .15; b.lathe([[.001, -.62], [r * .55, -.6], [r * .9, -.48], [r, -.3], [r, .55], [r * .7, .85], [.001, .92]], MAT.odD, { rx: PI / 2, s: 18 }); b.box(0, r - .02, .05, .08, .16, .6, MAT.dsteel); for (const q of [-.2, .35]) b.cyl(0, 0, q, r + .006, .03, MAT.steel, { rx: -PI / 2, s: 18, open: 1 });
-  if (k === 7) gunRotary(b, { n: 6, R: .036, r: .0115, z0: -.52, z1: -1.06, cl: [.3, .94] }); else if (k === 12) gunRotary(b, { n: 5, R: .055, r: .018, z0: -.52, z1: -1.36, cl: [.3, .95] });
-  else if (k === 14) for (const q of [-1, 1]) gunBarrel(b, { x: q * .065, z0: -.5, z1: -1.52, r: .022, jk: .36, mz: 'cone' });
-  else gunBarrel(b, { z0: -.5, z1: -1.74, r: .03, jk: .4, fl: 2 });
-  zt(b, 0, 0, -.45, -.56, r * .92, WGUN2, { s: 18, r2: r * .62 }); lugs(b, r, .55, .05); around(3, (c, s, a) => b.box(c * r * .98, s * r * .98, .2, .012, .1, .2, BORE, { rz: a, c: 1 }), .5); b.box(0, 0, .5, r * 2.02, .012, .1, WEDGE);
-  b.pop();
-}
-// one guided missile on its rail: body, seeker, fins
 function mineDisc(b, x, y, z, rx = 0) { b.cyl(x, y, z, .165, .1, MAT.odD, { s: 18, rx }); b.push(x, y, z, 0, rx); b.cyl(0, .1, 0, .09, .025, MAT.orange, { s: 14 }); b.pop(); }
 const MH6 = {
   id: 'mh6', cgY: 1.16, wl: 1.02, emb: [3.05, 1.55, .32], skin: { W: 4096, H: 2048, S0: 2.2, fS: 1.25, reg: { L: { x0: 0, x1: 2880, y0: 0, y1: 684, a0: -.2, a1: 7.9, b0: .35, b1: 3 }, R: { x0: 0, x1: 2880, y0: 684, y1: 1368, a0: -.2, a1: 7.9, b0: .35, b1: 3 }, T: { x0: 0, x1: 2880, y0: 1368, y1: 1708, a0: -.2, a1: 7.9, b0: -.9, b1: .9 }, B: { x0: 0, x1: 2880, y0: 1708, y1: 2048, a0: -.2, a1: 7.9, b0: -.9, b1: .9 }, F: { x0: 2900, x1: 4096, y0: 0, y1: 1300, a0: -.85, a1: .85, b0: .4, b1: 2.3 } } },
@@ -58,18 +47,17 @@ const MH6 = {
       if (bench || cfg === 'jpod' || cfg === 'mines') for (const q of [-1, 1]) { B.box(q * .98, .62, z(2.05), .34, .05, 1.75, M(0x26292a, .8), { bv: .02 }); B.box(q * .82, .67, z(2.05), .03, .05, 1.75, MAT.steel); for (const s of [1.35, 2.75]) { B.pipe([q * .68, .52, z(s)], [q * 1.1, .62, z(s)], .022, MAT.steel, { s: 8 }); B.pipe([q * .66, .82, z(s)], [q * .86, .66, z(s)], .018, MAT.steel, { s: 8 }); } }
       m.cabin = { x: 0, y: .68, z: z(2.05), w: 1, l: 1.6 }; m.cabinGrp = new T.Group(); m.cabinGrp.position.set(0, .68, 0); m.body.add(m.cabinGrp); m.seats = []; for (let i = 0; i < 6; i++) { const q = i % 2 ? 1 : -1; m.seats.push([q * .92, .05, z(1.42 + (i >> 1) * .6), -q * PI / 2]); }
       // ---- armament ----
-      m.stores = {}; const X = 1.32, Y = .92, wz = 2.25; if (cfg === 'gunners') {
+      m.stores = {}; const X = cfg === 'mclc' ? 1.64 : 1.32, Y = .92, wz = 2.25; if (cfg === 'gunners') {
         for (const q of [-1, 1]) { const g = new T.Group(); g.position.set(q * 1.2, 1.16, z(1.72)); g.rotation.y = -q * PI / 2; g.add(mkMesh(minigun)); m.body.add(g); m[q < 0 ? 'mg7L' : 'mg7R'] = g; B.pipe([q * 1.08, .66, z(1.72)], [q * 1.2, 1.08, z(1.72)], .028, MAT.dsteel); I.box(q * .42, FL, z(2.55), .3, .26, .4, MAT.odD, { bv: .02 }); const gn = mkMesh(b => { b.push(q * .74, .72, z(1.76), -q * PI / 2, 0, 0, .95); human(b, { helm: M(0x3c4033, .5) }); b.pop(); }); m.body.add(gn); m[q < 0 ? 'gunL' : 'gunR'] = gn; }
       } else if (!bench) {
         // weapon beam across the cabin floor
-        B.box(0, .56, z(wz), 1.5, .1, .24, ODd, { bv: .03 }); for (const q of [-1, 1]) { B.pipe([q * .7, .62, z(wz)], [q * X, 1.1, z(wz)], .045, MAT.dsteel, { s: 10 }); B.pipe([q * .68, 1.34, z(wz)], [q * X, 1.14, z(wz)], .03, MAT.dsteel, { s: 8 }); B.box(q * X, 1.06, z(wz), .12, .12, .5, MAT.dsteel, { bv: .02 }); }
-        const k = { pod20: 20, pod14: 14, pod12: 12 }[cfg] || 7; if (cfg === 'ahrock') for (const q of [-1, 1]) pod14(B, q * X, .86, z(wz)); else if (cfg === 'ahhell') { m.stores.hell = []; for (const q of [-1, 1]) { B.box(q * X, .9, z(wz), .32, .1, 1.15, MAT.dsteel, { bv: .02 }); } for (const j of [1, -1]) for (const q of [-1, 1]) { const g = mkMesh(b => agm(b, 0, 0, 0)); g.position.set(q * (X + j * .12), .8, z(wz)); m.body.add(g); m.stores.hell.push(g); } } else for (const q of [-1, 1]) { if (cfg === 'jpod' && q < 0) continue; gunPod(B, q * X, .88, z(wz), k); }
+        B.box(0, .56, z(wz), 1.5, .1, .24, ODd, { bv: .03 }); for (const q of [-1, 1]) { B.pipe([q * .7, .84, z(wz)], [q * (X - .1), 1.1, z(wz)], .045, MAT.dsteel, { s: 10 }); B.pipe([q * .68, 1.34, z(wz)], [q * X, 1.14, z(wz)], .03, MAT.dsteel, { s: 8 }); B.box(q * X, 1.06, z(wz), .12, .12, .5, MAT.dsteel, { bv: .02 }); } hang(m, B, ac, [[-X, 1.08, z(wz)], [X, 1.08, z(wz)]]);
         if (cfg === 'mines') { m.stores.mine = []; for (const q of [-1, 1]) { B.box(q * .98, .5, z(2.05), .4, .05, 1.0, MAT.hazard, { bv: .01 }); for (const s of [1.56, 2.0, 2.44]) B.box(q * .98, .32, z(s) + .05, .38, .2, .02, MAT.dsteel); } for (let i = 0; i < 8; i++) { const q = i % 2 ? 1 : -1, j = i >> 1, g = mkMesh(b => mineDisc(b, 0, 0, 0)); g.position.set(q * .98, j > 1 ? .34 : .47 - .02, z(1.82 + (j % 2) * .44)); g.position.y = j > 1 ? .3 : .42; m.body.add(g); m.stores.mine.unshift(g); } }
         if (cfg === 'jpod') { B.lathe([[.001, -.95], [.1, -.88], [.17, -.66], [.18, .55], [.1, .85], [.001, .9]], NWHITE_, { x: -X, y: .88, z: z(wz), rx: PI / 2, s: 20 }); for (let i = 0; i < 3; i++) for (const c of [-1, 1]) B.pipe([-X, .88, z(wz) - .45 + i * .42], [-X + c * .3, .6, z(wz) - .45 + i * .42], .012, MAT.gun, { s: 6 }); B.box(-X, 1.02, z(wz), .08, .1, .5, MAT.dsteel); B.cyl(-X, .88, z(wz) + .1, .183, .06, MAT.orange, { rx: -PI / 2, s: 20, open: 1 }); I.box(-.25, FL, z(2.45), .5, .7, .5, M(0x2c3033, .7), { bv: .03 }); I.box(-.25, FL + .4, z(2.18), .4, .24, .02, M(0x2f7a5c, .3, 0, 0, 1.3)); }
         if (cfg === 'mclc') { m.stores.line = []; for (const q of [-1, 1]) { B.box(q * .98, .5, z(2.05), .42, .42, 1.1, MAT.odD, { bv: .03 }); B.box(q * .98, .52, z(1.49), .34, .36, .03, MAT.hazard); for (let i = 0; i < 4; i++) B.box(q * 1.2, .56 + i * .085, z(2.05), .02, .04, .9, MAT.woodD); } for (const [x, y] of [[-.98, .74], [.98, .74], [-.98, .6]]) { const g = mkMesh(b => { missile(b, 0, 0, 0, .055, .95, { col: 0xd9d8d2, sk: 0, band: MAT.orange, fin: 1.1 }); }); g.position.set(x, y, z(1.56)); m.body.add(g); m.stores.line.unshift(g); } }
         I.box(.0, FL, z(2.55), .9, .5, .5, MAT.odD, { bv: .04 });
       }
-      const pair = (n, x, y, s) => { m.muzzles[n + 'L'] = V3(-x, y, z(s)); m.muzzles[n + 'R'] = V3(x, y, z(s)); }; pair('m762', 1.2, 1.18, 1.72); pair('rock', X, .86, wz - .8); pair('hell', X, .8, wz - .7); pair('mine', .98, .3, 2.05); pair('line', .98, .72, 1.3); for (const k of ['p7', 'p12', 'p14', 'p20']) pair(k, X, .88, wz - 1.1); if (cfg === 'jpod') m.muzzles.p7L = m.muzzles.p7R;
+      const pair = (n, x, y, s) => { m.muzzles[n + 'L'] = V3(-x, y, z(s)); m.muzzles[n + 'R'] = V3(x, y, z(s)); }; pair('m762', 1.2, 1.18, 1.72); pair('mine', .98, .3, 2.05); pair('line', .98, .72, 1.3);
     });
   }
 };

@@ -38,6 +38,10 @@ You start with a worn UH-60 that can only carry cargo on the hook. Take contract
 | MH-6 Upgrade I, AH conversion | 50 | 25 | 2,200 lb | 3,100 lb | 4 |
 | MH-6 Upgrade II, special ops | 50 | 25 | 1,870 lb | 3,100 lb | 6 |
 | MH-6 Upgrade III, offensive utility | 50 | 25 | 1,870 lb | 3,100 lb | 10 |
+| OH-58 Kiowa | 60 | 40 | 3,829 lb | 3,000 lb | 2 |
+| OH-58 Upgrade I, Charlie | 70 | 40 | 3,829 lb | 3,550 lb | 3 |
+| OH-58 Upgrade II, Warrior | 70 | 40 | 4,329 lb | 3,550 lb | 6 |
+| OH-58 Upgrade III, EX | 70 | 60 | 5,329 lb | 4,750 lb | 10 |
 | AH-64 Apache | 100 | 250 | 23,000 lb | 11,000 lb | 10 |
 | AH-64 Upgrade I, Guardian | 100 | 300 | 23,000 lb | 11,000 lb | 10 |
 | AH-64 Upgrade II, Crimson | 200 | 300 | 29,000 lb | 11,000 lb | 10 |
@@ -83,11 +87,15 @@ With a weapon aboard, `Y` puts you on the gun while an AI pilot flies. It takes 
 
 `Z` selects, left click or `K` fires. Look at a target: the sight settles on it when it is inside the weapon's arc. Bombs show where they will land.
 
-The Seahawk has four wing mounts. Each one is empty, carries 4 Hellfires, or carries a Maverick (one Maverick per side), picked on the **Fit** page. Its fits add a bay machine gun, a 46 mm cannon whose rounds follow a locked target, 20 loitering munitions that pick their own targets, or torpedoes. The EWAR fit swaps the hook and cabin for a radome, a target designator and a jammer. The submarine hunter fit swaps them for a dipping sonar and 25 sonobuoys.
+Every aircraft with hardpoints has its own list of stores, and each mount is picked separately on the **Fit** page, so the two sides never have to match. The support rating drops when a side carries no weapon. Every gun kicks: the mount slides back, the view jumps and the airframe takes the push, more for bigger calibers.
+
+The Seahawk has four wing mounts, set to 4 Hellfires each at the start. Its fits add a bay machine gun, a 46 mm cannon whose rounds follow a locked target, 20 loitering munitions that pick their own targets, or torpedoes. The EWAR fit swaps the hook and cabin for a radome, a target designator and a jammer. The submarine hunter fit swaps them for a dipping sonar and 25 sonobuoys.
 
 The Osprey starts with a twin 14.5 mm door gun on the left that takes a third of the bay. Upgrade II adds a rack of 12 Hellfires in the bay, 20 mm cannons on both sides, or a 105 mm howitzer firing out of the ramp with 24 rounds, or 40 with the external racks. Upgrade III adds a tail radar with gunpods, torpedoes with sonobuoys, or gunpods with 250 lb bombs, and keeps the whole bay and the hook.
 
 The Little Bird carries either people or weapons, never cargo. It starts with 7.62 mm gunners on both sides, or six infantry on the outside benches. Upgrade I adds two pods of 14 rockets, two Hellfires a side, and 20 mm, twin 14.5 mm, 12.7 mm or 7.62 mm gunpods. Upgrade II makes it quieter, so hostiles notice it later and hit it less. Upgrade III adds a mine setter with 8 mines, a radar jammer pod, and lines that blast a lane through a minefield, each with 7.62 mm gunpods.
+
+The Kiowa has a pylon on each side for a 7.62 mm, three-barrel 16.2 mm (320 RPM) or 20 mm gun pod, 7 rockets, one Hellfire, or a supply container for the pylon supply contracts. Upgrade I adds a sling hook. Upgrade II adds pairs of Hellfires, a Maverick, 30 mm pods and a twin 14.5 mm nose gun that swings 10 degrees each way. Upgrade III stretches the airframe, adds two outer pylons and two seats, or a 25 mm belly turret in place of the seats. The turret finds its own targets, fires 30 rounds, folds into the bay to reload and comes back out. `U` tells it to hold fire.
 
 The Apache has a chin gun that follows your view and four hardpoints. Pick 4 Hellfires, a 32-rocket pod or 2 Mavericks for each one on the **Fit** page. Upgrade I puts a radar on the mast that finds hidden vehicles and high aircraft, and gives the 30 mm rounds fins that follow a locked target. Upgrade II adds four more chin guns: 50 mm semi-automatic (120 RPM), 30 mm incendiary, 27 mm (1,870 RPM) and twin 14.5 mm (400 RPM). Upgrade III swaps both engines for one jet, which pushes whenever you fly nose down or hold a cruise.
 

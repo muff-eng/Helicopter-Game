@@ -15,8 +15,8 @@ const VBay = {
   },
   loc(h, L) { return L.p.clone().sub(h.p).applyQuaternion(_q.copy(h.q).invert()); },
   start(h, L, dir) {
-    const out = this.FOOT + this.half(L) + 1.4, W = [], w2 = VBAY[L.type] === 2; if (dir > 0) { const a = this.loc(h, L); L.held = h; L.sleep = false; L.rig.visible = false; L.pl?.removeFromParent(); if (a.z < out - 1.5) { const s = a.x < 0 ? -1 : 1, X = 3.4 + L.s[0] / 2 + 1.2; if (Math.abs(a.x) < X || a.z < -4) W.push([s * Math.max(X, Math.min(Math.abs(a.x), 16)), Math.min(a.z, 4)]); W.push([s * X, Math.max(a.z, 5)]); } W.push([0, out]); }
-    else { const q = L.q0, d = q && Game.drop(q); W.push([0, out]); if (d && !w2 && hyp(d.x - h.p.x, d.z - h.p.z) < 95) { const b = V3(d.x, h.p.y, d.z).sub(h.p).applyQuaternion(_q.copy(h.q).invert()), X = 3.4 + L.s[0] / 2 + 1.2; if (b.z < out - 1 && Math.abs(b.x) < X + 6) { const s = b.x < 0 ? -1 : 1; W.push([s * X, out], [s * X, Math.max(b.z, -14)]); } W.push([b.x, b.z]); } }
+    const out = this.FOOT + this.half(L) + 1.4, W = [], w2 = VBAY[L.type] === 2; if (dir > 0) { const a = this.loc(h, L); L.held = h; L.sleep = false; L.rig.visible = false; L.pl?.removeFromParent(); if (a.z < out - 1.5) { const s = a.x < 0 ? -1 : 1, X = 4.2 + L.s[0] / 2 + 1.2; if (Math.abs(a.x) < X || a.z < -4) W.push([s * Math.max(X, Math.min(Math.abs(a.x), 16)), Math.min(a.z, 4)]); W.push([s * X, Math.max(a.z, 5)]); } W.push([0, out]); }
+    else { const q = L.q0, d = q && Game.drop(q); W.push([0, out]); if (d && !w2 && hyp(d.x - h.p.x, d.z - h.p.z) < 95) { const b = V3(d.x, h.p.y, d.z).sub(h.p).applyQuaternion(_q.copy(h.q).invert()), X = 4.2 + L.s[0] / 2 + 1.2; if (b.z < out - 1 && Math.abs(b.x) < X + 6) { const s = b.x < 0 ? -1 : 1; W.push([s * X, out], [s * X, Math.max(b.z, -14)]); } W.push([b.x, b.z]); } }
     // way points in world space, plus the length of the run for the progress bar
     const P = W.map(([x, z]) => h.world(V3(x, -h.cg, z))), J = Game.job = { veh: 1, L, dir, t: 0, T: 1, di: 0, crew: [], P, i: 0, ph: dir > 0 ? 0 : 1, v: 0, sn: 0, far: 0, out }; let n = 0, o = dir > 0 ? L.p : P[0]; for (const p of P) { n += hyp(p.x - o.x, p.z - o.z); o = p; } J.len = n + (out - this.bz(L)) * 1.8; J.yaw = this.yaw(L); h.model.doors[0].want = 1; Snd.play('load'); Game.note(dir > 0 ? `${w2 ? 'Winching in' : 'Loading'} the ${this.name(L)}. Hold position` : `Unloading the ${this.name(L)}. Hold position`);
   },
@@ -48,7 +48,7 @@ const VBay = {
   },
   // lifted off or crashed with a vehicle half way
   stop() { const J = Game.job, L = J.L, h = Game.heli, z = this.loc(h, L).z; this.end(); if (J.ph && J.z !== undefined && J.z < this.EDGE - 1.5 || J.ph && J.z === undefined) this.put(h, L); else { this.free(h, L); if (L.q0) L.q0.sl.st = 'field'; } if (!h.dead) Game.note('Loading interrupted', 'warn'); },
-  put(h, L) { L.held = h; L.sleep = false; L.rig.visible = false; L.pl?.removeFromParent(); h.vb = L; if (L.q0) L.q0.sl.st = 'bay'; Game.cabin(); this.sync(h); },
+  put(h, L) { L.held = h; L.sleep = false; L.rig.visible = false; L.pl?.removeFromParent(); h.vb = L; if (L.q0) L.q0.sl.st = 'bay'; Game.cabin(); this.sync(h); if (h.landed) { Weapons.jolt(.55, V3(0, 1, 0)); Snd.thump(1.1); } },
   free(h, L) { if (h.vb === L) h.vb = null; L.held = null; L.sleep = false; L.st = 0; L.mg = -1; L.mag(Load.mg); L.ps = 0; L.soft = 1.5; L.sync(); Game.cabin(); },
   // every frame: the vehicle rides with the airframe and the sidewall seats fold out of its way
   sync(h) { const m = h.model, L = h.vb; if (m.seatGrp) { const v = !!(L || Game.job?.veh && !(Game.job.dir < 0 && !L)); m.seatGrp.visible = !v; m.foldGrp.visible = v; } if (!L || Game.job?.veh) return; h.world(V3(0, this.FL - h.cg + L.s[1] / 2, this.bz(L)), L.p); L.q.copy(h.q); L.v.copy(h.v); L.sync(); },
@@ -70,7 +70,7 @@ const Dip = {
 
 // ---------- JATO ----------
 const Jato = {
-  P: [[-1.72, -6.1], [1.72, -6.1], [-1.72, 4.0], [1.72, 4.0]], // the four corners of the cargo bay
+  P: [[-2.47, -6.1], [2.47, -6.1], [-2.47, 4.0], [2.47, 4.0]], // the four corners of the cargo bay
   key(h) {
     const a = h.ac.ammo, K = keyName(bind('jato')), no = (s, k = 'warn') => { Game.note(s, k); Snd.play('deny'); }; if (!h.pf.jato) return no(h.ac.type === 'ch180' ? 'No JATO boosters fitted. Add them on the Fit page in the hangar' : 'Only the CH-180L can carry JATO boosters'); if (h.jb > 0) return; if (Game.job) return no('Wait until loading has finished'); if (!(a.jato > 0)) return no('The JATO bottles are spent. Reload them on the Fit page at base', 'bad'); if (!h.eng || h.rpm < .9) return no('Bring the engines up to full speed first');
     a.jato--; h.model.jset?.(a.jato); h.jb = JATO.T; h.ju = 1; bus.emit('gun', 'jato', h.p); const n = a.jato; Game.note(n ? `JATO! ${n} boost${n > 1 ? 's' : ''} left on ${K}` : 'JATO! That was the last boost', 'good', 4); Weapons.stores(h);
@@ -83,3 +83,22 @@ const Jato = {
   }
 };
 bus.on('magnet', on => { Snd.play(on ? 'magon' : 'magoff'); Game.note(on ? 'Magnet live and coming down' : 'Magnet off and stowed'); });
+
+// ---------- Kiowa belly turret: finds its own targets, drops out to shoot, and folds away to reload ----------
+const Turret = {
+  MAG: 30, LOW: 4, R: 950,
+  reset(D) { D.k = 'in'; D.mag = null; D.az = D.el = 0; D.cd = D.sc = D.w = D.idle = 0; D.on = D.on ?? 1; },
+  tick(dt, h) {
+    const D = h.model.tur; if (!D) return; if (!D.k) this.reset(D); const a = h.ac.ammo, G = GUNS.b25; D.mag ??= Math.min(this.MAG, a.b25 || 0); D.cd -= dt; D.sc -= dt; const air = !h.landed && !h.dead && h.agl > this.LOW;
+    // look for work: whatever is closest, already shooting distance and in plain sight
+    if (D.sc <= 0) { D.sc = .35; let b = null, bd = this.R; if (air && D.on) for (const t of Weapons.foes()) { const c = Weapons.at(t), L = c.distanceTo(h.p) - (t === D.tg ? 80 : 0); if (L > bd) continue; const [, el] = Weapons.ang(h, c.clone().sub(h.p)); if (el > G.arc[3] || el < G.arc[2] || !losClear(h.p, c)) continue; bd = L; b = t; } D.tg = b; if (b) D.idle = 0; }
+    if (D.tg && (D.tg.dead || D.tg.hp <= 0)) D.tg = null; D.idle += dt; if (D.w > 0) { D.w -= dt; if (D.w <= 0) { D.mag = Math.min(this.MAG, a.b25 || 0); Snd.play('gunlock'); } }
+    const want = air && D.on && D.mag > 0 && !(D.w > 0) && (D.tg || D.t > .5 && D.idle < 5) ? 1 : 0; if (want !== D.to) { D.to = want; if (want || D.t > .02) Snd.play(want ? 'gunout' : 'gunin'); if (want && !D.said) { D.said = 1; Game.note('The belly turret has found a target and is firing on its own', '', 5); } }
+    let az = 0, el = 0; if (D.tg && want) [az, el] = Weapons.ang(h, Weapons.at(D.tg).sub(h.world(V3(0, .3 - h.cg, D.g.position.z)))); const free = want && D.t > .9, sl = dt * 2.6; D.az = wrapA(D.az + clamp(wrapA((free ? az : 0) - D.az), -sl, sl)); D.el = approach(D.el, free ? clamp(el, G.arc[2], G.arc[3]) : 0, sl); const back = Math.abs(D.az) < .06 && Math.abs(D.el) < .06; D.t = approach(D.t, want ? 1 : back ? 0 : D.t, dt * 1.15); this.pose(h.model);
+    if (D.mag <= 0 && !(D.w > 0) && D.t < .03 && (a.b25 || 0) > 0) { D.w = 5; Snd.play('ratchet'); }
+    if (!free || !D.tg || D.cd > 0 || D.mag <= 0 || Math.abs(wrapA(az - D.az)) > .05 || Math.abs(el - D.el) > .06) return; D.cd = G.rate; D.b = ((D.b || 0) + 1) % 6; if (!D.b) D.cd = 1.1; D.mag--; a.b25--; const at = Weapons.at(D.tg), L = at.distanceTo(h.p) * .004; at.add(V3((rand() - .5) * L, (rand() - .5) * L * .5, (rand() - .5) * L)); const y = D.g.position.y - .2, p = V3(-Math.sin(D.az) * 1.75 * Math.cos(D.el), y + Math.sin(D.el) * 1.6, D.g.position.z - Math.cos(D.az) * 1.75 * Math.cos(D.el)); h.model.muzzles.b25.copy(p); const m = h.world(p.clone().setY(p.y - h.cg)), d = Weapons.jit(at.sub(m).normalize(), G.spread); Shots.ray(m, d, 1600, G.dmg, G.blast, 1, 0); Weapons.puff(m, 1.1); bus.emit('gun', 'door', m); Weapons.kick(h, 'b25', m, d, D.bar);
+  },
+  pose(m) { const D = m.tur, e = D.t * D.t * (3 - 2 * D.t); D.g.position.y = lerp(1.05, .55, sat((e - .25) / .75)); D.y.rotation.y = D.az; D.p.rotation.x = D.el; for (const [d, q] of D.doors) d.rotation.z = q * -1.75 * sat(e * 4); },
+  key(h) { const D = h.model.tur; D.on = D.on ? 0 : 1; D.sc = 0; Game.note(D.on ? 'Belly turret free to fire' : 'Belly turret holding fire', D.on ? 'good' : ''); Snd.play('click'); },
+  say(h) { const D = h.model.tur, n = h.ac.ammo.b25 || 0; return !D.on ? ['Holding fire', 0] : !n && !D.mag ? ['Out of ammunition', 0] : D.w > 0 ? [`Reloading, ${Math.ceil(D.w)} s`, 0] : D.mag <= 0 ? ['Folding away to reload', 0] : D.tg ? [`Firing at ${D.tg.p ? D.tg.name.toLowerCase() : 'infantry'}`, 1] : D.t > .05 ? ['Searching', 1] : ['Watching from the bay', 1]; }
+};
