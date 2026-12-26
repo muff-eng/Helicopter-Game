@@ -29,6 +29,8 @@ const LOCS = [
   { id: 'echo', name: 'Echo Ridge', kind: 'wild', x: -6450, z: -3950, r: 30, yaw: 0, desc: 'Geological survey site.' }
 ];
 const LOC = Object.fromEntries(LOCS.map(l => [l.id, l]));
+// The carrier joins LOCS after the terrain is baked, so no land is levelled for it. e is the flight deck height
+const CARRIER = LOC.carrier = { id: 'carrier', name: 'CVN Resolute', kind: 'carrier', x: 4750, z: 6050, r: 150, e: 17, fuel: 1, mil: 1, yaw: .42, desc: 'Aircraft carrier holding station off Port Calder with two escorts. Fuel and ammunition on deck.' };
 const ROADS = [
   ['home', 'millbrook', 0], ['millbrook', 'harlan', 0], ['harlan', 'port', 0], ['millbrook', 'depot', 0], ['depot', 'port', 0], ['depot', 'airport', 0], ['airport', 'quarry', 0],
   ['airport', 'logging', 1], ['logging', 'pineflats', 1], ['home', 'windfarm', 1], ['home', 'bridge', 0], ['harlan', 'brannock', 0], ['brannock', 'anvil', 1], ['anvil', 'vulture', 1],
@@ -64,6 +66,8 @@ const World = {
   },
   nAt(x, z, out) { const e = CELL; return out.set(this.hAt(x - e, z) - this.hAt(x + e, z), 2 * e, this.hAt(x, z - e) - this.hAt(x, z + e)).normalize(); },
   slope(x, z) { const e = 10; return hyp(this.hAt(x - e, z) - this.hAt(x + e, z), this.hAt(x, z - e) - this.hAt(x, z + e)) / (2 * e); },
+  // ground a wheel can stand on: terrain, or the carrier's deck
+  top(x, z) { const l = CARRIER, dx = x - l.x, dz = z - l.z; if (Math.abs(dx) < 160 && Math.abs(dz) < 160) { const c = Math.cos(l.yaw), s = Math.sin(l.yaw), u = dx * c - dz * s, v = dx * s + dz * c; if (u > -32 && u < 28 && Math.abs(v) < 124) return l.e; } return this.hAt(x, z); },
   surf(x, z) { return Math.max(this.hAt(x, z), SEA); },
 
   siteD(l, x, z) { const dx = x - l.x, dz = z - l.z; if (l.rx) { const c = Math.cos(l.yaw), s = Math.sin(l.yaw), u = Math.abs(dx * c - dz * s) - l.rx, v = Math.abs(dx * s + dz * c) - l.rz; return Math.max(u, v) < 0 ? Math.max(u, v) : hyp(Math.max(u, 0), Math.max(v, 0)); } return hyp(dx, dz) - l.r; },

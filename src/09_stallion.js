@@ -59,4 +59,4 @@ const C53 = {
   }
 };
 const CFG_BARE = { ramp: 1 };
-const HELI_MODEL = { uh60: BH, ch47: CH, ch53: C53 };
+const HELI_MODEL = { uh60: BH, ch47: CH, ch53: C53, mh60r: SH };

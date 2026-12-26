@@ -28,9 +28,20 @@ const AIR = {
     title: ac => ac.up.king ? 'CH-53K King Stallion' : ac.up.super ? 'CH-53E Super Stallion' : 'CH-53 Sea Stallion',
     crew: 400, fuelCap: 3700, burn: 1.95, tmax: 240000, R: 11, discs: 1, vne: 82, pMax: 20, rMax: 28, resp: 2.1, yaw: .6, climb: 8.5, I: [300000, 290000, 52000], drag: [66, 56, 6.2], hookK: 0, cab: 1, pax: 37, winch: [4, 36], wearK: 1.1, hotK: 4600, ref: 23628,
     comp: { rotor: 82000, tail: 40000, engine: 128000, trans: 104000, gear: 24000, fuselage: 80000, avionics: 34000, fuel: 21000, interior: 24000 }, service: 5400, refurb: 240000,
-    big: 1, camK: 1.45, body: [2.1, -7.4, 6.5], blades: 1.2, names: ['Iron Mare', 'Sea Biscuit', 'Tidewater', 'Clydesdale'],
+    hwhy: 'No sling hook until Upgrade I is fitted', big: 1, camK: 1.45, body: [2.1, -7.4, 6.5], blades: 1.2, names: ['Iron Mare', 'Sea Biscuit', 'Tidewater', 'Clydesdale'],
     pts: [[0, -1.3, -7.4], [0, -1.68, -5], [0, -1.68, 3.8], [1.9, -1.4, 2.5], [-1.9, -1.4, 2.5], [0, .3, 10.5], [-.4, 3.0, 13.4], [1.3, .8, 0], [-1.3, .8, 0]], hubs: [[0, 2.95, 0, 11]],
     configs: { transport: 'Transport', ramp: 'Ramp gun', cannon: 'Door cannon', bombs: 'Cannon and 6 × 250 lb', smart: 'Cannon and 2 × 500 lb guided' }
+  },
+  mh60r: {
+    name: 'MH-60R Seahawk', short: 'Seahawk', price: 325000, tier: 2, sell: .5, liv: 'haze', blurb: 'The first aircraft that arrives armed: two Hellfire mounts on each side, a rescue hoist, a sling hook and a cabin. Its upgrades turn it into a radar aircraft, a submarine hunter or something nobody has a name for yet.',
+    // percentages are taken from the base weight and add together. The submarine kit's and coaxial rotor's figures belong to those fits
+    stats: ac => { const u = ac.up, asw = ac.config === 'asw', cx = ac.config === 'coax'; return [u.elec ? 100 : 75, u.re ? 90 : 75, 15170 * (1 + (u.elec ? .1 : 0) + (u.re ? .1 : 0) + (asw ? .25 : 0) + (cx ? .25 : 0)), 6620 + (asw ? 3080 : 0) + (cx ? 5000 : 0), Math.min(10, 4 + (u.elec ? 1 : 0) + (asw ? 4 : 0) + (u.re ? 5 : 0))]; },
+    title: ac => ac.up.re ? 'YMH-60R Seahawk' : 'MH-60R Seahawk',
+    crew: 340, fuelCap: 1500, burn: .7, tmax: 126000, R: 8.18, discs: 1, vne: 78, pMax: 23, rMax: 34, resp: 3.3, yaw: .92, climb: 9.2, I: [60000, 62000, 11500], drag: [32, 26, 3.2], hookK: 1, cab: 1, pax: 10, winch: [3, 32], wearK: 1.05, hotK: 4400, ref: 15170, sar: 1,
+    comp: { rotor: 36000, tail: 15000, engine: 58000, trans: 44000, gear: 12000, fuselage: 38000, avionics: 42000, fuel: 10000, interior: 14000 }, service: 2600, refurb: 120000,
+    camK: 1, body: [1.35, -4.9, 5], blades: 1.42, names: ['Saltbox', 'Petrel', 'Nor\'easter', 'Barnacle'],
+    pts: [[0, -1.0, -4.5], [0, -1.15, -2.5], [0, -1.15, 2.2], [1.1, -1.0, 0], [-1.1, -1.0, 0], [0, -.3, 9], [2.1, -.2, 8.9], [-2.1, -.2, 8.9], [0, 2.3, 10.2], [1.1, .6, 1], [-1.1, .6, 1]], hubs: [[0, 2.06, 0, 8.18]],
+    configs: { transport: 'Utility', mg: 'Utility with 12.7 mm bay gun', ewar: 'EWAR radome', asw: 'Submarine hunter', c46: '46 mm tracking cannon', loit: '20 loitering munitions', coax: 'Coaxial heavy lift' }
   }
 };
 // each upgrade edits the performance block returned by perf()
@@ -55,18 +66,31 @@ const UPG = {
     { id: 'std', name: 'Upgrade I: Standard Refurbishment', cost: 120000, tier: 2, hours: 9, d: 'Removes unnecessary equipment and panels: 15% lighter, 25% more payload. Adds a sling load hook and a minor engine upgrade.', fx: p => { p.hookK = 2; p.tmax *= 1.09; p.hotK = 5400; } },
     { id: 'super', name: 'Upgrade II: Super Stallion', cost: 520000, tier: 3, hours: 18, req: 'std', d: 'Entire suite upgrade with a third engine, a seventh rotor blade and a bigger frame: +10 armor, 36,000 lb payload, 33,226 lb weight. Unlocks an optional 12.7 mm ramp gun (support 2/10) that leaves room for sling loads only.', fx: p => { p.tmax *= 1.5; p.hotK = 7000; p.burn *= 1.35; p.fuelCap += 900; p.pax += 18; p.maintK *= 1.35; p.winchK = 2; p.ref = 33226; } },
     { id: 'king', name: 'Upgrade III: King Stallion', cost: 1150000, tier: 4, hours: 26, req: 'super', d: 'A supremely refurbished frame: +50 armor, 43,878 lb weight, new engines. Unlocks a semi-automatic 20 mm door cannon and a bomb bay behind a sliding cargo door, carrying six 250 lb bombs or two guided 500 lb bombs (support 8/10).', fx: p => { p.tmax *= 1.24; p.hotK = 11000; p.vne *= 1.05; p.maintK *= 1.25; p.stab = 1; p.ref = 43878; } }
+  ],
+  mh60r: [
+    { id: 'elec', name: 'Upgrade I: Electronics Overhaul', cost: 165000, tier: 2, hours: 10, d: 'Every electronic system in the airframe replaced, with a small engine upgrade: +25 internals, support 5/10, 10% heavier. Unlocks the optional floor-mounted EWAR radome, which takes the place of the hook and cabin and opens radar and electronic warfare contracts.', fx: p => { p.tmax *= 1.07; p.hotK = 5200; p.maintK *= 1.1; } },
+    { id: 'asw', name: 'Upgrade II: Advanced ASW Overhaul', cost: 460000, tier: 3, hours: 18, req: 'elec', cfg: 'asw', d: 'Full submarine-hunting suite: a dipping sonar in place of the sling hook, external torpedo mounts and a bay of 25 sonobuoys in place of the cabin. +4 support, 9,700 lb payload, 25% heavier, no cargo at all. Swap back to the utility fit whenever you want the hook again.', fx: p => { p.tmax *= 1.04; p.fuelCap += 260; } },
+    { id: 're', name: 'Upgrade III: R/E Conversion', cost: 990000, tier: 4, hours: 28, req: 'asw', d: 'Experimental: support 10/10, +15 armor, 10% heavier. Unlocks a side-mounted 46 mm cannon with rounds that steer themselves onto a locked target, a rack of 20 loitering munitions that find their own, and a second rotor that turns the aircraft into a coaxial heavy lifter.', fx: p => { p.tmax *= 1.08; p.hotK = 8200; p.maintK *= 1.3; } }
   ]
 };
+const NO_BAY = { ewar: 1, asw: 1, loit: 1 }; // fits that take the whole cabin
 const CFG = {
-  transport: () => { }, smallarms: p => { p.pax = Math.min(p.pax, 8); p.maintK *= 1.12; p.guns = ['door']; },
+  transport: (p, ac) => { if (ac.type === 'mh60r') p.guns = ['hell']; }, smallarms: p => { p.pax = Math.min(p.pax, 8); p.maintK *= 1.12; p.guns = ['door']; },
   attack: p => { p.pax = Math.min(p.pax, 4); p.maintK *= 1.6; p.tmax *= 1.12; p.burn *= 1.12; p.drag[2] *= 1.12; p.guns = ['gat', 'rocket', 'hell', 'bomb']; },
   gunship: p => { p.pax = 10; p.maintK *= 2; p.burn *= 1.15; p.drag[2] *= 1.12; p.guns = ['how']; },
   ramp: p => { p.cab = 0; p.pax = 0; p.why = 'The ramp gun leaves no room in the bay: sling loads only'; p.maintK *= 1.1; p.guns = ['ramp']; },
   cannon: p => { p.pax = Math.min(p.pax, 24); p.maintK *= 1.15; p.guns = ['door']; },
-  bombs: p => { p.cab = .4; p.pax = Math.min(p.pax, 10); p.maintK *= 1.3; p.guns = ['door', 'b250']; }, smart: p => { p.cab = .4; p.pax = Math.min(p.pax, 10); p.maintK *= 1.35; p.guns = ['door', 'b500']; }
+  bombs: p => { p.cab = .4; p.pax = Math.min(p.pax, 10); p.maintK *= 1.3; p.guns = ['door', 'b250']; }, smart: p => { p.cab = .4; p.pax = Math.min(p.pax, 10); p.maintK *= 1.35; p.guns = ['door', 'b500']; },
+  mg: p => { p.pax = Math.min(p.pax, 8); p.maintK *= 1.06; p.guns = ['hell', 'mgun']; },
+  ewar: p => { p.cab = p.pax = p.hookK = p.sar = 0; p.why = p.hwhy = 'The EWAR radome takes the place of the hook and cabin'; p.radar = p.jam = 1; p.maintK *= 1.2; p.drag[2] *= 1.05; p.guns = ['hell', 'tag']; },
+  asw: p => { p.cab = p.pax = p.hookK = p.sar = 0; p.why = p.hwhy = 'The sonar and sonobuoys take the place of all cargo'; p.dip = 1; p.winchK = 2.4; p.maintK *= 1.25; p.caps = { hell: 8 }; p.guns = ['torp', 'hell']; p.stock = ['buoy']; },
+  c46: p => { p.cab = .5; p.pax = Math.min(p.pax, 5); p.maintK *= 1.2; p.guns = ['c46', 'hell']; },
+  loit: p => { p.cab = p.pax = p.hookK = p.sar = 0; p.why = p.hwhy = 'The loitering munitions leave room for external mounts only'; p.maintK *= 1.25; p.guns = ['loit', 'hell']; },
+  coax: p => { p.hookK = 2; p.winchK = 1.6; p.pax += 4; p.tmax *= 1.42; p.vne *= 1.1; p.burn *= 1.35; p.discs = 2; p.ref = 21996; p.maintK *= 1.35; p.guns = ['hell']; }
 };
-const CFG_COST = { uh60: { transport: [3500, 3], smallarms: [4500, 3], attack: [14000, 7] }, ch47: { transport: [18000, 8], gunship: [42000, 12] }, ch53: { transport: [6000, 3], ramp: [9000, 3], cannon: [14000, 4], bombs: [26000, 6], smart: [32000, 6] } };
-const cfgUp = (type, c) => c === 'transport' ? null : (UPG[type].find(u => u.cfg === c) || UPG[type].find(u => u.id === (c === 'ramp' ? 'super' : 'king')));
+const CFG_UP = { ramp: 'super', cannon: 'king', bombs: 'king', smart: 'king', ewar: 'elec', c46: 're', loit: 're', coax: 're' };
+const CFG_COST = { uh60: { transport: [3500, 3], smallarms: [4500, 3], attack: [14000, 7] }, ch47: { transport: [18000, 8], gunship: [42000, 12] }, ch53: { transport: [6000, 3], ramp: [9000, 3], cannon: [14000, 4], bombs: [26000, 6], smart: [32000, 6] }, mh60r: { transport: [6000, 3], mg: [7500, 3], ewar: [22000, 5], asw: [28000, 7], c46: [26000, 5], loit: [32000, 5], coax: [54000, 12] } };
+const cfgUp = (type, c) => UPG[type].find(u => u.cfg === c || u.id === CFG_UP[c]) || null;
 // Cargo bay designs. Player picks a layout, then colours, floor and lighting.
 const BAYS = {
   standard: { name: 'Standard', cost: 0, d: 'Sidewall seats, liners and rollers. No bonus, no penalty.', fx: () => { } },
@@ -81,20 +105,29 @@ const BAY_DEF = { st: 'standard', trim: '#7a4a2a', wall: '#6c7064', floor: 'deck
 const GUNS = {
   door: { name: '20 mm door cannon', cap: 120, cost: 14, rate: .24, semi: 1, dmg: 48, blast: 2.4, spread: .0025, arc: [.3, 2.85, -1.2, .4], crew: 1.1, look: 'Look left to aim' },
   ramp: { name: '12.7 mm ramp gun', cap: 700, cost: 2.4, rate: .1, dmg: 24, blast: 1.2, spread: .004, arc: [2.0, 4.28, -1.1, .35], crew: .35, look: 'Look behind to aim' },
-  gat: { name: '12.7 mm guns', cap: 1600, cost: 2.4, rate: .035, dmg: 15, blast: 1.2, spread: .004, arc: [-.9, .9, -.95, .3] },
+  mgun: { name: '12.7 mm bay gun', cap: 700, cost: 2.4, rate: .1, dmg: 24, blast: 1.2, spread: .004, arc: [-2.85, -.3, -1.2, .4], crew: .35, look: 'Look right to aim' },
+  gat: { name: '12.7 mm guns', cap: 1000, cost: 2.4, rate: .12, dmg: 26, blast: 1.2, spread: .004, arc: [-.9, .9, -.95, .3] },
   rocket: { name: 'Rockets', cap: 38, cost: 240, rate: .16, dmg: 110, blast: 9, arc: [-.45, .45, -.75, .25], vm: 520, ac: 560 },
   hell: { name: 'Hellfire', cap: 8, cost: 3200, rate: 1.1, dmg: 560, blast: 8, lock: .5, arc: [-.8, .8, -1, .3], vm: 330, ac: 260 },
   bomb: { name: 'Small bombs', cap: 2, cost: 2600, rate: .7, dmg: 520, blast: 20, drop: 1 },
   b250: { name: '250 lb bombs', cap: 6, cost: 900, rate: .5, dmg: 400, blast: 18, drop: 1 }, b500: { name: '500 lb guided bombs', cap: 2, cost: 4200, rate: 1, dmg: 900, blast: 24, drop: 1, lock: 1.2 },
+  c46: { name: '46 mm cannon', cap: 200, cost: 55, rate: .3, dmg: 150, blast: 4, spread: .003, arc: [.2, 2.95, -1.25, .45], lock: .32, vm: 360, look: 'Look left to aim' },
+  loit: { name: 'Loitering munitions', cap: 20, cost: 1500, rate: .45, dmg: 320, blast: 6, free: 1 },
+  torp: { name: 'Torpedoes', cap: 4, cost: 7500, rate: 1.5, dmg: 1, blast: 6, drop: 1, water: 1 },
+  tag: { name: 'Target designator', tool: 1, lock: .3, arc: [-PI, PI, -1.5, .7] },
+  buoy: { name: 'Sonobuoys', cap: 25, cost: 160 },
   how: { name: '105 mm howitzers', cap: 24, cost: 950, rate: 1.7, dmg: 700, blast: 20, arc: [-.4, .4, -.75, .25], vm: 420, ac: 0 }
 };
-const HEAVY = ['hell', 'bomb', 'how', 'b250', 'b500'], NEED_SUP = [0, 2, 3, 6];
+const HEAVY = ['hell', 'bomb', 'how', 'b250', 'b500', 'c46', 'loit'], NEED_SUP = [0, 2, 3, 6, 8];
+const capOf = (p, g) => p.caps?.[g] ?? (g === 'hell' && p.sar !== undefined ? 16 : GUNS[g].cap); // Seahawk mounts carry twice the Hellfires
+const armsOf = p => [...p.guns.filter(g => !GUNS[g].tool), ...(p.stock || [])];
 const TIERS = [['Unknown Operator', 0, 'Small local loads. Customers are cautious.'], ['Local Contractor', 70, 'Longer routes, vehicles and two active contracts.'], ['Established Transport Company', 200, 'Chinook purchase, military logistics, heavy freight.'], ['Regional Logistics Provider', 430, 'Mountain and contested deliveries, three active contracts.'], ['Major Military & Industrial Contractor', 800, 'Experimental cargo and combat support.'], ['Elite Aviation Contractor', 1350, 'The heaviest, most demanding work in the region.']];
 const SLOTS = [1, 2, 2, 3, 3, 4];
 const CUST = {
   arrow: ['Arrow Valley Builders', 'civ', ['crates', 'lumber', 'beams', 'cement', 'pipes', 'minidig', 'dozer', 'container', 'bridge']], harlan: ['Harlan Heavy Industries', 'civ', ['generator', 'pipes', 'beams', 'transformer', 'container', 'turbine']], calder: ['Calder Port Authority', 'civ', ['crates', 'pallet', 'container', 'drums', 'pickup']], outback: ['Backcountry Supply Co-op', 'civ', ['crates', 'pallet', 'drums', 'water', 'lumber', 'pickup']], health: ['Regional Health Service', 'civ', ['medical', 'generator']], wind: ['Highmoor Energy', 'civ', ['generator', 'blade', 'turbine', 'comms', 'transformer']],
   brigade: ['4th Support Brigade', 'mil', ['ammo', 'pallet', 'fuelblad', 'water', 'hmmwv', 'gen2', 'howitzer', 'container', 'apc']], engineers: ['Combat Engineer Group', 'mil', ['beams', 'gen2', 'dozer', 'bridge', 'crates', 'radar']], aegis: ['Aegis Experimental', 'spec', ['radar', 'proto', 'satellite', 'reactor']], rescue: ['Mountain Rescue Board', 'spec', ['medical', 'comms', 'crates']],
-  fire: ['Ridge County Fire Service', 'spec', ['bucket']], heritage: ['Calder Heritage Trust', 'civ', ['bell', 'statue', 'loco', 'fossil', 'piano']], range: ['Open Range Wildlife', 'civ', ['bees', 'elephant']], strata: ['Strata Surveys', 'civ', ['bird']], charter: ['Meridian Charter', 'civ', []]
+  fire: ['Ridge County Fire Service', 'spec', ['bucket']], heritage: ['Calder Heritage Trust', 'civ', ['bell', 'statue', 'loco', 'fossil', 'piano']], range: ['Open Range Wildlife', 'civ', ['bees', 'elephant']], strata: ['Strata Surveys', 'civ', ['bird']], charter: ['Meridian Charter', 'civ', []],
+  navy: ['Carrier Group Seven', 'mil', ['pallet', 'ammo', 'medical', 'jeteng']], coast: ['Calder Coast Guard', 'spec', []]
 };
 // size w,h,l in metres. fr = fragility multiplier
 const ro = (b, w, h, l, m) => { for (const s of [-1, 1]) b.box(s * w * .28, h, 0, .05, .02, l + .02, m || MAT.yellow); };
@@ -126,6 +159,7 @@ const CARGO = {
   proto: { n: 'prototype drone airframe', s: [3, 1.8, 5.5], m: [2100, 2850], fr: 2.4, tier: 3, mk: b => { b.box(0, 0, 0, 2.2, .2, 4.4, MAT.steel); b.loft([[-2.6, .06, .15], [-2, .3, .5], [-.4, .42, .75], [1.4, .35, .6], [2.6, .12, .3]].map(q => ({ z: q[0], yb: .95 - q[1], yt: .95 + q[1], w: q[2] })), 18, M(0x4e5458, .4, .2)); for (const s of [-1, 1]) { b.wing({ p: [s * .5, .95, -.7], c: 1.8, t: .12 }, { p: [s * 1.5, 1.0, .5], c: .9, t: .07 }, M(0x4e5458, .4, .2)); b.wing({ p: [s * .3, 1.2, 1.3], c: .9, t: .07 }, { p: [s * .8, 1.75, 1.9], c: .5, t: .04 }, M(0x4e5458, .4, .2)); b.box(s * .5, .2, -.8, .1, .5, .1, MAT.yellow); b.box(s * .5, .2, 1.2, .1, .5, .1, MAT.yellow); } } },
   satellite: { n: 'satellite payload', s: [2.6, 3, 2.6], m: [2300, 3600], fr: 2.6, tier: 4, mk: b => { b.cyl(0, 0, 0, 1.3, .3, MAT.steel, { s: 24 }); b.box(0, .3, 0, 1.5, 2.1, 1.5, M(0xc79a3a, .3, .8), { bv: .06 }); for (const s of [-1, 1]) for (let i = 0; i < 3; i++) b.box(s * (.82 + i * .09), .5, 0, .05, 1.7, 1.4, M(0x1d2f5c, .15, .5)); b.sph(0, 2.75, 0, .7, MAT.white, { half: 1, sy: .4, rx: PI, s: 18 }); b.cyl(0, 2.4, 0, .04, .8, MAT.steel); } },
   reactor: { n: 'experimental power module', s: [2.6, 2.7, 4.6], m: [9800, 14500], fr: 1.8, tier: 5, heavy: 1, mk: b => { b.box(0, 0, 0, 2.6, .3, 4.6, MAT.dsteel); b.cyl(0, 1.5, 2, 1.1, 4, M(0xb9bcbe, .3, .8), { rx: -PI / 2, s: 28 }); for (const z of [-1.6, -.5, .6, 1.7]) b.tor(0, 1.5, z, 1.12, .08, MAT.orange, { s: 28 }); for (const s of [-1, 1]) b.box(s * 1.1, .3, 0, .3, .9, 4, MAT.gun); b.sph(0, 1.5, -2, 1.05, M(0xb9bcbe, .3, .8), { sz: .4, s: 20 }); b.box(0, 2.6, .5, .6, .12, .6, MAT.screen); } },
+  jeteng: { n: 'spare jet engine', s: [1.9, 2, 4.6], m: [1700, 2700], fr: 1.5, tier: 1, mk: b => { b.box(0, 0, 0, 1.8, .2, 4.4, MAT.dsteel); for (const z of [-1.4, 1.4]) for (const s of [-1, 1]) { b.box(s * .7, .2, z, .14, .8, .2, MAT.yellow); wheel(b, s * .85, .16, z, .16, .1); } b.lathe([[.001, 0], [.62, 0], [.66, .2], [.6, 1.1], [.5, 1.9], [.54, 2.8], [.46, 3.6], [.36, 4.1], [.3, 4.1], [.001, 3.5]], M(0xa9adb0, .35, .8), { y: 1.15, z: -2.05, rx: PI / 2, s: 26 }); for (const z of [-1.7, -.9, 0, .8]) b.tor(0, 1.15, z, .6, .035, MAT.steel, { s: 26 }); b.cyl(0, 1.15, -2.03, .5, .05, MAT.black, { rx: -PI / 2, s: 22 }); for (let i = 0; i < 7; i++) b.pipe([Math.cos(i * .9) * .56, 1.15 + Math.sin(i * .9) * .56, -1.2], [Math.cos(i * .9 + .5) * .5, 1.15 + Math.sin(i * .9 + .5) * .5, .7], .03, i % 2 ? MAT.gun : MAT.rust, { s: 5 }); } },
   // ---- one-off jobs ----
   piano: { n: 'concert grand piano', s: [1.7, 1.5, 2.8], m: [480, 620], fr: 2.2, calm: 1, mk: b => { b.box(0, 0, 0, 1.75, .14, 2.85, MAT.woodD); const k = M(0x0b0b0c, .12, .1); b.box(.05, .72, .1, 1.5, .34, 1.7, k, { bv: .05 }); b.cyl(.28, .72, -.75, .52, .34, k, { s: 24 }); b.box(-.05, .62, 1.05, 1.5, .3, .45, k, { bv: .03 }); b.box(-.05, .86, 1.12, 1.3, .035, .16, MAT.white); for (let i = 0; i < 18; i++) b.box(-.64 + i * .07, .895, 1.07, .03, .02, .09, MAT.black); for (const [x, z] of [[-.55, .95], [.6, .95], [.25, -.85]]) b.cyl(x, .14, z, .07, .55, k, { r2: .1 }); b.box(.42, 1.08, .05, .05, .85, 1.7, k, { rz: -.75 }); for (const z of [-.9, .6]) b.box(0, .14, z, 1.76, .06, .08, MAT.orange); } },
   bees: { n: 'beehives in bloom', s: [2.1, 1.5, 2.1], m: [420, 760], fr: 1.2, calm: 1.3, mk: b => { b.box(0, 0, 0, 2.2, .14, 2.2, MAT.woodD); const c = [0xf2d16b, 0xe8e2cf, 0x8fb7c9, 0xd98f5a]; for (let i = 0; i < 9; i++) { const x = -.68 + (i % 3) * .68, z = -.68 + (i / 3 | 0) * .68; for (let j = 0; j < 3; j++) b.box(x, .16 + j * .34, z, .5, .32, .5, M(c[(i + j) % 4], .85), { bv: .02 }); b.box(x, 1.18, z, .56, .07, .56, MAT.galv); b.box(x, .2, z + .26, .3, .03, .04, MAT.black); } } },

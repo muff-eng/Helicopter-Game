@@ -47,7 +47,7 @@ const Terrain = {
         float ln=(1.-smoothstep(.09,.09+aa,abs(rd-hw+.42)))+(1.-smoothstep(.08,.08+aa,rd-.02)); asp=mix(asp,vec3(.5,.48,.4),sat3(ln)*.75/(1.+aa*3.)); col=mix(col,mix(asp,trk,dirt),on);
         tRough=mix(tRough,.82,on*(1.-dirt)); tRough=mix(tRough,.62,sn);
         float wet=uWet*(1.-sn); col*=1.-.38*wet; tRough=mix(tRough,mix(.55,.22,on*(1.-dirt)),wet);
-        tBump=(nF.g*.05+nM.r*.22*(1.-on)+(rA.a*.9+rB.a*.35)*rk*1.3)*near; tBump*=1.-on*.8;
+        float rS=mix(texture2D(uNoise,P/41.,2.2).a,texture2D(uNoise,vec2(P.x+P.y,vW.y*1.5)/43.,2.2).a,sd), px=length(fwidth(vW)); tBump=(nF.g*.05*(1.-.6*sn)+texture2D(uNoise,P/23.,1.5).r*.2*(1.-on)+rS*rk*1.2*(1.-.7*sn))*near/(1.+px*px*9.); tBump*=1.-on*.8;
         diffuseColor.rgb=col;`)
         .replace('#include <roughnessmap_fragment>', 'float roughnessFactor=tRough;')
         .replace('#include <normal_fragment_maps>', 'normal=bumpN(normal,-vViewPosition,tBump,faceDirection);')
@@ -111,7 +111,8 @@ const Water = {
          vec2 w=normalize(uWindV+vec2(.01)); float ws=.4+min(length(uWindV)*.07,1.1); float fade=1./(1.+length(vViewPosition)*.0016);
          vec2 a=vec2(0.); for(int i=0;i<3;i++){ float f=i==0?46.:i==1?15.:5.3; vec2 o=w*uTime*(i==0?.9:i==1?.6:.45)/f+float(i)*.37; float e=.012; float h0=texture2D(uNoise,P/f+o).r,h1=texture2D(uNoise,P/f+o+vec2(e,0.)).r,h2=texture2D(uNoise,P/f+o+vec2(0.,e)).r; a+=vec2(h1-h0,h2-h0)/e*(i==0?.05:i==1?.055:.05); }
          float wd=distance(P,uWash.xy); float wr=uWash.w*exp(-wd*wd/700.); a+=normalize(P-uWash.xy+.01)*sin(wd*2.2-uTime*16.)*wr*.5;
-         vec3 wn=normalize(vec3(-a.x*ws*fade,1.,-a.y*ws*fade)); normal=normalize((viewMatrix*vec4(wn,0.)).xyz);`);
+         vec3 wn=normalize(vec3(-a.x*ws*fade,1.,-a.y*ws*fade)); normal=normalize((viewMatrix*vec4(wn,0.)).xyz);`)
+        .replace('#include <opaque_fragment>', 'outgoingLight=min(outgoingLight,vec3(1.35));\n#include <opaque_fragment>');
     };
     this.mesh = new T.Mesh(g, this.mat); this.mesh.position.y = SEA; this.mesh.receiveShadow = true; this.mesh.renderOrder = 2; return this.mesh;
   }
