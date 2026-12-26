@@ -2,7 +2,7 @@
 
 A 3D cargo helicopter simulator in one HTML file. Open `index.html` in a desktop browser with WebGL 2. No server, install or network connection is needed.
 
-You start with a worn UH-60 that can only carry cargo on the hook. Take contracts, fly the load, get paid, keep the aircraft alive, and work up to a refurbished cabin, a CH-47, a CH-53, an MH-60R, a V-22, an MH-6, an AH-64 and armed variants.
+You start with a worn UH-60 that can only carry cargo on the hook. Take contracts, fly the load, get paid, keep the aircraft alive, and work up to a refurbished cabin, a CH-47, a CH-53, an MH-60R, a V-22, an MH-6, an AH-64, the four-fan CH-180L and armed variants.
 
 ## First flight
 
@@ -42,10 +42,24 @@ You start with a worn UH-60 that can only carry cargo on the hook. Take contract
 | AH-64 Upgrade I, Guardian | 100 | 300 | 23,000 lb | 11,000 lb | 10 |
 | AH-64 Upgrade II, Crimson | 200 | 300 | 29,000 lb | 11,000 lb | 10 |
 | AH-64 Upgrade III, Shooting Star | 200 | 200 | 18,650 lb | 11,000 lb | 8 |
+| CH-180L Goliath | 175 | 50 | 48,000 lb | 40,000 lb | 2 |
+| CH-180L Upgrade I, AH conversion | 175 | 50 | 60,000 lb | 40,000 lb | 5 |
+| CH-180L Upgrade II, EW GROSS | 155 | 50 | 57,600 lb | 40,000 lb | 6 |
+| CH-180L Upgrade III, Cruiser | 155 | 350 | 81,600 lb | 40,000 lb | 10 |
 
 Armor absorbs damage before internals do. At zero internals the aircraft is lost. A sling load counts against payload at half its weight, up to the hook rating.
 
 The Osprey's nacelles tilt by themselves: it hovers like a helicopter and turns into an airplane from about 45 to 110 knots. Its support rating counts only while a weapon fit is mounted.
+
+## The CH-180L and its magnet
+
+The Goliath is fictional: four ducted fans, eight windows, and an 80,000 lb lifting magnet instead of a hook. The fans lean only 20 degrees, so it tops out near 110 knots.
+
+`G` switches the magnet on and it lowers itself. Hover over the load and it pulls itself on and grabs. `G` again switches it off and lets go, and `F` and `R` move the cable as usual. Steel loads stick directly; anything else is lifted by a steel plate on slings. Battle tanks, knocked-out tanks, locomotives and forging presses are too heavy for every other aircraft.
+
+## Testing mode
+
+**Testing mode** on the main menu starts a separate company with every aircraft, upgrade and ground vehicle unlocked. Your career save is not read or changed. The tablet gains a **Testing** page: repair and rearm anywhere, endless ammunition or fuel, no damage, practice targets, loads to lift, weather, time of day, and moving to any site. Upgrades can be removed again on the **Aircraft** page. Nothing from testing mode is saved.
 
 ## Flight sticks and HOTAS
 
@@ -68,6 +82,8 @@ The Osprey starts with a twin 14.5 mm door gun on the left that takes a third of
 The Little Bird carries either people or weapons, never cargo. It starts with 7.62 mm gunners on both sides, or six infantry on the outside benches. Upgrade I adds two pods of 14 rockets, two Hellfires a side, and 20 mm, twin 14.5 mm, 12.7 mm or 7.62 mm gunpods. Upgrade II makes it quieter, so hostiles notice it later and hit it less. Upgrade III adds a mine setter with 8 mines, a radar jammer pod, and lines that blast a lane through a minefield, each with 7.62 mm gunpods.
 
 The Apache has a chin gun that follows your view and four hardpoints. Pick 4 Hellfires, a 32-rocket pod or 2 Mavericks for each one on the **Fit** page. Upgrade I puts a radar on the mast that finds hidden vehicles and high aircraft, and gives the 30 mm rounds fins that follow a locked target. Upgrade II adds four more chin guns: 50 mm semi-automatic (120 RPM), 30 mm incendiary, 27 mm (1,870 RPM) and twin 14.5 mm (400 RPM). Upgrade III swaps both engines for one jet, which pushes whenever you fly nose down or hold a cruise.
+
+The CH-180L starts with two optional 12.7 mm gatlings at the ramp. Upgrade I adds a 155 mm howitzer that replaces the bay, drops under the belly before it fires, moves only 5 degrees and shoves the aircraft backwards (12 rounds); a side 105 mm howitzer (36 rounds) and a side 27 mm cannon, alone or together; or a ramp rack of 48 Hellfires. Upgrade II adds the tall radome, four jamming pods and the longest radar range, with jamming that lasts twice as long. Upgrade III adds 12 vertical launch cells. Each missile splits into four munitions that chase their own targets.
 
 `U` works the mission system: it jams radars in a radar fit and drops a sonobuoy in a submarine hunter fit. `F` lowers the dipping sonar.
 
