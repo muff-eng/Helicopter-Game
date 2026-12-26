@@ -2,7 +2,7 @@
 
 A 3D cargo helicopter simulator in one HTML file. Open `index.html` in a desktop browser with WebGL 2. No server, install or network connection is needed.
 
-You start with a worn UH-60 that can only carry cargo on the hook. Take contracts, fly the load, get paid, keep the aircraft alive, and work up to a refurbished cabin, a CH-47, a CH-53, an MH-60R and armed variants.
+You start with a worn UH-60 that can only carry cargo on the hook. Take contracts, fly the load, get paid, keep the aircraft alive, and work up to a refurbished cabin, a CH-47, a CH-53, an MH-60R, a V-22 and armed variants.
 
 ## First flight
 
@@ -30,8 +30,24 @@ You start with a worn UH-60 that can only carry cargo on the hook. Take contract
 | MH-60R Upgrade II, submarine hunter fit | 100 | 75 | 20,480 lb | 9,700 lb | 9 |
 | MH-60R Upgrade III | 100 | 90 | 18,204 lb | 6,620 lb | 10 |
 | MH-60R Upgrade III, coaxial rotor fit | 100 | 90 | 21,997 lb | 11,620 lb | 10 |
+| V-22 Osprey | 125 | 20 | 35,000 lb | 12,500 lb | 2 |
+| V-22 Upgrade I | 125 | 20 | 35,000 lb | 15,500 lb | 2 |
+| V-22 Upgrade II | 125 | 50 | 38,500 lb | 15,500 lb | 6 |
+| V-22 Upgrade III | 125 | 100 | 43,750 lb | 19,500 lb | 10 |
 
 Armor absorbs damage before internals do. At zero internals the aircraft is lost. A sling load counts against payload at half its weight, up to the hook rating.
+
+The Osprey's nacelles tilt by themselves: it hovers like a helicopter and turns into an airplane from about 45 to 110 knots. Its support rating counts only while a weapon fit is mounted.
+
+## Flight sticks and HOTAS
+
+Plug the stick in, press any button on it, then open **Flight stick** from the main or pause menu. Separate sticks, throttles and pedals work together. The game guesses a layout; **Guided setup** asks you to move each control and press a few buttons. Every axis and button can be set by hand, reversed or cleared, with a dead zone and response curve.
+
+In assisted flight the middle of the throttle holds height, forward climbs and back descends. In manual flight the throttle is the collective and takes over once it matches the current setting. In the gunner seat the stick aims the gun. Gamepads need no setup.
+
+## Gunner seat
+
+With a weapon aboard, `Y` puts you on the gun while an AI pilot flies. It takes off if needed, flies to the job or the nearest hostiles, and holds the aircraft so the selected weapon can bear. `W S` moves closer or farther, `Space` and `Left Shift` change height, `A D` reverses the circle, `H` marks a point to circle, `V` looks at the target, `C` switches between the gun and the outside view, and the wheel zooms. `Y` gives you the controls back.
 
 ## Weapons
 
@@ -39,20 +55,25 @@ Armor absorbs damage before internals do. At zero internals the aircraft is lost
 
 The Seahawk's fits decide what it carries: Hellfires in every fit, plus a bay machine gun, a 46 mm cannon whose rounds follow a locked target, 20 loitering munitions that pick their own targets, or torpedoes. The EWAR fit swaps the hook and cabin for a radome, a target designator and a jammer. The submarine hunter fit swaps them for a dipping sonar and 25 sonobuoys.
 
-`U` works the mission system: it jams radars in the EWAR fit and drops a sonobuoy in the submarine hunter fit. `F` lowers the dipping sonar.
+The Osprey starts with a twin 14.5 mm door gun on the left that takes a third of the bay. Upgrade II adds a rack of 12 Hellfires in the bay, 20 mm cannons on both sides, or a 105 mm howitzer firing out of the ramp with 24 rounds, or 40 with the external racks. Upgrade III adds a tail radar with gunpods, torpedoes with sonobuoys, or gunpods with 250 lb bombs, and keeps the whole bay and the hook.
+
+`U` works the mission system: it jams radars in a radar fit and drops a sonobuoy in a submarine hunter fit. `F` lowers the dipping sonar.
 
 ## Radar, naval and strike contracts
 
 | Contract | Needs | Job |
 | --- | --- | --- |
-| AWACS support | EWAR radome | Circle a battlefield and tag targets for friendly armor and infantry |
-| SAM strike | EWAR radome | Stay low, jam the radars, pop up and destroy each site |
-| Jamming escort | EWAR radome | Cover a transport past radar sites |
-| Overdue trawler | EWAR radome | Check radar contacts at sea until you find the right boat |
+| AWACS support | Radar fit | Circle a battlefield and tag targets for friendly armor and infantry |
+| SAM strike | Radar fit | Stay low, jam the radars, pop up and destroy each site |
+| Jamming escort | Radar fit | Cover a transport past radar sites |
+| Overdue trawler | Radar fit | Check radar contacts at sea until you find the right boat |
 | ASW strike | Submarine hunter | Find and sink submarines before they reach the carrier group |
 | Fast-boat defence | Support 4 | Sink attack boats running at the carrier |
 | Column strike | Support 8 | Break up a moving convoy |
 | Sea rescue | Rescue hoist | Hoist survivors from a life raft |
+| Mechanized assault | Osprey Upgrade I | Carry a fighting vehicle and its infantry to the front, then support their attack |
+| Battalion airlift, Emplacement support | Osprey Upgrade I | Move large troop groups, or a gun on the hook with its crew in the cabin |
+| Tiltrotor express, Same-hour parts | Osprey | Urgent freight on a clock only a tiltrotor can beat |
 
 The carrier CVN Resolute sits off Port Calder. It has landing pads, fuel, ammunition and its own cargo runs.
 

@@ -42,6 +42,17 @@ const AIR = {
     camK: 1, body: [1.35, -4.9, 5], blades: 1.42, names: ['Saltbox', 'Petrel', 'Nor\'easter', 'Barnacle'],
     pts: [[0, -1.0, -4.5], [0, -1.15, -2.5], [0, -1.15, 2.2], [1.1, -1.0, 0], [-1.1, -1.0, 0], [0, -.3, 9], [2.1, -.2, 8.9], [-2.1, -.2, 8.9], [0, 2.3, 10.2], [1.1, .6, 1], [-1.1, .6, 1]], hubs: [[0, 2.06, 0, 8.18]],
     configs: { transport: 'Utility', mg: 'Utility with 12.7 mm bay gun', ewar: 'EWAR radome', asw: 'Submarine hunter', c46: '46 mm tracking cannon', loit: '20 loitering munitions', coax: 'Coaxial heavy lift' }
+  },
+  v22: {
+    name: 'V-22 Osprey', short: 'Osprey', price: 480000, tier: 3, sell: .5, liv: 'haze', cfg0: 'gun', tilt: 1, blurb: 'Lifts like a helicopter, then swings its rotors forward and leaves everything else behind. Tough inside, thin-skinned, and armed on the left side as delivered. Its upgrades make it a troop carrier, a missile gunship, or a freighter that can do nearly anything.',
+    // percentages are taken from the base weight and add together. The support rating belongs to fits that carry a weapon
+    stats: ac => { const u = ac.up; return [125, 20 + (u.mconv ? 30 : 0) + (u.over ? 50 : 0), 35000 * (1 + (u.mconv ? .1 : 0) + (u.over ? .15 : 0)), 12500 + (u.inf ? 3000 : 0) + (u.over ? 4000 : 0), ac.config === 'transport' ? 0 : Math.min(10, 2 + (u.mconv ? 4 : 0) + (u.over ? 5 : 0))]; },
+    title: ac => ac.up.over ? 'YV-22D Osprey' : ac.up.mconv ? 'MV-22G Osprey' : 'V-22 Osprey', part: { rotor: 'Proprotors', tail: 'Cross-shaft' },
+    crew: 360, fuelCap: 3300, burn: 1.7, tmax: 268000, R: 9.5, discs: 2, vne: 116, pMax: 25, rMax: 34, resp: 2.3, yaw: .7, climb: 10, I: [240000, 230000, 190000], drag: [62, 60, 4.7], hookK: 1, cab: 1, pax: 24, winch: [4, 36], wearK: 1.25, hotK: 5000, ref: 35000,
+    comp: { rotor: 90000, tail: 46000, engine: 150000, trans: 128000, gear: 24000, fuselage: 92000, avionics: 52000, fuel: 24000, interior: 26000 }, service: 7200, refurb: 300000,
+    big: 1, camK: 1.45, body: [1.6, -7.2, 5.6], blades: 1.64, names: ['Changeling', 'Fish Hawk', 'Two Minds', 'Hinge'],
+    pts: [[0, -1.0, -7.4], [0, -1.5, -5], [0, -1.5, 2.6], [1.9, -1.3, 1], [-1.9, -1.3, 1], [0, .5, 8.6], [2.8, 2.6, 8.4], [-2.8, 2.6, 8.4], [7.4, 1.2, 0], [-7.4, 1.2, 0], [1.2, .7, 0], [-1.2, .7, 0]], hubs: [[6.9, 1.42, 0, 5.8, 2.4], [-6.9, 1.42, 0, 5.8, 2.4]],
+    configs: { gun: 'Transport with 14.5 mm door gun', transport: 'Transport, unarmed', hellbay: 'Bay rack of 12 Hellfires', dual20: '20 mm cannon on both sides', how1: 'Rear 105 mm howitzer', how40: 'Rear howitzer, external ammunition', radar: 'Tail radar suite and gunpods', torp: 'Torpedo hardpoints', pods: 'Gunpods and 250 lb bombs' }
   }
 };
 // each upgrade edits the performance block returned by perf()
@@ -71,9 +82,14 @@ const UPG = {
     { id: 'elec', name: 'Upgrade I: Electronics Overhaul', cost: 165000, tier: 2, hours: 10, d: 'Every electronic system in the airframe replaced, with a small engine upgrade: +25 internals, support 5/10, 10% heavier. Unlocks the optional floor-mounted EWAR radome, which takes the place of the hook and cabin and opens radar and electronic warfare contracts.', fx: p => { p.tmax *= 1.07; p.hotK = 5200; p.maintK *= 1.1; } },
     { id: 'asw', name: 'Upgrade II: Advanced ASW Overhaul', cost: 460000, tier: 3, hours: 18, req: 'elec', cfg: 'asw', d: 'Full submarine-hunting suite: a dipping sonar in place of the sling hook, external torpedo mounts and a bay of 25 sonobuoys in place of the cabin. +4 support, 9,700 lb payload, 25% heavier, no cargo at all. Swap back to the utility fit whenever you want the hook again.', fx: p => { p.tmax *= 1.04; p.fuelCap += 260; } },
     { id: 're', name: 'Upgrade III: R/E Conversion', cost: 990000, tier: 4, hours: 28, req: 'asw', d: 'Experimental: support 10/10, +15 armor, 10% heavier. Unlocks a side-mounted 46 mm cannon with rounds that steer themselves onto a locked target, a rack of 20 loitering munitions that find their own, and a second rotor that turns the aircraft into a coaxial heavy lifter.', fx: p => { p.tmax *= 1.08; p.hotK = 8200; p.maintK *= 1.3; } }
+  ],
+  v22: [
+    { id: 'inf', name: 'Upgrade I: Infantry Reimbursement', cost: 210000, tier: 3, hours: 10, d: 'Rebuilds the cabin and frame around troops: +3,000 lb payload, eight more seats and 25% more pay for moving soldiers. Opens battalion airlifts, emplacement support and mechanized assaults, which carry a 12,000 lb infantry fighting vehicle in the bay and put it down on the front line.', fx: p => { p.pax += 8; p.ifv = p.trp = 1; p.tmax *= 1.05; } },
+    { id: 'mconv', name: 'Upgrade II: M Conversion', cost: 640000, tier: 3, hours: 20, req: 'inf', d: 'Turns the Osprey into a gunship that fights from a distance: +30 armor, +4 support, 10% heavier. Unlocks a rack of 12 Hellfires in place of the cargo bay, a semi-automatic 20 mm cannon on each side, and a 105 mm howitzer firing out of the rear ramp with 24 rounds, or 40 with external ammunition.', fx: p => { p.tmax *= 1.08; p.maintK *= 1.25; p.ref = 38500; p.hotK = 5600; } },
+    { id: 'over', name: 'Upgrade III: System Overhaul', cost: 1280000, tier: 4, hours: 30, req: 'mconv', d: 'Advanced engines, durable proprotors and composite armor: +4,000 lb payload, +50 armor, +5 support, 15% heavier. Unlocks external mounts that leave the hook and the whole bay free for cargo: a tail radar suite with five-barrel 12.7 mm gunpods, four torpedoes with sonobuoys, or gunpods with four 250 lb bombs.', fx: p => { p.tmax *= 1.16; p.vne *= 1.06; p.hotK = 9500; p.maintK *= 1.25; p.wearK *= .75; p.hookK = 2; p.winchK = 1.6; p.stab = 1; p.ref = 43750; } }
   ]
 };
-const NO_BAY = { ewar: 1, asw: 1, loit: 1 }; // fits that take the whole cabin
+const NO_BAY = { ewar: 1, asw: 1, loit: 1, hellbay: 1, how1: 1, how40: 1 }; // fits that take the whole cabin
 const CFG = {
   transport: (p, ac) => { if (ac.type === 'mh60r') p.guns = ['hell']; }, smallarms: p => { p.pax = Math.min(p.pax, 8); p.maintK *= 1.12; p.guns = ['door']; },
   attack: p => { p.pax = Math.min(p.pax, 4); p.maintK *= 1.6; p.tmax *= 1.12; p.burn *= 1.12; p.drag[2] *= 1.12; p.guns = ['gat', 'rocket', 'hell', 'bomb']; },
@@ -86,10 +102,19 @@ const CFG = {
   asw: p => { p.cab = p.pax = p.hookK = p.sar = 0; p.why = p.hwhy = 'The sonar and sonobuoys take the place of all cargo'; p.dip = 1; p.winchK = 2.4; p.maintK *= 1.25; p.caps = { hell: 8 }; p.guns = ['torp', 'hell']; p.stock = ['buoy']; },
   c46: p => { p.cab = .5; p.pax = Math.min(p.pax, 5); p.maintK *= 1.2; p.guns = ['c46', 'hell']; },
   loit: p => { p.cab = p.pax = p.hookK = p.sar = 0; p.why = p.hwhy = 'The loitering munitions leave room for external mounts only'; p.maintK *= 1.25; p.guns = ['loit', 'hell']; },
+  // Osprey: the door gun and its crew fill a third of the bay
+  gun: p => { p.cab = 2 / 3; p.pax = Math.floor(p.pax * 2 / 3); p.maintK *= 1.08; p.guns = ['tw14']; },
+  hellbay: p => { p.cab = p.pax = 0; p.why = 'The missile rack takes the place of the cargo bay: sling loads only'; p.caps = { hell: 12 }; p.maintK *= 1.2; p.guns = ['hell']; },
+  dual20: p => { p.cab = .4; p.pax = Math.min(p.pax, 10); p.maintK *= 1.15; p.guns = ['dual20']; },
+  how1: p => { p.cab = p.pax = 0; p.why = 'The howitzer takes the place of the cargo bay: sling loads only'; p.maintK *= 1.35; p.guns = ['how1']; },
+  how40: p => { CFG.how1(p); p.caps = { how1: 40 }; p.drag[2] *= 1.08; },
+  radar: p => { p.radar = p.jam = 1; p.maintK *= 1.2; p.drag[2] *= 1.05; p.guns = ['gat', 'tag']; },
+  torp: p => { p.buoy = 1; p.caps = { buoy: 16 }; p.maintK *= 1.18; p.drag[2] *= 1.05; p.guns = ['torp']; p.stock = ['buoy']; },
+  pods: p => { p.caps = { b250: 4 }; p.maintK *= 1.15; p.drag[2] *= 1.05; p.guns = ['gat', 'b250']; },
   coax: p => { p.hookK = 2; p.winchK = 1.6; p.pax += 4; p.tmax *= 1.42; p.vne *= 1.1; p.burn *= 1.35; p.discs = 2; p.ref = 21996; p.maintK *= 1.35; p.guns = ['hell']; }
 };
-const CFG_UP = { ramp: 'super', cannon: 'king', bombs: 'king', smart: 'king', ewar: 'elec', c46: 're', loit: 're', coax: 're' };
-const CFG_COST = { uh60: { transport: [3500, 3], smallarms: [4500, 3], attack: [14000, 7] }, ch47: { transport: [18000, 8], gunship: [42000, 12] }, ch53: { transport: [6000, 3], ramp: [9000, 3], cannon: [14000, 4], bombs: [26000, 6], smart: [32000, 6] }, mh60r: { transport: [6000, 3], mg: [7500, 3], ewar: [22000, 5], asw: [28000, 7], c46: [26000, 5], loit: [32000, 5], coax: [54000, 12] } };
+const CFG_UP = { ramp: 'super', cannon: 'king', bombs: 'king', smart: 'king', ewar: 'elec', c46: 're', loit: 're', coax: 're', hellbay: 'mconv', dual20: 'mconv', how1: 'mconv', how40: 'mconv', radar: 'over', torp: 'over', pods: 'over' };
+const CFG_COST = { uh60: { transport: [3500, 3], smallarms: [4500, 3], attack: [14000, 7] }, ch47: { transport: [18000, 8], gunship: [42000, 12] }, ch53: { transport: [6000, 3], ramp: [9000, 3], cannon: [14000, 4], bombs: [26000, 6], smart: [32000, 6] }, mh60r: { transport: [6000, 3], mg: [7500, 3], ewar: [22000, 5], asw: [28000, 7], c46: [26000, 5], loit: [32000, 5], coax: [54000, 12] }, v22: { gun: [8000, 3], transport: [5000, 2], hellbay: [30000, 6], dual20: [18000, 4], how1: [38000, 8], how40: [46000, 9], radar: [30000, 6], torp: [32000, 6], pods: [24000, 5] } };
 const cfgUp = (type, c) => UPG[type].find(u => u.cfg === c || u.id === CFG_UP[c]) || null;
 // Cargo bay designs. Player picks a layout, then colours, floor and lighting.
 const BAYS = {
@@ -106,6 +131,9 @@ const GUNS = {
   door: { name: '20 mm door cannon', cap: 120, cost: 14, rate: .24, semi: 1, dmg: 48, blast: 2.4, spread: .0025, arc: [.3, 2.85, -1.2, .4], crew: 1.1, look: 'Look left to aim' },
   ramp: { name: '12.7 mm ramp gun', cap: 700, cost: 2.4, rate: .1, dmg: 24, blast: 1.2, spread: .004, arc: [2.0, 4.28, -1.1, .35], crew: .35, look: 'Look behind to aim' },
   mgun: { name: '12.7 mm bay gun', cap: 700, cost: 2.4, rate: .1, dmg: 24, blast: 1.2, spread: .004, arc: [-2.85, -.3, -1.2, .4], crew: .35, look: 'Look right to aim' },
+  tw14: { name: '14.5 mm twin cannon', cap: 900, cost: 4, rate: 60 / 498, dmg: 34, blast: 1.6, spread: .0035, arc: [.3, 2.55, -1.2, .4], crew: .4, look: 'Look left to aim' },
+  dual20: { name: '20 mm side cannon', cap: 240, cost: 14, rate: .24, semi: 1, dmg: 48, blast: 2.4, spread: .0025, arc: Object.assign([.35, 2.6, -1.2, .4], { mir: 1 }), crew: 1.1, look: 'Look out of either side to aim' },
+  how1: { name: '105 mm howitzer', cap: 24, cost: 950, rate: 2.4, dmg: 700, blast: 20, arc: [PI - .42, PI + .42, -.8, .16], vm: 420, ac: 0, look: 'Look behind to aim', how: 1 },
   gat: { name: '12.7 mm guns', cap: 1000, cost: 2.4, rate: .12, dmg: 26, blast: 1.2, spread: .004, arc: [-.9, .9, -.95, .3] },
   rocket: { name: 'Rockets', cap: 38, cost: 240, rate: .16, dmg: 110, blast: 9, arc: [-.45, .45, -.75, .25], vm: 520, ac: 560 },
   hell: { name: 'Hellfire', cap: 8, cost: 3200, rate: 1.1, dmg: 560, blast: 8, lock: .5, arc: [-.8, .8, -1, .3], vm: 330, ac: 260 },
@@ -116,9 +144,9 @@ const GUNS = {
   torp: { name: 'Torpedoes', cap: 4, cost: 7500, rate: 1.5, dmg: 1, blast: 6, drop: 1, water: 1 },
   tag: { name: 'Target designator', tool: 1, lock: .3, arc: [-PI, PI, -1.5, .7] },
   buoy: { name: 'Sonobuoys', cap: 25, cost: 160 },
-  how: { name: '105 mm howitzers', cap: 24, cost: 950, rate: 1.7, dmg: 700, blast: 20, arc: [-.4, .4, -.75, .25], vm: 420, ac: 0 }
+  how: { name: '105 mm howitzers', cap: 24, cost: 950, rate: 1.7, dmg: 700, blast: 20, arc: [-.4, .4, -.75, .25], vm: 420, ac: 0, how: 1 }
 };
-const HEAVY = ['hell', 'bomb', 'how', 'b250', 'b500', 'c46', 'loit'], NEED_SUP = [0, 2, 3, 6, 8];
+const HEAVY = ['hell', 'bomb', 'how', 'how1', 'b250', 'b500', 'c46', 'loit'], NEED_SUP = [0, 2, 3, 6, 8];
 const capOf = (p, g) => p.caps?.[g] ?? (g === 'hell' && p.sar !== undefined ? 16 : GUNS[g].cap); // Seahawk mounts carry twice the Hellfires
 const armsOf = p => [...p.guns.filter(g => !GUNS[g].tool), ...(p.stock || [])];
 const TIERS = [['Unknown Operator', 0, 'Small local loads. Customers are cautious.'], ['Local Contractor', 70, 'Longer routes, vehicles and two active contracts.'], ['Established Transport Company', 200, 'Chinook purchase, military logistics, heavy freight.'], ['Regional Logistics Provider', 430, 'Mountain and contested deliveries, three active contracts.'], ['Major Military & Industrial Contractor', 800, 'Experimental cargo and combat support.'], ['Elite Aviation Contractor', 1350, 'The heaviest, most demanding work in the region.']];
@@ -176,7 +204,7 @@ const CARGO = {
   bird: { n: 'survey sensor', s: [1.2, 1, 4.2], m: [260, 420], fr: 1.2, tow: 1, mk: b => { const y = M(0xe5b52a, .4, .1); b.loft([[-2.1, .05, .05], [-1.6, .24, .24], [.8, .26, .26], [2, .1, .1]].map(q => ({ z: q[0], yb: .5 - q[1], yt: .5 + q[2], w: q[1] })), 16, y); for (let i = 0; i < 4; i++) { const a = i / 4 * TAU + PI / 4; b.box(Math.cos(a) * .32, .5 + Math.sin(a) * .32, 1.75, .5, .03, .5, MAT.black, { rz: a, c: 1 }); } b.cyl(0, .5, -.4, .27, .5, MAT.black, { rx: -PI / 2, s: 16 }); } },
   bucket: { n: 'water bucket', s: [2, 1.6, 2], m: [320, 320], fr: .1, wet: 1, mk: b => { const o = M(0xd9541e, .8, 0, PAT.canvas); b.cyl(0, 0, 0, .72, 1.5, o, { r2: 1.0, s: 24, open: 1 }); b.cyl(0, .03, 0, .7, .04, MAT.gun, { s: 24 }); b.tor(0, 1.5, 0, 1.0, .05, MAT.steel, { rx: PI / 2, s: 28 }); for (let i = 0; i < 8; i++) { const a = i / 8 * TAU; b.pipe([Math.cos(a) * .74, .02, Math.sin(a) * .74], [Math.cos(a) * 1.01, 1.5, Math.sin(a) * 1.01], .02, MAT.black, { s: 5 }); } } }
 };
-const CABIN = { parts: 'machine parts', mail: 'mail and parcels', food: 'food and dry goods', meds: 'vaccines and blood', ammo2: 'small-arms ammunition', tools: 'precision tools', batt: 'battery packs' };
+const CABIN = { parts: 'machine parts', mail: 'mail and parcels', food: 'food and dry goods', meds: 'vaccines and blood', ammo2: 'small-arms ammunition', tools: 'precision tools', batt: 'battery packs', ifv: 'infantry fighting vehicle' };
 const VEHS = {
   cargotruck: { name: 'Cargo truck', cost: 38000, tier: 0, type: 'boxtruck', color: 0xd8d6cf, d: 'Runs road-haulage jobs between connected depots on its own while you fly. Earns steady income.' },
   fueltruck: { name: 'Fuel truck', cost: 44000, tier: 1, type: 'fueltruck', color: 0xc9ccc8, d: 'Refuels your aircraft at any landing site without its own fuel, at 15% over base price.' },
