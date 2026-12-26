@@ -60,7 +60,7 @@ const BIND_DEF = {
   engine: ['KeyI', 'Engines start / stop'], hover: ['KeyH', 'Hover hold'], hookDn: ['KeyF', 'Lower hook'], hookUp: ['KeyR', 'Raise hook'],
   cargo: ['KeyG', 'Attach / release sling load'], load: ['KeyL', 'Load / unload cabin'], services: ['KeyB', 'Ground services'], use: ['KeyX', 'Leave / enter vehicle'],
   camera: ['KeyC', 'Next camera'], look: ['KeyV', 'Centre view'], mouseFly: ['KeyM', 'Mouse flying on / off'], lights: ['KeyT', 'Landing light'], nvg: ['KeyN', 'Night vision'],
-  weapon: ['KeyZ', 'Next weapon'], support: ['KeyP', 'Request fire support'], tablet: ['Tab', 'Operations tablet'], track: ['KeyJ', 'Track next contract'], jettison: ['Backspace', 'Emergency jettison']
+  fire: ['KeyK', 'Fire weapon (or left click)'], weapon: ['KeyZ', 'Next weapon'], support: ['KeyP', 'Request fire support'], tablet: ['Tab', 'Operations tablet'], track: ['KeyJ', 'Track next contract'], jettison: ['Backspace', 'Emergency jettison']
 };
 const settings = Object.assign({ quality: 'medium', assist: 'assisted', sens: 1, mouse: 1, invert: false, master: .7, engineVol: .8, ambVol: .7, units: 'aviation', hints: true, shake: true, dayLen: 1, binds: {} }, store.get(SETTINGS_KEY) || {});
 const bind = a => settings.binds[a] || BIND_DEF[a][0];
