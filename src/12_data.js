@@ -33,7 +33,7 @@ const AIR = {
     configs: { transport: 'Transport', ramp: 'Ramp gun', cannon: 'Door cannon', bombs: 'Cannon and 6 × 250 lb', smart: 'Cannon and 2 × 500 lb guided' }
   },
   mh60r: {
-    name: 'MH-60R Seahawk', short: 'Seahawk', price: 325000, tier: 2, sell: .5, liv: 'haze', blurb: 'The first aircraft that arrives armed: two Hellfire mounts on each side, a rescue hoist, a sling hook and a cabin. Its upgrades turn it into a radar aircraft, a submarine hunter or something nobody has a name for yet.',
+    name: 'MH-60R Seahawk', short: 'Seahawk', price: 325000, tier: 2, sell: .5, liv: 'haze', blurb: 'The first aircraft that arrives armed: two mounts on each side for Hellfires or a Maverick, a rescue hoist, a sling hook and a cabin. Its upgrades turn it into a radar aircraft, a submarine hunter or something nobody has a name for yet.',
     // percentages are taken from the base weight and add together. The submarine kit's and coaxial rotor's figures belong to those fits
     stats: ac => { const u = ac.up, asw = ac.config === 'asw', cx = ac.config === 'coax'; return [u.elec ? 100 : 75, u.re ? 90 : 75, 15170 * (1 + (u.elec ? .1 : 0) + (u.re ? .1 : 0) + (asw ? .25 : 0) + (cx ? .25 : 0)), 6620 + (asw ? 3080 : 0) + (cx ? 5000 : 0), Math.min(10, 4 + (u.elec ? 1 : 0) + (asw ? 4 : 0) + (u.re ? 5 : 0))]; },
     title: ac => ac.up.re ? 'YMH-60R Seahawk' : 'MH-60R Seahawk',
@@ -76,20 +76,25 @@ const AIR = {
     configs: { a30: '30 mm chin gun', a50: '50 mm semi-automatic', a30i: '30 mm incendiary', a27: '27 mm rapid fire', a14: 'Twin 14.5 mm' }
   },
   ch180: {
-    name: 'CH-180L Goliath', short: 'Goliath', price: 1350000, tier: 4, sell: .5, liv: 'grey', cfg0: 'transport', tilt: .35, tiltV: [6, 42], duct: 1, mag: 1, blurb: 'The biggest helicopter in the game. Four ducted fans that lean forward to fly, a bay for 50, and a lifting magnet in place of a hook that picks up 80,000 lb, enough for a main battle tank. Slow, thirsty and far too wide for tight landing zones.',
+    name: 'CH-180L Goliath', short: 'Goliath', price: 1350000, tier: 4, sell: .5, liv: 'grey', cfg0: 'transport', tilt: .35, tiltV: [6, 42], duct: 1, mag: 1, blurb: 'The biggest helicopter in the game. Four ducted fans that lean forward to fly, an 80,000 lb bay that seats 50 or takes a main battle tank up the ramp, and a lifting magnet that folds away into the belly. Slow, thirsty and far too wide for tight landing zones.',
     // percentages are taken from the base weight and add together
-    stats: ac => { const u = ac.up; return [175 - (u.gross ? 20 : 0), 50 + (u.cruiser ? 300 : 0), 48000 * (1 + (u.ah ? .25 : 0) - (u.gross ? .05 : 0) + (u.cruiser ? .5 : 0)), 40000, ac.config === 'transport' ? 2 : 2 + (u.ah ? 3 : 0) + (u.gross ? 1 : 0) + (u.cruiser ? 4 : 0)]; },
+    stats: ac => { const u = ac.up; return [175 - (u.gross ? 20 : 0), 50 + (u.cruiser ? 300 : 0), 48000 * (1 + (u.ah ? .25 : 0) - (u.gross ? .05 : 0) + (u.cruiser ? .5 : 0)), 80000, ac.config === 'transport' ? 1 : 2 + (u.ah ? 3 : 0) + (u.gross ? 1 : 0) + (u.cruiser ? 4 : 0)]; },
     title: ac => ac.up.cruiser ? 'CH-180L Cruiser' : ac.up.gross ? 'EH-180L Goliath' : ac.up.ah ? 'AH-180L Goliath' : 'CH-180L Goliath', part: { rotor: 'Ducted fans', tail: 'Cross-shafts' },
-    crew: 540, fuelCap: 8000, burn: 4.6, tmax: 610000, R: 9, discs: 4, vne: 57, pMax: 17, rMax: 21, resp: 1.55, yaw: .4, climb: 7, I: [980000, 1050000, 760000], drag: [150, 140, 19.5], hookK: 2, winchK: 1.8, cab: 1, pax: 50, winch: [.1, 42], hook0: 7, wearK: 1.35, hotK: 5600, ref: 48000,
+    crew: 540, fuelCap: 8000, burn: 4.6, tmax: 760000, R: 9, discs: 4, vne: 57, pMax: 17, rMax: 21, resp: 1.55, yaw: .4, climb: 7, I: [980000, 1050000, 760000], drag: [150, 140, 19.5], hookK: 1, winchK: 1.8, cab: 1, pax: 50, winch: [.03, 42], hook0: 7, wearK: 1.35, hotK: 5600, ref: 48000,
     comp: { rotor: 210000, tail: 90000, engine: 330000, trans: 260000, gear: 52000, fuselage: 210000, avionics: 90000, fuel: 52000, interior: 48000 }, service: 15500, refurb: 720000,
     big: 1, camK: 2.05, body: [2.4, -13.4, 11.8], exit: [-5.4, -2.5], park: [3.5, 13], names: ['Ox', 'Tow Truck', 'Overkill', 'Mountain'],
     pts: [[0, -1.5, -13.4], [0, -2.1, -10.6], [0, -2.15, 5], [3.2, -2.1, -3], [-3.2, -2.1, -3], [3.2, -2.1, 3.4], [-3.2, -2.1, 3.4], [0, 1.2, 13.4], [5.6, .9, 13.2], [-5.6, .9, 13.2], [12, 1.1, -8.1], [-12, 1.1, -8.1], [12, 1.1, 8.1], [-12, 1.1, 8.1], [8.3, .9, -11.8], [-8.3, .9, -11.8], [8.3, .9, 11.8], [-8.3, .9, 11.8], [0, 2.3, 0]], hubs: [[8.3, 1.75, -8.1, 3.7, 0], [-8.3, 1.75, -8.1, 3.7, 0], [8.3, 1.75, 8.1, 3.7, 0], [-8.3, 1.75, 8.1, 3.7, 0]],
     configs: { transport: 'Transport, unarmed', rgat: 'Twin rear 12.7 mm gatlings', h155: '155 mm belly howitzer', h105: 'Side 105 mm howitzer', s27: 'Side 27 mm rapid fire', ac130: 'Side 105 mm and 27 mm', hell48: 'Ramp rack of 48 Hellfires', gross: 'EW GROSS radar suite', vls: 'Cruiser missile cells' }
   }
 };
-// Apache hardpoints: what one rail takes, picked separately for each of the four
-const PYL = { hell: ['4 Hellfires', 4], rocket: ['32-rocket pod', 32], mav: ['2 Mavericks', 2] }, PYL_N = ['Left outer', 'Left inner', 'Right inner', 'Right outer'], PYL_COST = 900;
-const pylOf = ac => ac._pyl || ac.pyl || ['hell', 'rocket', 'rocket', 'hell'], pylCaps = P => P.reduce((o, k) => (o[k] = (o[k] || 0) + PYL[k][1], o), {});
+// hardpoints: what one rail takes, picked separately for each of the four. one = only that many per side
+const PYLS = {
+  ah64: { k: { hell: ['4 Hellfires', 4], rocket: ['32-rocket pod', 32], mav: ['2 Mavericks', 2] }, def: ['hell', 'rocket', 'rocket', 'hell'] },
+  mh60r: { k: { none: ['Empty', 0], hell: ['4 Hellfires', 4], mav: ['1 Maverick', 1] }, def: ['hell', 'hell', 'hell', 'hell'], one: 'mav' }
+}, PYL_N = ['Left outer', 'Left inner', 'Right inner', 'Right outer'], PYL_COST = 900;
+const pylOf = ac => ac._pyl || ac.pyl || PYLS[ac.type].def, pylBusy = (ac, i) => ac.config === 'asw' && (i === 1 || i === 2); // the submarine kit hangs its torpedoes on the inner pair
+const pylCaps = (ac, P = pylOf(ac)) => P.reduce((o, k, i) => { const n = PYLS[ac.type].k[k][1]; if (n && !pylBusy(ac, i)) o[k] = (o[k] || 0) + n; return o; }, {});
+const pylWhy = (ac, i, k) => { const O = PYLS[ac.type], j = [1, 0, 3, 2][i]; return pylBusy(ac, i) ? 'Taken by torpedoes' : O.one === k && pylOf(ac)[j] === k && !pylBusy(ac, j) ? 'One per side' : ''; };
 // each upgrade edits the performance block returned by perf()
 const UPG = {
   uh60: [
@@ -134,14 +139,14 @@ const UPG = {
     { id: 'star', name: 'Upgrade III: Shooting Star', cost: 1450000, tier: 4, hours: 32, req: 'crim', d: 'Both engines make way for one heavy jet engine and everything spare is stripped: 45% lighter and the fastest aircraft in service, for 2 less support and 100 less armor. The jet pushes whenever you fly nose down or hold a cruise.', fx: p => { p.vne = 129; p.climb *= 1.25; p.burn *= 1.7; p.jet = 42000; p.maintK *= 1.35; } }
   ],
   ch180: [
-    { id: 'ah', name: 'Upgrade I: AH Conversion', cost: 950000, tier: 4, hours: 26, d: 'The heaviest weapons ever hung on a helicopter: 25% heavier, +3 support, a quarter less fuel. Unlocks a self-reloading 155 mm howitzer that folds into the bay and dips under the belly to fire, a side-mounted 105 mm howitzer, a side-mounted 27 mm rapid fire cannon, both side guns together, and a rack that rolls 48 Hellfires off the ramp.', fx: p => { p.fuelCap *= .75; p.tmax *= 1.12; p.ref = 57500; p.maintK *= 1.3; } },
+    { id: 'ah', name: 'Upgrade I: AH Conversion', cost: 950000, tier: 4, hours: 26, d: 'The heaviest weapons ever hung on a helicopter: 25% heavier, +3 support, a quarter less fuel. Unlocks a self-reloading 155 mm howitzer that rides inside the bay and only drops out of the belly to fire, a side-mounted 105 mm howitzer, a side-mounted 27 mm rapid fire cannon, both side guns together, and a rack that rolls 48 Hellfires off the ramp.', fx: p => { p.fuelCap *= .75; p.tmax *= 1.12; p.ref = 57500; p.maintK *= 1.3; } },
     { id: 'gross', name: 'Upgrade II: EW GROSS', cost: 880000, tier: 4, hours: 24, req: 'ah', d: 'Generational Radar Other than Stealth Shit. A full AWACS and electronic warfare suite under one tall, ugly radome, with a jamming pod on every fan and more antennas on the stabilizers: +1 support, 5% lighter, 20 less internals. Jams for twice as long, cools down in half the time, and sees 40% farther than any other radar.', fx: p => { p.maintK *= 1.12; } },
     { id: 'cruiser', name: 'Upgrade III: Cruiser Conversion', cost: 2600000, tier: 4, hours: 40, req: 'gross', d: 'Armor that shrugs off tank rounds: +300 armor, +4 support, 50% heavier, with bigger engines to carry it. Unlocks 12 vertical launch cells of Mavericks. Each one breaks open over the enemy into four munitions that pick and chase their own targets. Keeps the radar suite.', fx: p => { p.tmax *= 1.36; p.hotK = 7200; p.burn *= 1.3; p.ref = 78000; p.drag[2] *= 1.27; p.maintK *= 1.4; } }
   ]
 };
 const NO_BAY = { ewar: 1, asw: 1, loit: 1, hellbay: 1, how1: 1, how40: 1, h155: 1, hell48: 1, ac130: 1 }; // fits that take the whole cabin
 const CFG = {
-  transport: (p, ac) => { if (ac.type === 'mh60r') p.guns = ['hell']; if (ac.type === 'ch180') p.jam = 1; }, smallarms: p => { p.pax = Math.min(p.pax, 8); p.maintK *= 1.12; p.guns = ['door']; },
+  transport: (p, ac) => { if (ac.type === 'mh60r') p.guns = ['hell']; if (ac.type === 'ch180') p.veh = 1; }, smallarms: p => { p.pax = Math.min(p.pax, 8); p.maintK *= 1.12; p.guns = ['door']; },
   attack: p => { p.pax = Math.min(p.pax, 4); p.maintK *= 1.6; p.tmax *= 1.12; p.burn *= 1.12; p.drag[2] *= 1.12; p.guns = ['gat', 'rocket', 'hell', 'bomb']; },
   gunship: p => { p.pax = 10; p.maintK *= 2; p.burn *= 1.15; p.drag[2] *= 1.12; p.guns = ['how']; },
   ramp: p => { p.cab = 0; p.pax = 0; p.why = 'The ramp gun leaves no room in the bay: sling loads only'; p.maintK *= 1.1; p.guns = ['ramp']; },
@@ -149,7 +154,7 @@ const CFG = {
   bombs: p => { p.cab = .4; p.pax = Math.min(p.pax, 10); p.maintK *= 1.3; p.guns = ['door', 'b250']; }, smart: p => { p.cab = .4; p.pax = Math.min(p.pax, 10); p.maintK *= 1.35; p.guns = ['door', 'b500']; },
   mg: p => { p.pax = Math.min(p.pax, 8); p.maintK *= 1.06; p.guns = ['hell', 'mgun']; },
   ewar: p => { p.cab = p.pax = p.hookK = p.sar = 0; p.why = p.hwhy = 'The EWAR radome takes the place of the hook and cabin'; p.radar = p.jam = 1; p.maintK *= 1.2; p.drag[2] *= 1.05; p.guns = ['hell', 'tag']; },
-  asw: p => { p.cab = p.pax = p.hookK = p.sar = 0; p.why = p.hwhy = 'The sonar and sonobuoys take the place of all cargo'; p.dip = 1; p.winchK = 2.4; p.maintK *= 1.25; p.caps = { hell: 8 }; p.guns = ['torp', 'hell']; p.stock = ['buoy']; },
+  asw: p => { p.cab = p.pax = p.hookK = p.sar = 0; p.why = p.hwhy = 'The sonar and sonobuoys take the place of all cargo'; p.dip = 1; p.winchK = 2.4; p.maintK *= 1.25; p.guns = ['torp', 'hell']; p.stock = ['buoy']; },
   c46: p => { p.cab = .5; p.pax = Math.min(p.pax, 5); p.maintK *= 1.2; p.guns = ['c46', 'hell']; },
   loit: p => { p.cab = p.pax = p.hookK = p.sar = 0; p.why = p.hwhy = 'The loitering munitions leave room for external mounts only'; p.maintK *= 1.25; p.guns = ['loit', 'hell']; },
   // Osprey: the door gun and its crew fill a third of the bay
@@ -168,21 +173,29 @@ const CFG = {
   pod20: p => { armed(p, 1.15); p.guns = ['p20']; }, pod14: p => { armed(p, 1.15); p.guns = ['p14']; }, pod12: p => { armed(p, 1.15); p.guns = ['p12']; }, pod7: p => { armed(p, 1.1); p.guns = ['p7']; },
   mines: p => { armed(p, 1.2); p.mine = 1; p.guns = ['mine', 'p7']; }, jpod: p => { armed(p, 1.2); p.jam = 1; p.guns = ['p7']; }, mclc: p => { armed(p, 1.25); p.line = 1; p.guns = ['line', 'p7']; },
   // Apache: a chin gun plus whatever hangs from the four hardpoints
-  // CH-180L: jamming pods ride on the forward fans in every fit except the 155
-  rgat: p => { p.jam = 1; p.cab = .8; p.pax = Math.min(p.pax, 40); p.maintK *= 1.08; p.guns = ['rgat']; },
+  // CH-180L: vehicles only fit when the whole bay and the ramp are clear, so only the transport fit takes them
+  rgat: p => { p.cab = .8; p.pax = Math.min(p.pax, 40); p.maintK *= 1.08; p.guns = ['rgat']; },
   h155: p => { p.cab = p.pax = p.hookK = p.mag = 0; p.why = p.hwhy = 'The 155 mm howitzer is so heavy that nothing else can be carried'; p.maintK *= 1.5; p.guns = ['h155']; },
-  h105: p => { p.jam = 1; p.cab = .4; p.pax = Math.min(p.pax, 16); p.maintK *= 1.3; p.guns = ['h105']; },
-  s27: p => { p.jam = 1; p.cab = .5; p.pax = Math.min(p.pax, 20); p.maintK *= 1.25; p.guns = ['s27']; },
-  ac130: p => { p.jam = 1; p.cab = p.pax = 0; p.why = 'The two side guns fill the bay: magnet loads only'; p.maintK *= 1.45; p.guns = ['h105', 's27']; },
-  hell48: p => { p.jam = 1; p.cab = p.pax = 0; p.why = 'The missile rack takes the place of the cargo bay: magnet loads only'; p.caps = { hell: 48 }; p.maintK *= 1.3; p.guns = ['hell']; },
+  h105: p => { p.cab = .4; p.pax = Math.min(p.pax, 16); p.maintK *= 1.3; p.guns = ['h105']; },
+  s27: p => { p.cab = .5; p.pax = Math.min(p.pax, 20); p.maintK *= 1.25; p.guns = ['s27']; },
+  ac130: p => { p.cab = p.pax = 0; p.why = 'The two side guns fill the bay: magnet loads only'; p.maintK *= 1.45; p.guns = ['h105', 's27']; },
+  hell48: p => { p.cab = p.pax = 0; p.why = 'The missile rack takes the place of the cargo bay: magnet loads only'; p.caps = { hell: 48 }; p.maintK *= 1.3; p.guns = ['hell']; },
   gross: p => { p.radar = p.jam = 1; p.ew = 2; p.cab = .5; p.pax = Math.min(p.pax, 20); p.maintK *= 1.2; p.drag[2] *= 1.05; p.guns = ['rgat', 'tag']; },
   vls: p => { p.radar = p.jam = 1; p.ew = 2; p.cab = .3; p.pax = Math.min(p.pax, 12); p.maintK *= 1.35; p.drag[2] *= 1.05; p.guns = ['vls', 'rgat', 'tag']; },
   a30: (p, ac) => apache(p, ac, 'chin'), a50: (p, ac) => apache(p, ac, 'c50'), a30i: (p, ac) => apache(p, ac, 'inc30'), a27: (p, ac) => apache(p, ac, 'c27'), a14: (p, ac) => apache(p, ac, 'x14')
 };
 function armed(p, k) { p.pax = 0; p.why = 'The weapons take the place of the benches'; p.maintK *= k; p.drag[2] *= 1.05; }
-function apache(p, ac, gun) { p.caps = pylCaps(pylOf(ac)); p.guns = [gun, ...['hell', 'rocket', 'mav'].filter(g => p.caps[g])]; if (ac.up.guard) p.guns.push('tag'); if (gun !== 'chin') p.maintK *= 1.1; }
+// Seahawk wings: whatever is hung on the four mounts takes the Hellfires' place in the weapon list. Bare mounts save weight and drag
+function seahawk(p, ac) { const C = pylCaps(ac), P = pylOf(ac).map((k, i) => pylBusy(ac, i) ? 'torp' : k), n = P.filter(k => k === 'none').length; p.caps = { hell: 0, mav: 0, ...C }; p.guns = p.guns.flatMap(g => g === 'hell' ? ['hell', 'mav'].filter(k => C[k]) : [g]); p.empty -= n * 420 * LB; p.drag[2] *= 1 - n * .02; for (const s of [0, 2]) if (P[s] === 'none' && P[s + 1] === 'none') p.sup = Math.max(0, p.sup - 1); }
+function apache(p, ac, gun) { p.caps = pylCaps(ac); p.guns = [gun, ...['hell', 'rocket', 'mav'].filter(g => p.caps[g])]; if (ac.up.guard) p.guns.push('tag'); if (gun !== 'chin') p.maintK *= 1.1; }
 const CFG_UP = { ramp: 'super', cannon: 'king', bombs: 'king', smart: 'king', ewar: 'elec', c46: 're', loit: 're', coax: 're', hellbay: 'mconv', dual20: 'mconv', how1: 'mconv', how40: 'mconv', radar: 'over', torp: 'over', pods: 'over', ahrock: 'ah', ahhell: 'ah', pod20: 'ah', pod14: 'ah', pod12: 'ah', pod7: 'ah', mines: 'util', jpod: 'util', mclc: 'util', a50: 'crim', a30i: 'crim', a27: 'crim', a14: 'crim', h155: 'ah', h105: 'ah', s27: 'ah', ac130: 'ah', hell48: 'ah', gross: 'gross', vls: 'cruiser' };
 const CFG_COST = { uh60: { transport: [3500, 3], smallarms: [4500, 3], attack: [14000, 7] }, ch47: { transport: [18000, 8], gunship: [42000, 12] }, ch53: { transport: [6000, 3], ramp: [9000, 3], cannon: [14000, 4], bombs: [26000, 6], smart: [32000, 6] }, mh60r: { transport: [6000, 3], mg: [7500, 3], ewar: [22000, 5], asw: [28000, 7], c46: [26000, 5], loit: [32000, 5], coax: [54000, 12] }, v22: { gun: [8000, 3], transport: [5000, 2], hellbay: [30000, 6], dual20: [18000, 4], how1: [38000, 8], how40: [46000, 9], radar: [30000, 6], torp: [32000, 6], pods: [24000, 5] }, mh6: { gunners: [2000, 1], transport: [1500, 1], ahrock: [5000, 2], ahhell: [7000, 2], pod20: [6000, 2], pod14: [6000, 2], pod12: [5000, 2], pod7: [4000, 2], mines: [11000, 3], jpod: [12000, 3], mclc: [12000, 3] }, ah64: { a30: [9000, 3], a50: [22000, 4], a30i: [16000, 4], a27: [20000, 4], a14: [15000, 4] }, ch180: { transport: [16000, 4], rgat: [18000, 4], h155: [85000, 12], h105: [52000, 8], s27: [44000, 7], ac130: [78000, 11], hell48: [60000, 9], gross: [70000, 10], vls: [95000, 12] } };
+// bolt-on equipment that goes with any fit. own = already part of that fit, no = cannot go with it
+const OPTS = { ch180: {
+  pods: { name: 'Jamming pods', cost: 26000, hours: 3, own: ['gross', 'vls'], no: ['h155'], why: 'The 155 mm howitzer leaves no weight for pods', d: 'A pod on each forward fan that blinds radars for 14 seconds at a time. +1 support, 900 lb heavier and a little drag.', fx: p => { p.jam = 1; p.sup = Math.min(10, p.sup + 1); p.empty += 900 * LB; p.drag[2] *= 1.02; } },
+  jato: { name: 'JATO boosters', cost: 38000, hours: 4, d: 'Twelve rocket bottles under the four corners of the cargo bay, pointing straight at the ground. Four fire at a time, so there are three boosts per load. 1,800 lb heavier.', fx: p => { p.jato = 1; p.empty += 1800 * LB; p.drag[2] *= 1.02; p.stock = [...(p.stock || []), 'jato']; } }
+} };
+const optOn = (ac, k) => { const O = OPTS[ac.type]?.[k]; return !!O && (O.own?.includes(ac.config) || !!ac.opt?.[k] && !O.no?.includes(ac.config)); };
 const cfgUp = (type, c) => UPG[type].find(u => u.cfg === c || u.id === CFG_UP[c]) || null;
 // Cargo bay designs. Player picks a layout, then colours, floor and lighting.
 const BAYS = {
@@ -232,11 +245,11 @@ const GUNS = {
   h155: { name: '155 mm howitzer', cap: 12, cost: 2400, rate: 6.5, dmg: 2600, blast: 38, arc: [-.0873, .0873, -.1745, 0], vm: 560, ac: 0, how: 1, dip: 1, len: 7.5, push: 165000, boom: 5, eye: [.3, .95], look: 'The howitzer only moves 5 degrees. Point the nose at the target' },
   vls: { name: 'Cluster Mavericks', cap: 12, cost: 8200, rate: 2.2, dmg: 720, blast: 8.5, lock: .45, arc: [-PI, PI, -1.5, .7], vls: 4 },
   tag: { name: 'Target designator', tool: 1, lock: .3, arc: [-PI, PI, -1.5, .7] },
-  buoy: { name: 'Sonobuoys', cap: 25, cost: 160 },
+  buoy: { name: 'Sonobuoys', cap: 25, cost: 160 }, jato: { name: 'JATO boosts', cap: 3, cost: 5200 },
   how: { name: '105 mm howitzers', cap: 24, cost: 950, rate: 1.7, dmg: 700, blast: 20, arc: [-.4, .4, -.75, .25], vm: 420, ac: 0, how: 1 }
 };
 const HEAVY = ['hell', 'bomb', 'how', 'how1', 'b250', 'b500', 'c46', 'loit', 'mav', 'c50', 'line', 'h105', 'h155', 'vls'], NEED_SUP = [0, 2, 3, 6, 8];
-const capOf = (p, g) => p.caps?.[g] ?? (g === 'hell' && p.sar !== undefined ? 16 : GUNS[g].cap); // Seahawk mounts carry twice the Hellfires
+const capOf = (p, g) => p.caps?.[g] ?? GUNS[g].cap;
 const armsOf = p => [...p.guns.filter(g => !GUNS[g].tool), ...(p.stock || [])];
 const TIERS = [['Unknown Operator', 0, 'Small local loads. Customers are cautious.'], ['Local Contractor', 70, 'Longer routes, vehicles and two active contracts.'], ['Established Transport Company', 200, 'Chinook purchase, military logistics, heavy freight.'], ['Regional Logistics Provider', 430, 'Mountain and contested deliveries, three active contracts.'], ['Major Military & Industrial Contractor', 800, 'Experimental cargo and combat support.'], ['Elite Aviation Contractor', 1350, 'The heaviest, most demanding work in the region.']];
 const SLOTS = [1, 2, 2, 3, 3, 4];
@@ -272,9 +285,9 @@ const CARGO = {
   transformer: { n: 'power transformer', s: [2.6, 2.7, 4], m: [7500, 12500], fr: 1.2, tier: 2, heavy: 1, mk: b => { b.box(0, 0, 0, 2.2, .3, 4, MAT.gun); b.box(0, .3, 0, 1.6, 1.7, 3, M(0x7e8a86, .5, .3), { bv: .08 }); for (const s of [-1, 1]) for (let i = 0; i < 9; i++) b.box(s * 1.02, .45, -1.3 + i * .32, .42, 1.4, .05, M(0x7e8a86, .5, .3)); for (let i = 0; i < 3; i++) { b.cyl(-.0, 2, -1 + i, .09, .75, MAT.white, { s: 10 }); for (let k = 0; k < 4; k++) b.cyl(0, 2.1 + k * .15, -1 + i, .16, .05, M(0x7a4a34, .4), { s: 12 }); } b.cyl(-.5, 2.35, 1.2, .3, 1.4, M(0x7e8a86, .5, .3), { rx: -PI / 2, s: 14 }); } },
   turbine: { n: 'turbine nacelle', s: [2.6, 2.7, 6.6], m: [7800, 12800], fr: 1.2, tier: 3, heavy: 1, mk: b => { b.box(0, 0, 0, 2.3, .2, 5.5, MAT.gun); b.box(0, .2, .2, 2.4, 2.4, 5.6, MAT.white, { bv: .4 }); b.cyl(0, 1.4, -2.6, .95, .8, MAT.white, { rx: -PI / 2, r2: .7, s: 20 }); b.sph(0, 1.4, -3.4, .7, MAT.white, { s: 16 }); b.box(0, 2.6, 1.8, .9, .3, 1.2, MAT.galv); } },
   bridge: { steel: 1, n: 'bridge truss section', s: [3.2, 2.2, 8.5], m: [8200, 13500], fr: .4, tier: 3, heavy: 1, mk: b => { const m = M(0x5a6a5e, .6, .3); for (const s of [-1, 1]) { for (const y of [0, 1.9]) b.box(s * 1.45, y, 0, .28, .24, 8.5, m); for (let i = 0; i < 6; i++) { const z = -4 + i * 1.6; b.box(s * 1.45, .2, z, .18, 1.8, .18, m); if (i < 5) b.pipe([s * 1.45, .2, z], [s * 1.45, 1.95, z + 1.6], .07, m); } } for (let i = 0; i < 6; i++) b.box(0, .05, -4 + i * 1.6, 2.9, .2, .22, m); b.box(0, .25, 0, 2.5, .06, 8.3, MAT.steel); } },
-  // only a lifting magnet rated for 80,000 lb can take these. steel = the magnet sits straight on it, no slings
-  mbt: { n: 'main battle tank', s: [3.7, 2.55, 7.9], m: [33500, 35600], fr: .25, tier: 4, heavy: 1, steel: 2, mk: b => VEH.mbt(b, 0x7d7452) },
-  mbtw: { n: 'knocked-out tank', s: [3.7, 2.55, 7.9], m: [31500, 34200], fr: .15, tier: 4, heavy: 1, steel: 2, mk: b => VEH.mbt(b, 0x3f3a31, { hurt: 1 }) },
+  // only the CH-180L can take these, on the magnet or up the ramp. steel = the magnet sits straight on it, no slings
+  mbt: { n: 'main battle tank', s: [3.7, 2.55, 7.9], m: [33500, 35600], fr: .25, tier: 4, heavy: 1, steel: 2, mk: b => VEH.mbt(b, 0x7d7452, { tie: 1 }) },
+  mbtw: { n: 'knocked-out tank', s: [3.7, 2.55, 7.9], m: [31500, 34200], fr: .15, tier: 4, heavy: 1, steel: 2, mk: b => VEH.mbt(b, 0x3f3a31, { hurt: 1, tie: 1 }) },
   press: { n: 'forging press', s: [3.4, 4.2, 3.8], m: [30500, 34800], fr: .5, tier: 4, heavy: 1, steel: 2, mk: b => { const G = M(0x3f6b58, .5, .3), Y = MAT.yellow; b.box(0, 0, 0, 3.4, .5, 3.8, MAT.dsteel, { bv: .06 }); b.box(0, .5, 0, 2.6, .7, 3, G, { bv: .08 }); for (const x of [-1, 1]) for (const z of [-1.1, 1.1]) { b.cyl(x * 1.15, 1.2, z, .2, 2.1, MAT.chrome, { s: 18 }); b.cyl(x * 1.15, 1.2, z, .32, .16, MAT.dsteel, { s: 8 }); b.cyl(x * 1.15, 4.05, z, .3, .14, MAT.dsteel, { s: 8 }); } b.box(0, 3.1, 0, 3, .95, 3.3, G, { bv: .1 }); b.box(0, 2.35, 0, 2.1, .4, 2.4, MAT.steel, { bv: .04 }); b.cyl(0, 2.7, 0, .55, .45, MAT.chrome, { s: 24 }); b.box(0, 1.2, 0, 1.7, .3, 2, MAT.steel, { bv: .03 }); for (const q of [-1, 1]) { b.box(q * 1.52, 3.3, 0, .04, .28, 2.6, Y); b.box(q * 1.45, .55, 1.35, .3, 1.5, .8, MAT.galv, { bv: .03 }); } b.box(1.58, 1.35, 1.2, .1, .3, .3, MAT.lampR, { bv: .02 }); b.path([[1.4, 1.9, 1.5], [1.65, 2.6, 1.4], [1.45, 3.4, 1.2]], .05, MAT.black); } },
   dloco: { n: 'diesel locomotive', s: [2.9, 3.9, 11.6], m: [32500, 35400], fr: .5, tier: 4, heavy: 1, steel: 2, mk: b => { const R = M(0xa8321f, .4, .15), K = MAT.black, C = M(0xe2ded0, .5); b.box(0, .85, 0, 2.7, .35, 11.4, K, { bv: .04 }); for (const z of [-3.6, 3.6]) { b.box(0, .35, z, 2.2, .55, 3.4, MAT.dsteel, { bv: .06 }); for (const k of [-1.15, 0, 1.15]) for (const q of [-1, 1]) { b.cyl(q * .72 - .07, .46, z + k, .46, .14, MAT.steel, { rz: -PI / 2, s: 22 }); b.cyl(q * .8 - .02, .46, z + k, .3, .06, MAT.dsteel, { rz: -PI / 2, s: 16 }); } } b.box(0, .35, 0, 2, .6, 3, MAT.gun, { bv: .12 }); b.box(0, 1.2, .9, 1.9, 1.95, 7.4, R, { bv: .12 }); b.box(0, 1.9, .9, 1.93, .22, 7.42, C); b.box(0, 1.2, -4.75, 1.8, 1.3, 1.6, R, { bv: .12 }); b.box(0, 1.2, -3.35, 2.7, 2.45, 1.7, R, { bv: .14 }); b.box(0, 2.75, -3.35, 2.74, .5, 1.3, MAT.glassC, { bv: .04 }); b.box(0, 2.75, -4.19, 2.2, .5, .05, MAT.glassC); for (const z of [-.8, .9, 2.6]) { b.cyl(0, 3.12, z, .55, .14, MAT.gun, { s: 22 }); b.cyl(0, 3.2, z, .5, .08, K, { s: 22 }); } b.box(0, 3.1, 3.9, .5, .4, .6, MAT.gun, { bv: .04 }); for (const q of [-1, 1]) { for (let i = 0; i < 8; i++) b.box(q * .965, 1.4, -1.8 + i * .75, .02, 1.2, .5, MAT.gun); b.pipe([q * 1.3, 2.1, -2.4], [q * 1.3, 2.1, 5.5], .03, C); for (let i = 0; i < 6; i++) b.pipe([q * 1.3, 1.2, -2.2 + i * 1.5], [q * 1.3, 2.1, -2.2 + i * 1.5], .025, C); for (const z of [-5.78, 5.78]) { b.cyl(q * .8, .95, z, .2, .1, MAT.dsteel, { rx: PI / 2, s: 14 }); headl(b, q * .55, 1.5, z < 0 ? -5.6 : -99, .11); } } b.box(0, .95, -5.75, 2.5, .3, .1, Y0()); b.box(0, .95, 5.75, 2.5, .3, .1, Y0()); function Y0() { return MAT.hazard; } } },
   apc: { steel: 1, n: 'armoured carrier', s: [2.8, 2.5, 6.4], m: [12200, 14200], fr: .4, tier: 4, heavy: 1, mk: b => VEH.apc(b, 0x6d6a4c) },

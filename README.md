@@ -42,10 +42,10 @@ You start with a worn UH-60 that can only carry cargo on the hook. Take contract
 | AH-64 Upgrade I, Guardian | 100 | 300 | 23,000 lb | 11,000 lb | 10 |
 | AH-64 Upgrade II, Crimson | 200 | 300 | 29,000 lb | 11,000 lb | 10 |
 | AH-64 Upgrade III, Shooting Star | 200 | 200 | 18,650 lb | 11,000 lb | 8 |
-| CH-180L Goliath | 175 | 50 | 48,000 lb | 40,000 lb | 2 |
-| CH-180L Upgrade I, AH conversion | 175 | 50 | 60,000 lb | 40,000 lb | 5 |
-| CH-180L Upgrade II, EW GROSS | 155 | 50 | 57,600 lb | 40,000 lb | 6 |
-| CH-180L Upgrade III, Cruiser | 155 | 350 | 81,600 lb | 40,000 lb | 10 |
+| CH-180L Goliath | 175 | 50 | 48,000 lb | 80,000 lb | 1 (2 with jamming pods) |
+| CH-180L Upgrade I, AH conversion | 175 | 50 | 60,000 lb | 80,000 lb | 5 |
+| CH-180L Upgrade II, EW GROSS | 155 | 50 | 57,600 lb | 80,000 lb | 6 |
+| CH-180L Upgrade III, Cruiser | 155 | 350 | 81,600 lb | 80,000 lb | 10 |
 
 Armor absorbs damage before internals do. At zero internals the aircraft is lost. A sling load counts against payload at half its weight, up to the hook rating.
 
@@ -56,6 +56,14 @@ The Osprey's nacelles tilt by themselves: it hovers like a helicopter and turns 
 The Goliath is fictional: four ducted fans, eight windows, and an 80,000 lb lifting magnet instead of a hook. The fans lean only 20 degrees, so it tops out near 110 knots.
 
 `G` switches the magnet on and it lowers itself. Hover over the load and it pulls itself on and grabs. `G` again switches it off and lets go, and `F` and `R` move the cable as usual. Steel loads stick directly; anything else is lifted by a steel plate on slings. Battle tanks, knocked-out tanks, locomotives and forging presses are too heavy for every other aircraft.
+
+The magnet lives in a well under the bay floor, behind sliding belly doors. It comes out when you switch it on, stays out while it holds a load, and winds itself back in when you switch it off.
+
+Vehicles up to a battle tank also fit inside. In the transport fit, land within reach of the vehicle, wait for the ramp and press `L`: it drives in, or gets winched in if it can't drive. Press `L` again on the ground to unload. A tank contract pays the same either way.
+
+Two extras are sold separately on the **Fit** page, under Equipment. Jamming pods go on the forward fans. JATO boosters sit under the four corners of the cargo bay and point straight down; `O` fires one of three boosts.
+
+The 155 mm howitzer rides inside the bay and only adds drag while it is lowered. Holding fire lowers it, the mission system key (`U`) lowers or raises it by hand, and it goes back up by itself after a few seconds or near the ground.
 
 ## Testing mode
 
@@ -75,7 +83,7 @@ With a weapon aboard, `Y` puts you on the gun while an AI pilot flies. It takes 
 
 `Z` selects, left click or `K` fires. Look at a target: the sight settles on it when it is inside the weapon's arc. Bombs show where they will land.
 
-The Seahawk's fits decide what it carries: Hellfires in every fit, plus a bay machine gun, a 46 mm cannon whose rounds follow a locked target, 20 loitering munitions that pick their own targets, or torpedoes. The EWAR fit swaps the hook and cabin for a radome, a target designator and a jammer. The submarine hunter fit swaps them for a dipping sonar and 25 sonobuoys.
+The Seahawk has four wing mounts. Each one is empty, carries 4 Hellfires, or carries a Maverick (one Maverick per side), picked on the **Fit** page. Its fits add a bay machine gun, a 46 mm cannon whose rounds follow a locked target, 20 loitering munitions that pick their own targets, or torpedoes. The EWAR fit swaps the hook and cabin for a radome, a target designator and a jammer. The submarine hunter fit swaps them for a dipping sonar and 25 sonobuoys.
 
 The Osprey starts with a twin 14.5 mm door gun on the left that takes a third of the bay. Upgrade II adds a rack of 12 Hellfires in the bay, 20 mm cannons on both sides, or a 105 mm howitzer firing out of the ramp with 24 rounds, or 40 with the external racks. Upgrade III adds a tail radar with gunpods, torpedoes with sonobuoys, or gunpods with 250 lb bombs, and keeps the whole bay and the hook.
 
@@ -83,7 +91,7 @@ The Little Bird carries either people or weapons, never cargo. It starts with 7.
 
 The Apache has a chin gun that follows your view and four hardpoints. Pick 4 Hellfires, a 32-rocket pod or 2 Mavericks for each one on the **Fit** page. Upgrade I puts a radar on the mast that finds hidden vehicles and high aircraft, and gives the 30 mm rounds fins that follow a locked target. Upgrade II adds four more chin guns: 50 mm semi-automatic (120 RPM), 30 mm incendiary, 27 mm (1,870 RPM) and twin 14.5 mm (400 RPM). Upgrade III swaps both engines for one jet, which pushes whenever you fly nose down or hold a cruise.
 
-The CH-180L starts with two optional 12.7 mm gatlings at the ramp. Upgrade I adds a 155 mm howitzer that replaces the bay, drops under the belly before it fires, moves only 5 degrees and shoves the aircraft backwards (12 rounds); a side 105 mm howitzer (36 rounds) and a side 27 mm cannon, alone or together; or a ramp rack of 48 Hellfires. Upgrade II adds the tall radome, four jamming pods and the longest radar range, with jamming that lasts twice as long. Upgrade III adds 12 vertical launch cells. Each missile splits into four munitions that chase their own targets.
+The CH-180L starts with two optional 12.7 mm gatlings at the ramp. Upgrade I adds a 155 mm howitzer that replaces the bay, lowers through the belly before it fires, moves only 5 degrees and shoves the aircraft backwards (12 rounds); a side 105 mm howitzer (36 rounds) and a side 27 mm cannon, alone or together; or a ramp rack of 48 Hellfires. Upgrade II adds the tall radome, four jamming pods and the longest radar range, with jamming that lasts twice as long. Upgrade III adds 12 vertical launch cells. Each missile splits into four munitions that chase their own targets.
 
 `U` works the mission system: it jams radars in a radar fit and drops a sonobuoy in a submarine hunter fit. `F` lowers the dipping sonar.
 

@@ -58,9 +58,9 @@ const BIND_DEF = {
   pitchF: ['KeyW', 'Cyclic forward'], pitchB: ['KeyS', 'Cyclic back'], rollL: ['KeyA', 'Cyclic left'], rollR: ['KeyD', 'Cyclic right'],
   yawL: ['KeyQ', 'Pedal left'], yawR: ['KeyE', 'Pedal right'], collUp: ['Space', 'Collective up'], collDn: ['ShiftLeft', 'Collective down'],
   engine: ['KeyI', 'Engines start / stop'], hover: ['KeyH', 'Hover hold'], hookDn: ['KeyF', 'Lower hook'], hookUp: ['KeyR', 'Raise hook'],
-  cargo: ['KeyG', 'Attach / release sling load'], load: ['KeyL', 'Load / unload cabin'], services: ['KeyB', 'Ground services'], use: ['KeyX', 'Leave / enter vehicle'],
+  cargo: ['KeyG', 'Attach / release sling load'], load: ['KeyL', 'Load / unload cabin or vehicle'], services: ['KeyB', 'Ground services'], use: ['KeyX', 'Leave / enter vehicle'],
   camera: ['KeyC', 'Next camera'], look: ['KeyV', 'Centre view'], mouseFly: ['KeyM', 'Mouse flying on / off'], lights: ['KeyT', 'Landing light'], nvg: ['KeyN', 'Night vision'],
-  fire: ['KeyK', 'Fire weapon (or left click)'], weapon: ['KeyZ', 'Next weapon'], gunner: ['KeyY', 'Man the guns while the AI flies, or take the controls back'], support: ['KeyP', 'Request fire support'], sys: ['KeyU', 'Mission system: jam radars / drop sonobuoy'], tablet: ['Tab', 'Operations tablet'], track: ['KeyJ', 'Track next contract'], jettison: ['Backspace', 'Emergency jettison']
+  fire: ['KeyK', 'Fire weapon (or left click)'], weapon: ['KeyZ', 'Next weapon'], gunner: ['KeyY', 'Man the guns while the AI flies, or take the controls back'], support: ['KeyP', 'Request fire support'], jato: ['KeyO', 'JATO boost (CH-180L)'], sys: ['KeyU', 'Mission system: jammer, sonobuoys, 155 mm gun'], tablet: ['Tab', 'Operations tablet'], track: ['KeyJ', 'Track next contract'], jettison: ['Backspace', 'Emergency jettison']
 };
 const settings = Object.assign({ quality: 'medium', assist: 'assisted', sens: 1, mouse: 1, invert: false, master: .7, engineVol: .8, ambVol: .7, units: 'aviation', hints: true, shake: true, dayLen: 1, binds: {}, jdz: .06, jcv: 1.4 }, store.get(SETTINGS_KEY) || {});
 const bind = a => settings.binds[a] || BIND_DEF[a][0];
