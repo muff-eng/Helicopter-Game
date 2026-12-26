@@ -94,6 +94,18 @@ The Apache has a chin gun that follows your view and four hardpoints. Pick 4 Hel
 
 The carrier CVN Resolute sits off Port Calder. It has landing pads, fuel, ammunition and its own cargo runs.
 
+## Cargo bay contracts
+
+These need a cabin, so refurbish the Black Hawk interior first.
+
+| Standing | Contracts |
+| --- | --- |
+| From the start | Backcountry post round, Window glass delivery, Fresh catch express, Workshop exchange, Hatchery run |
+| Local Contractor | Payroll run, Clinic supply round, Museum transfer, Survey camp exchange, Mess hall exchange |
+| Established and up | Outpost supply round, Avionics exchange, Relay station refit, Bulk bay freight, Winter relief round, Field workshop exchange |
+
+Rounds visit several places and pay at each stop. Exchanges bring a second load back. Fragile freight breaks in hard banks, sharp pull-ups and heavy landings.
+
 ## Building
 
 Source is in `src/`. `npm install && node build.mjs` writes `index.html`.
