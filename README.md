@@ -124,6 +124,32 @@ The CH-180L starts with two optional 12.7 mm gatlings at the ramp. Upgrade I add
 | Forest hunt | Apache Upgrade I | Find vehicles hidden under the trees with the mast radar and destroy them |
 | High intercept | Apache Upgrade I | Shoot down recon drones circling far overhead before they finish |
 
+## Work made for each aircraft
+
+Some customers ask for an aircraft by name. The contract board lists that work first, under *Made for the ...*, and always holds a few jobs the aircraft on the flight line can do in its present fit.
+
+| Aircraft | Contracts |
+| --- | --- |
+| Black Hawk | Rooftop and dockside shuttles, winter feed, ski-lift towers, buoy placement, fire crew rappel, downed aircrew rescue, air assault by rope |
+| Chinook | Mountain huts, snow groomers, relief airdrops, flood evacuation, container bridge, artillery raid |
+| Sea Stallion | Mine sweeping tow, downed helicopter and fighter jet recovery, armored vehicle lift, heavy airdrops, seed and fertilizer |
+| Seahawk | Vertical replenishment, ship to shore medevac, boarding team, plus buoys, fire crews and mine sweeping |
+| Osprey | Parachute assault, carrier onboard delivery, disaster medical team, remote test range run |
+| Little Bird | Power line inspection, elk herd count, stranded hikers, surgeon shuttle, film crews, rope technicians, rooftop team insertion |
+| Kiowa | Artillery spotting, convoy scout, trail crew shuttle, rapid response drop, plus inspections and herd counts |
+| Apache | Convoy overwatch, drone swarm defence, armor park strike, target designation |
+| CH-180L | Mass evacuation, relief megadrop, field hospital move, whole house move, rescue submersible rush, rocket stage transfer |
+
+How the new kinds of work are flown:
+
+- **Airdrops**: fly over the smoke and press the cargo key (`G`) to push a bundle out. The closer it lands, the better the fee. For paratroopers the same key is the green light.
+- **Rope teams**: hover 8 to 30 m over the mark and hold still while they slide down.
+- **Inspections and herd counts**: pass each point low and slow until the camera is done. Herds bolt if you crowd them.
+- **Artillery spotting**: stand off, point the nose at a position and hold it in clear view. The guns do the rest.
+- **Convoys**: fly ahead of the trucks and clear each ambush. They stop short of any you leave.
+- **Mine sweeping**: tow the sled low past every mine and stay high enough to clear the blast.
+- **Evacuations**: several pickups, then one drop-off. You need seats for everyone at once.
+
 The carrier CVN Resolute sits off Port Calder. It has landing pads, fuel, ammunition and its own cargo runs.
 
 ## Cargo bay contracts
