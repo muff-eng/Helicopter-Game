@@ -53,8 +53,32 @@ const AIR = {
     big: 1, camK: 1.45, body: [1.6, -7.2, 5.6], blades: 1.64, names: ['Changeling', 'Fish Hawk', 'Two Minds', 'Hinge'],
     pts: [[0, -1.0, -7.4], [0, -1.5, -5], [0, -1.5, 2.6], [1.9, -1.3, 1], [-1.9, -1.3, 1], [0, .5, 8.6], [2.8, 2.6, 8.4], [-2.8, 2.6, 8.4], [7.4, 1.2, 0], [-7.4, 1.2, 0], [1.2, .7, 0], [-1.2, .7, 0]], hubs: [[6.9, 1.42, 0, 5.8, 2.4], [-6.9, 1.42, 0, 5.8, 2.4]],
     configs: { gun: 'Transport with 14.5 mm door gun', transport: 'Transport, unarmed', hellbay: 'Bay rack of 12 Hellfires', dual20: '20 mm cannon on both sides', how1: 'Rear 105 mm howitzer', how40: 'Rear howitzer, external ammunition', radar: 'Tail radar suite and gunpods', torp: 'Torpedo hardpoints', pods: 'Gunpods and 250 lb bombs' }
+  },
+  mh6: {
+    name: 'MH-6 Little Bird', short: 'Little Bird', price: 165000, tier: 1, sell: .5, liv: 'night', cfg0: 'gunners', blurb: 'The smallest and quickest aircraft you can own. It carries people on outside benches and nothing else, but its upgrades make it an attack ship, a quiet special operations ride and a battlefield engineer.',
+    // percentages are taken from the base weight. The support rating belongs to fits that carry a weapon
+    stats: ac => { const u = ac.up; return [50, 25, 2200 * (u.spec ? .85 : 1), 3100, ac.config === 'transport' ? 0 : Math.min(10, 1 + (u.ah ? 3 : 0) + (u.spec ? 2 : 0) + (u.util ? 5 : 0))]; },
+    title: ac => ac.up.util ? 'AH-6U Little Bird' : ac.up.spec ? 'MH-6M Little Bird' : ac.up.ah ? 'AH-6 Little Bird' : 'MH-6 Little Bird',
+    crew: 170, fuelCap: 270, burn: .15, tmax: 32000, R: 4.17, discs: 1, vne: 72, pMax: 27, rMax: 44, resp: 4.6, yaw: 1.25, climb: 11, I: [3300, 3500, 1200], drag: [8.5, 7, .95], hookK: 0, cab: 0, pax: 6, winch: [3, 32], wearK: .8, hotK: 4600, ref: 2200,
+    comp: { rotor: 17000, tail: 7000, engine: 24000, trans: 19000, gear: 4000, fuselage: 18000, avionics: 12000, fuel: 5000, interior: 5000 }, service: 1200, refurb: 58000,
+    nobay: 'No cargo bay or hook: up to 6 infantry ride on the outside benches.', why: 'The Little Bird carries people only', hwhy: 'The Little Bird has no cargo hook: it carries people only', camK: .72, body: [.75, -2.1, 1.6], blades: 2.1, names: ['Wasp', 'Pocket Knife', 'Small Talk', 'Jackrabbit'],
+    pts: [[0, -.25, -2.0], [0, -.68, -1.1], [0, -.68, .9], [.75, -.4, 0], [-.75, -.4, 0], [0, .3, 3.6], [0, -.15, 4.95], [0, 1.5, 5.0]], hubs: [[0, 1.55, 0, 4.17]],
+    configs: { gunners: '7.62 mm gunners, both sides', transport: 'Benches for 6 infantry', ahrock: 'Two pods of 14 rockets', ahhell: 'Two Hellfires a side', pod20: '20 mm semi-automatic gunpods', pod14: 'Twin 14.5 mm gunpods', pod12: '12.7 mm gatling gunpods', pod7: '7.62 mm gunpods', mines: 'Mine setter, 8 mines', jpod: 'Radar jammer pod', mclc: 'Mine clearing lines' }
+  },
+  ah64: {
+    name: 'AH-64 Apache', short: 'Apache', price: 640000, tier: 3, sell: .5, liv: 'forest', cfg0: 'a30', blurb: 'A pure attack helicopter with the thickest armor in the region. No hook, no cabin and no seats: it earns its keep on combat contracts. Four hardpoints, each loaded as you choose, and a 30 mm gun under the chin.',
+    stats: ac => { const u = ac.up; return [100 + (u.crim ? 100 : 0), 250 + (u.guard ? 50 : 0) - (u.star ? 100 : 0), 23000 * (u.star ? .55 : 1) + (u.crim ? 6000 : 0), 11000, u.star ? 8 : 10]; },
+    title: ac => ac.up.star ? 'AH-64X Shooting Star' : ac.up.crim ? 'AH-64E Crimson' : ac.up.guard ? 'AH-64E Guardian' : 'AH-64 Apache',
+    crew: 190, fuelCap: 1150, burn: .74, tmax: 205000, R: 7.32, discs: 1, vne: 82, pMax: 25, rMax: 38, resp: 3.4, yaw: 1, climb: 10.5, I: [98000, 102000, 19000], drag: [38, 34, 5.6], hookK: 0, cab: 0, pax: 0, winch: [3, 32], wearK: 1.2, hotK: 4500, ref: 23000,
+    comp: { rotor: 64000, tail: 24000, engine: 98000, trans: 82000, gear: 16000, fuselage: 72000, avionics: 68000, fuel: 16000, interior: 14000 }, service: 6400, refurb: 330000,
+    nobay: 'No cargo bay, hook or passenger seats.', why: 'The Apache carries weapons only', hwhy: 'The Apache has no cargo hook: it carries weapons only', camK: 1.02, body: [1.2, -5, 5], blades: 1.36, names: ['Quarrel', 'Tall Order', 'Red Letter', 'Kingbird'],
+    pts: [[0, -.6, -4.9], [0, -1.1, -2.6], [0, -1.05, 1.6], [1.1, -.9, -.6], [-1.1, -.9, -.6], [2.7, .0, .2], [-2.7, .0, .2], [0, -.1, 7.6], [0, 1.9, 9.1]], hubs: [[0, 2.2, 0, 7.32]],
+    configs: { a30: '30 mm chin gun', a50: '50 mm semi-automatic', a30i: '30 mm incendiary', a27: '27 mm rapid fire', a14: 'Twin 14.5 mm' }
   }
 };
+// Apache hardpoints: what one rail takes, picked separately for each of the four
+const PYL = { hell: ['4 Hellfires', 4], rocket: ['32-rocket pod', 32], mav: ['2 Mavericks', 2] }, PYL_N = ['Left outer', 'Left inner', 'Right inner', 'Right outer'], PYL_COST = 900;
+const pylOf = ac => ac._pyl || ac.pyl || ['hell', 'rocket', 'rocket', 'hell'], pylCaps = P => P.reduce((o, k) => (o[k] = (o[k] || 0) + PYL[k][1], o), {});
 // each upgrade edits the performance block returned by perf()
 const UPG = {
   uh60: [
@@ -87,6 +111,16 @@ const UPG = {
     { id: 'inf', name: 'Upgrade I: Infantry Reimbursement', cost: 210000, tier: 3, hours: 10, d: 'Rebuilds the cabin and frame around troops: +3,000 lb payload, eight more seats and 25% more pay for moving soldiers. Opens battalion airlifts, emplacement support and mechanized assaults, which carry a 12,000 lb infantry fighting vehicle in the bay and put it down on the front line.', fx: p => { p.pax += 8; p.ifv = p.trp = 1; p.tmax *= 1.05; } },
     { id: 'mconv', name: 'Upgrade II: M Conversion', cost: 640000, tier: 3, hours: 20, req: 'inf', d: 'Turns the Osprey into a gunship that fights from a distance: +30 armor, +4 support, 10% heavier. Unlocks a rack of 12 Hellfires in place of the cargo bay, a semi-automatic 20 mm cannon on each side, and a 105 mm howitzer firing out of the rear ramp with 24 rounds, or 40 with external ammunition.', fx: p => { p.tmax *= 1.08; p.maintK *= 1.25; p.ref = 38500; p.hotK = 5600; } },
     { id: 'over', name: 'Upgrade III: System Overhaul', cost: 1280000, tier: 4, hours: 30, req: 'mconv', d: 'Advanced engines, durable proprotors and composite armor: +4,000 lb payload, +50 armor, +5 support, 15% heavier. Unlocks external mounts that leave the hook and the whole bay free for cargo: a tail radar suite with five-barrel 12.7 mm gunpods, four torpedoes with sonobuoys, or gunpods with four 250 lb bombs.', fx: p => { p.tmax *= 1.16; p.vne *= 1.06; p.hotK = 9500; p.maintK *= 1.25; p.wearK *= .75; p.hookK = 2; p.winchK = 1.6; p.stab = 1; p.ref = 43750; } }
+  ],
+  mh6: [
+    { id: 'ah', name: 'Upgrade I: AH Conversion', cost: 130000, tier: 2, hours: 8, cfg: 'ahrock', d: 'Turns the Little Bird into its close air support variant: +3 support. Unlocks two pods of 14 rockets, two Hellfires on each side, and gunpods in 20 mm semi-automatic, twin 14.5 mm, 12.7 mm gatling and 7.62 mm.' },
+    { id: 'spec', name: 'Upgrade II: Special Ops Conversion', cost: 280000, tier: 3, hours: 12, req: 'ah', d: 'A sixth rotor blade, a quiet tail rotor and a muffled exhaust: 15% lighter, faster, +2 support, and much harder to hear, so hostiles notice you later and hit you less. Opens special operations missions with operators on the benches.', fx: p => { p.vne *= 1.1; p.quiet = 1; p.spec = 1; } },
+    { id: 'util', name: 'Upgrade III: Offensive Utility Conversion', cost: 560000, tier: 4, hours: 20, req: 'spec', cfg: 'mines', d: 'A suite of battlefield tools: +5 support. Unlocks a mine setter with 8 mines, a single radar jammer pod, and rocket-fired lines that blast a lane through a minefield. Each is carried with 7.62 mm gunpods.' }
+  ],
+  ah64: [
+    { id: 'guard', name: 'Upgrade I: Guardian Conversion', cost: 390000, tier: 3, hours: 14, d: 'A radar on top of the rotor finds units hidden in dense forest and aircraft high overhead, and the 30 mm rounds get small fins that steer them onto a locked target. +50 armor. Opens forest hunts, high intercepts and AWACS support.', fx: p => { p.radar = p.mast = p.fin = 1; } },
+    { id: 'crim', name: 'Upgrade II: Crimson Package', cost: 780000, tier: 4, hours: 22, req: 'guard', d: 'A stronger base and frame: +100 internals, 6,000 lb heavier. Unlocks four more chin guns: a 50 mm semi-automatic, 30 mm incendiary, a 27 mm at 1,870 rounds a minute and a twin 14.5 mm.', fx: p => { p.tmax *= 1.06; } },
+    { id: 'star', name: 'Upgrade III: Shooting Star', cost: 1450000, tier: 4, hours: 32, req: 'crim', d: 'Both engines make way for one heavy jet engine and everything spare is stripped: 45% lighter and the fastest aircraft in service, for 2 less support and 100 less armor. The jet pushes whenever you fly nose down or hold a cruise.', fx: p => { p.vne = 129; p.climb *= 1.25; p.burn *= 1.7; p.jet = 42000; p.maintK *= 1.35; } }
   ]
 };
 const NO_BAY = { ewar: 1, asw: 1, loit: 1, hellbay: 1, how1: 1, how40: 1 }; // fits that take the whole cabin
@@ -111,10 +145,19 @@ const CFG = {
   radar: p => { p.radar = p.jam = 1; p.maintK *= 1.2; p.drag[2] *= 1.05; p.guns = ['gat', 'tag']; },
   torp: p => { p.buoy = 1; p.caps = { buoy: 16 }; p.maintK *= 1.18; p.drag[2] *= 1.05; p.guns = ['torp']; p.stock = ['buoy']; },
   pods: p => { p.caps = { b250: 4 }; p.maintK *= 1.15; p.drag[2] *= 1.05; p.guns = ['gat', 'b250']; },
-  coax: p => { p.hookK = 2; p.winchK = 1.6; p.pax += 4; p.tmax *= 1.42; p.vne *= 1.1; p.burn *= 1.35; p.discs = 2; p.ref = 21996; p.maintK *= 1.35; p.guns = ['hell']; }
+  coax: p => { p.hookK = 2; p.winchK = 1.6; p.pax += 4; p.tmax *= 1.42; p.vne *= 1.1; p.burn *= 1.35; p.discs = 2; p.ref = 21996; p.maintK *= 1.35; p.guns = ['hell']; },
+  // Little Bird: every weapon fit takes the benches
+  gunners: p => { armed(p, 1.06); p.guns = ['m762']; },
+  ahrock: p => { armed(p, 1.15); p.caps = { rocket: 28 }; p.guns = ['rocket']; }, ahhell: p => { armed(p, 1.2); p.caps = { hell: 4 }; p.guns = ['hell']; },
+  pod20: p => { armed(p, 1.15); p.guns = ['p20']; }, pod14: p => { armed(p, 1.15); p.guns = ['p14']; }, pod12: p => { armed(p, 1.15); p.guns = ['p12']; }, pod7: p => { armed(p, 1.1); p.guns = ['p7']; },
+  mines: p => { armed(p, 1.2); p.mine = 1; p.guns = ['mine', 'p7']; }, jpod: p => { armed(p, 1.2); p.jam = 1; p.guns = ['p7']; }, mclc: p => { armed(p, 1.25); p.line = 1; p.guns = ['line', 'p7']; },
+  // Apache: a chin gun plus whatever hangs from the four hardpoints
+  a30: (p, ac) => apache(p, ac, 'chin'), a50: (p, ac) => apache(p, ac, 'c50'), a30i: (p, ac) => apache(p, ac, 'inc30'), a27: (p, ac) => apache(p, ac, 'c27'), a14: (p, ac) => apache(p, ac, 'x14')
 };
-const CFG_UP = { ramp: 'super', cannon: 'king', bombs: 'king', smart: 'king', ewar: 'elec', c46: 're', loit: 're', coax: 're', hellbay: 'mconv', dual20: 'mconv', how1: 'mconv', how40: 'mconv', radar: 'over', torp: 'over', pods: 'over' };
-const CFG_COST = { uh60: { transport: [3500, 3], smallarms: [4500, 3], attack: [14000, 7] }, ch47: { transport: [18000, 8], gunship: [42000, 12] }, ch53: { transport: [6000, 3], ramp: [9000, 3], cannon: [14000, 4], bombs: [26000, 6], smart: [32000, 6] }, mh60r: { transport: [6000, 3], mg: [7500, 3], ewar: [22000, 5], asw: [28000, 7], c46: [26000, 5], loit: [32000, 5], coax: [54000, 12] }, v22: { gun: [8000, 3], transport: [5000, 2], hellbay: [30000, 6], dual20: [18000, 4], how1: [38000, 8], how40: [46000, 9], radar: [30000, 6], torp: [32000, 6], pods: [24000, 5] } };
+function armed(p, k) { p.pax = 0; p.why = 'The weapons take the place of the benches'; p.maintK *= k; p.drag[2] *= 1.05; }
+function apache(p, ac, gun) { p.caps = pylCaps(pylOf(ac)); p.guns = [gun, ...['hell', 'rocket', 'mav'].filter(g => p.caps[g])]; if (ac.up.guard) p.guns.push('tag'); if (gun !== 'chin') p.maintK *= 1.1; }
+const CFG_UP = { ramp: 'super', cannon: 'king', bombs: 'king', smart: 'king', ewar: 'elec', c46: 're', loit: 're', coax: 're', hellbay: 'mconv', dual20: 'mconv', how1: 'mconv', how40: 'mconv', radar: 'over', torp: 'over', pods: 'over', ahrock: 'ah', ahhell: 'ah', pod20: 'ah', pod14: 'ah', pod12: 'ah', pod7: 'ah', mines: 'util', jpod: 'util', mclc: 'util', a50: 'crim', a30i: 'crim', a27: 'crim', a14: 'crim' };
+const CFG_COST = { uh60: { transport: [3500, 3], smallarms: [4500, 3], attack: [14000, 7] }, ch47: { transport: [18000, 8], gunship: [42000, 12] }, ch53: { transport: [6000, 3], ramp: [9000, 3], cannon: [14000, 4], bombs: [26000, 6], smart: [32000, 6] }, mh60r: { transport: [6000, 3], mg: [7500, 3], ewar: [22000, 5], asw: [28000, 7], c46: [26000, 5], loit: [32000, 5], coax: [54000, 12] }, v22: { gun: [8000, 3], transport: [5000, 2], hellbay: [30000, 6], dual20: [18000, 4], how1: [38000, 8], how40: [46000, 9], radar: [30000, 6], torp: [32000, 6], pods: [24000, 5] }, mh6: { gunners: [2000, 1], transport: [1500, 1], ahrock: [5000, 2], ahhell: [7000, 2], pod20: [6000, 2], pod14: [6000, 2], pod12: [5000, 2], pod7: [4000, 2], mines: [11000, 3], jpod: [12000, 3], mclc: [12000, 3] }, ah64: { a30: [9000, 3], a50: [22000, 4], a30i: [16000, 4], a27: [20000, 4], a14: [15000, 4] } };
 const cfgUp = (type, c) => UPG[type].find(u => u.cfg === c || u.id === CFG_UP[c]) || null;
 // Cargo bay designs. Player picks a layout, then colours, floor and lighting.
 const BAYS = {
@@ -142,11 +185,26 @@ const GUNS = {
   c46: { name: '46 mm cannon', cap: 200, cost: 55, rate: .3, dmg: 150, blast: 4, spread: .003, arc: [.2, 2.95, -1.25, .45], lock: .32, vm: 360, look: 'Look left to aim' },
   loit: { name: 'Loitering munitions', cap: 20, cost: 1500, rate: .45, dmg: 320, blast: 6, free: 1 },
   torp: { name: 'Torpedoes', cap: 4, cost: 7500, rate: 1.5, dmg: 1, blast: 6, drop: 1, water: 1 },
+  // Little Bird: gunners on both sides, then paired pods that fire straight ahead
+  m762: { name: '7.62 mm side guns', cap: 1600, cost: .8, rate: .08, dmg: 13, blast: .9, spread: .005, arc: Object.assign([.35, 2.7, -1.25, .35], { mir: 1 }), crew: .24, look: 'Look out of either side to aim' },
+  p7: { name: '7.62 mm gunpods', cap: 2400, cost: .8, rate: .06, dmg: 13, blast: .9, spread: .005, arc: [-.32, .32, -.7, .3], pod: 1 },
+  p12: { name: '12.7 mm gunpods', cap: 1000, cost: 2.4, rate: .12, dmg: 26, blast: 1.2, spread: .004, arc: [-.32, .32, -.7, .3], pod: 1 },
+  p14: { name: '14.5 mm twin pods', cap: 700, cost: 4, rate: .12, dmg: 34, blast: 1.6, spread: .0035, arc: [-.32, .32, -.7, .3], pod: 2 },
+  p20: { name: '20 mm gunpods', cap: 160, cost: 28, rate: .24, semi: 1, dmg: 48, blast: 2.4, spread: .0025, arc: [-.32, .32, -.7, .3], pod: 1 },
+  mine: { name: 'Mines', cap: 8, cost: 1600, rate: .45, dmg: 900, blast: 7, drop: 1 },
+  line: { name: 'Mine clearing line', cap: 3, cost: 5200, rate: 4, dmg: 260, blast: 8, arc: [-.4, .4, -1.1, .25] },
+  // Apache chin guns. fin = the Guardian's guided rounds, burn = sets what it hits on fire
+  chin: { name: '30 mm chin gun', cap: 1200, cost: 9, rate: .096, dmg: 46, blast: 2.6, spread: .004, arc: [-1.6, 1.6, -1.05, .25], fin: 1 },
+  c50: { name: '50 mm cannon', cap: 120, cost: 90, rate: .5, semi: 1, dmg: 280, blast: 5, spread: .0015, arc: [-1.4, 1.4, -1.05, .25] },
+  inc30: { name: '30 mm incendiary', cap: 900, cost: 14, rate: .096, dmg: 36, blast: 2.8, spread: .005, arc: [-1.6, 1.6, -1.05, .25], fin: 1, burn: 1 },
+  c27: { name: '27 mm rapid fire', cap: 2200, cost: 6, rate: 60 / 1870, dmg: 26, blast: 1.7, spread: .006, arc: [-1.6, 1.6, -1.05, .25], fast: 1 },
+  x14: { name: '14.5 mm twin gun', cap: 1000, cost: 4, rate: .15, dmg: 36, blast: 1.6, spread: .0035, arc: [-1.6, 1.6, -1.05, .25] },
+  mav: { name: 'Mavericks', cap: 2, cost: 6400, rate: 1.4, dmg: 1000, blast: 11, lock: .45, arc: [-.8, .8, -1, .3], vm: 290, ac: 240 },
   tag: { name: 'Target designator', tool: 1, lock: .3, arc: [-PI, PI, -1.5, .7] },
   buoy: { name: 'Sonobuoys', cap: 25, cost: 160 },
   how: { name: '105 mm howitzers', cap: 24, cost: 950, rate: 1.7, dmg: 700, blast: 20, arc: [-.4, .4, -.75, .25], vm: 420, ac: 0, how: 1 }
 };
-const HEAVY = ['hell', 'bomb', 'how', 'how1', 'b250', 'b500', 'c46', 'loit'], NEED_SUP = [0, 2, 3, 6, 8];
+const HEAVY = ['hell', 'bomb', 'how', 'how1', 'b250', 'b500', 'c46', 'loit', 'mav', 'c50', 'line'], NEED_SUP = [0, 2, 3, 6, 8];
 const capOf = (p, g) => p.caps?.[g] ?? (g === 'hell' && p.sar !== undefined ? 16 : GUNS[g].cap); // Seahawk mounts carry twice the Hellfires
 const armsOf = p => [...p.guns.filter(g => !GUNS[g].tool), ...(p.stock || [])];
 const TIERS = [['Unknown Operator', 0, 'Small local loads. Customers are cautious.'], ['Local Contractor', 70, 'Longer routes, vehicles and two active contracts.'], ['Established Transport Company', 200, 'Chinook purchase, military logistics, heavy freight.'], ['Regional Logistics Provider', 430, 'Mountain and contested deliveries, three active contracts.'], ['Major Military & Industrial Contractor', 800, 'Experimental cargo and combat support.'], ['Elite Aviation Contractor', 1350, 'The heaviest, most demanding work in the region.']];

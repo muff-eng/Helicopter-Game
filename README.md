@@ -2,7 +2,7 @@
 
 A 3D cargo helicopter simulator in one HTML file. Open `index.html` in a desktop browser with WebGL 2. No server, install or network connection is needed.
 
-You start with a worn UH-60 that can only carry cargo on the hook. Take contracts, fly the load, get paid, keep the aircraft alive, and work up to a refurbished cabin, a CH-47, a CH-53, an MH-60R, a V-22 and armed variants.
+You start with a worn UH-60 that can only carry cargo on the hook. Take contracts, fly the load, get paid, keep the aircraft alive, and work up to a refurbished cabin, a CH-47, a CH-53, an MH-60R, a V-22, an MH-6, an AH-64 and armed variants.
 
 ## First flight
 
@@ -34,6 +34,14 @@ You start with a worn UH-60 that can only carry cargo on the hook. Take contract
 | V-22 Upgrade I | 125 | 20 | 35,000 lb | 15,500 lb | 2 |
 | V-22 Upgrade II | 125 | 50 | 38,500 lb | 15,500 lb | 6 |
 | V-22 Upgrade III | 125 | 100 | 43,750 lb | 19,500 lb | 10 |
+| MH-6 Little Bird | 50 | 25 | 2,200 lb | 3,100 lb | 1 |
+| MH-6 Upgrade I, AH conversion | 50 | 25 | 2,200 lb | 3,100 lb | 4 |
+| MH-6 Upgrade II, special ops | 50 | 25 | 1,870 lb | 3,100 lb | 6 |
+| MH-6 Upgrade III, offensive utility | 50 | 25 | 1,870 lb | 3,100 lb | 10 |
+| AH-64 Apache | 100 | 250 | 23,000 lb | 11,000 lb | 10 |
+| AH-64 Upgrade I, Guardian | 100 | 300 | 23,000 lb | 11,000 lb | 10 |
+| AH-64 Upgrade II, Crimson | 200 | 300 | 29,000 lb | 11,000 lb | 10 |
+| AH-64 Upgrade III, Shooting Star | 200 | 200 | 18,650 lb | 11,000 lb | 8 |
 
 Armor absorbs damage before internals do. At zero internals the aircraft is lost. A sling load counts against payload at half its weight, up to the hook rating.
 
@@ -57,6 +65,10 @@ The Seahawk's fits decide what it carries: Hellfires in every fit, plus a bay ma
 
 The Osprey starts with a twin 14.5 mm door gun on the left that takes a third of the bay. Upgrade II adds a rack of 12 Hellfires in the bay, 20 mm cannons on both sides, or a 105 mm howitzer firing out of the ramp with 24 rounds, or 40 with the external racks. Upgrade III adds a tail radar with gunpods, torpedoes with sonobuoys, or gunpods with 250 lb bombs, and keeps the whole bay and the hook.
 
+The Little Bird carries either people or weapons, never cargo. It starts with 7.62 mm gunners on both sides, or six infantry on the outside benches. Upgrade I adds two pods of 14 rockets, two Hellfires a side, and 20 mm, twin 14.5 mm, 12.7 mm or 7.62 mm gunpods. Upgrade II makes it quieter, so hostiles notice it later and hit it less. Upgrade III adds a mine setter with 8 mines, a radar jammer pod, and lines that blast a lane through a minefield, each with 7.62 mm gunpods.
+
+The Apache has a chin gun that follows your view and four hardpoints. Pick 4 Hellfires, a 32-rocket pod or 2 Mavericks for each one on the **Fit** page. Upgrade I puts a radar on the mast that finds hidden vehicles and high aircraft, and gives the 30 mm rounds fins that follow a locked target. Upgrade II adds four more chin guns: 50 mm semi-automatic (120 RPM), 30 mm incendiary, 27 mm (1,870 RPM) and twin 14.5 mm (400 RPM). Upgrade III swaps both engines for one jet, which pushes whenever you fly nose down or hold a cruise.
+
 `U` works the mission system: it jams radars in a radar fit and drops a sonobuoy in a submarine hunter fit. `F` lowers the dipping sonar.
 
 ## Radar, naval and strike contracts
@@ -64,8 +76,8 @@ The Osprey starts with a twin 14.5 mm door gun on the left that takes a third of
 | Contract | Needs | Job |
 | --- | --- | --- |
 | AWACS support | Radar fit | Circle a battlefield and tag targets for friendly armor and infantry |
-| SAM strike | Radar fit | Stay low, jam the radars, pop up and destroy each site |
-| Jamming escort | Radar fit | Cover a transport past radar sites |
+| SAM strike | Radar fit or jammer pod | Stay low, jam the radars, pop up and destroy each site |
+| Jamming escort | Radar fit or jammer pod | Cover a transport past radar sites |
 | Overdue trawler | Radar fit | Check radar contacts at sea until you find the right boat |
 | ASW strike | Submarine hunter | Find and sink submarines before they reach the carrier group |
 | Fast-boat defence | Support 4 | Sink attack boats running at the carrier |
@@ -74,6 +86,11 @@ The Osprey starts with a twin 14.5 mm door gun on the left that takes a third of
 | Mechanized assault | Osprey Upgrade I | Carry a fighting vehicle and its infantry to the front, then support their attack |
 | Battalion airlift, Emplacement support | Osprey Upgrade I | Move large troop groups, or a gun on the hook with its crew in the cabin |
 | Tiltrotor express, Same-hour parts | Osprey | Urgent freight on a clock only a tiltrotor can beat |
+| Special operations raid | Little Bird Upgrade II | Fly operators in quietly, stand off while they set a charge, pick them up and bring them home |
+| Road denial | Mine setter | Lay mines on a road before a hostile column arrives |
+| Minefield breach | Mine clearing lines | Clear a lane so friendly armor can cross |
+| Forest hunt | Apache Upgrade I | Find vehicles hidden under the trees with the mast radar and destroy them |
+| High intercept | Apache Upgrade I | Shoot down recon drones circling far overhead before they finish |
 
 The carrier CVN Resolute sits off Port Calder. It has landing pads, fuel, ammunition and its own cargo runs.
 
