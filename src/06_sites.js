@@ -5,6 +5,8 @@ class Site {
     for (const b of [this.B, this.D]) b.push(l.x, l.e, l.z, l.yaw);
     this.res = []; this.cargo = []; this.drops = []; this.lz = null; this.stands = []; this.cover = []; this.posts = []; this.lamps = []; this.spots = []; this.smoke = []; this.fuelPt = null;
   }
+  // metres outside the site boundary (big airfields are rectangles)
+  out(x, z) { const l = this.l, dx = x - l.x, dz = z - l.z; if (!l.rx) return Math.max(0, hyp(dx, dz) - l.r); return hyp(Math.max(0, Math.abs(dx * this.c - dz * this.s) - l.rx), Math.max(0, Math.abs(dx * this.s + dz * this.c) - l.rz)); }
   w(x, z, y = 0) { return V3(this.l.x + x * this.c + z * this.s, this.l.e + y, this.l.z - x * this.s + z * this.c); }
   col(x, z, w, d, h, ry = 0, y0 = 0, soft) { const p = this.w(x, z); return Col.add({ x: p.x, z: p.z, hw: w / 2, hd: d / 2, y0: this.e + y0 - 1, y1: this.e + y0 + h, yaw: this.l.yaw + ry, soft }); }
   // reserve a clear circle / test it
@@ -32,7 +34,7 @@ class Site {
   jersey(x, z, ry = 0, n = 1) { for (let i = 0; i < n; i++) this.D.prof([[-.3, 0], [-.3, .08], [-.12, .32], [-.08, .82], [.08, .82], [.12, .32], [.3, .08], [.3, 0]], 2.9, MAT.conc, { x: x + Math.cos(ry) * i * 3, z: z - Math.sin(ry) * i * 3, ry, bv: .02 }); }
   fence(pts, h = 2.4, wire) { const b = this.D; for (let i = 0; i < pts.length - 1; i++) { const [x0, z0] = pts[i], [x1, z1] = pts[i + 1], L = hyp(x1 - x0, z1 - z0), n = Math.max(1, Math.round(L / 3.2)), ry = Math.atan2(-(z1 - z0), x1 - x0); for (let k = 0; k <= n; k++) { const x = lerp(x0, x1, k / n), z = lerp(z0, z1, k / n); b.cyl(x, 0, z, .04, h, MAT.galv, { s: 5 }); if (wire) b.pipe([x, h, z], [x + Math.sin(ry) * .35, h + .35, z + Math.cos(ry) * .35], .02, MAT.galv, { s: 4 }); } const a = [x0, h, z0], c = [x1, h, z1]; b.pipe(a, c, .025, MAT.galv, { s: 4 }); if (wire) for (let q = 1; q < 4; q++) b.pipe([x0 + Math.sin(ry) * .12 * q, h + .12 * q, z0 + Math.cos(ry) * .12 * q], [x1 + Math.sin(ry) * .12 * q, h + .12 * q, z1 + Math.cos(ry) * .12 * q], .009, MAT.galv, { s: 3 }); this.mesh = this.mesh || new Builder(); if (!this.mesh.st.length) this.mesh.push(this.l.x, this.l.e, this.l.z, this.l.yaw); this.mesh.quad([x0, 0, z0], [x1, 0, z1], [x1, h, z1], [x0, h, z0], MAT.galv); this.col((x0 + x1) / 2, (z0 + z1) / 2, L, .15, h, ry, 0, 1); } }
   ring(r, gap = [], h = 2.4, wire = true, sides = 14) { let seg = []; const inGap = a => gap.some(g => Math.abs(wrapA(a - g)) < 16 / r); for (let i = 0; i <= sides * 4; i++) { const a = i / (sides * 4) * TAU, k = Math.round(i / 4) / sides * TAU, p = [Math.cos(a) * r, Math.sin(a) * r]; const wp = this.w(...p); if (inGap(a) || World.ctl(wp.x, wp.z, 0) < .3) { if (seg.length > 1) this.fence(seg, h, wire); seg = []; } else if (i % 4 === 0 || !seg.length) seg.push(p); void k; } if (seg.length > 1) this.fence(seg, h, wire); }
-  veh(t, x, z, ry, c, o) { const b = this.D; b.push(x, 0, z, ry); VEH[t](b, c, o); b.pop(); const S = { car: [1.9, 4.4, 1.4], van: [2, 5, 2.1], pickup: [2, 5.3, 1.7], hmmwv: [2.2, 4.7, 1.8], truck6: [2.5, 7.2, 2.9], boxtruck: [2.5, 7.4, 3.4], fueltruck: [2.5, 7.2, 2.9], apc: [2.8, 6.4, 2.5], excavator: [2.8, 4, 3], dozer: [3, 4.4, 2.5], forklift: [1.2, 3, 2.1], wrecker: [2.5, 7.4, 3], utility: [2, 5.3, 2] }[t]; this.col(x, z, S[0], S[1], S[2], ry); }
+  veh(t, x, z, ry, c, o) { const b = this.D; b.push(x, 0, z, ry); VEH[t](b, c, o); b.pop(); const S = { car: [1.9, 4.4, 1.4], van: [2, 5, 2.1], pickup: [2, 5.3, 1.7], hmmwv: [2.2, 4.7, 1.8], truck6: [2.5, 7.2, 2.9], boxtruck: [2.5, 7.4, 3.4], fueltruck: [2.5, 7.2, 2.9], apc: [2.8, 6.4, 2.5], excavator: [2.8, 4, 3], dozer: [3, 4.4, 2.5], forklift: [1.2, 3, 2.1], wrecker: [2.5, 7.4, 3], utility: [2, 5.3, 2], mbt: [3.6, 8, 2.6], ifv: [3, 6.6, 2.8] }[t]; this.col(x, z, S[0], S[1], S[2], ry); }
   container(x, z, ry = 0, lv = 1, len = 6.06) { const b = this.B, r = this.r, cs = [0x8c3b2a, 0x2f5673, 0x4d6b4f, 0xa08a4a, 0x7f8487, 0x5b3440, 0x35506a, 0xb5642a]; b.push(x, 0, z, ry); for (let i = 0; i < lv; i++) { const c = r.pick(cs), y = i * 2.6; b.box(0, y + .12, 0, 2.38, 2.4, len - .1, M(c, .62, .25, PAT.contr)); for (const sx of [-1, 1]) { for (const sz of [-1, 1]) b.box(sx * 1.16, y, sz * (len / 2 - .08), .16, 2.6, .16, M(c, .6, .3)); for (const h of [0, 2.44]) b.box(sx * 1.17, y + h, 0, .14, .16, len, M(c, .6, .3)); b.box(sx * .55, y + .2, len / 2 - .01, .04, 2.2, .06, MAT.galv); } for (const sz of [-1, 1]) for (const h of [0, 2.44]) b.box(0, y + h, sz * (len / 2 - .07), 2.4, .16, .14, M(c, .6, .3)); } b.pop(); this.col(x, z, 2.44, len, lv * 2.6, ry); }
 
   // ---------- buildings ----------
@@ -85,13 +87,20 @@ class Site {
 }
 
 const Sites = {
-  list: [], map: {}, group: new T.Group(), props: [],
-  paved(x, z) { for (const s of this.list) { const l = s.l; if (Math.abs(x - l.x) > 900 || Math.abs(z - l.z) > 900) continue; for (const p of [...s.cargo, ...s.drops, ...s.stands]) if (hyp(x - p.x, z - p.z) < p.r + .5) return true; if (s.aprons) { const dx = x - l.x, dz = z - l.z, u = dx * s.c - dz * s.s, v = dx * s.s + dz * s.c; for (const [a, b, w, d] of s.aprons) if (Math.abs(u - a) < w / 2 + .5 && Math.abs(v - b) < d / 2 + .5) return true; } } return false; },
+  list: [], map: {}, group: new T.Group(), props: [], fine: [],
+  // small objects (parked aircraft, cars, lamps) are a pixel or two from far away: skip them
+  cull(c) { for (const m of this.fine) { const b = m.geometry.boundingSphere; m.visible = c.distanceTo(b.center) - b.radius < 4200 * Math.min(1, Q().terr); } },
+  paved(x, z) { for (const s of this.list) { const l = s.l, R = l.rx ? l.rx + 80 : 900; if (Math.abs(x - l.x) > R || Math.abs(z - l.z) > R) continue; for (const p of [...s.cargo, ...s.drops, ...s.stands]) if (hyp(x - p.x, z - p.z) < p.r + .5) return true; if (s.aprons) { const dx = x - l.x, dz = z - l.z, u = dx * s.c - dz * s.s, v = dx * s.s + dz * s.c; for (const [a, b, w, d] of s.aprons) if (Math.abs(u - a) < w / 2 + .5 && Math.abs(v - b) < d / 2 + .5) return true; } } return false; },
   apron(s, x, z, w, d, m = MAT.apron) { s.B.box(x, -.35, z, w, .4, d, m, { nb: 1 }); (s.aprons ||= []).push([x, z, w, d]); },
   build(l) {
     const s = new Site(l), r = s.r; this[l.kind](s, r, l); if (!s.lz) s.lz = s.drops[0] || s.cargo[0]; if (!s.drops.length) s.drops.push(s.lz);
-    const big = s.B.build(uberMat), det = s.D.build(uberMat); s.big = big; s.det = det; this.group.add(big, det); if (s.mesh) { s.net = s.mesh.build(s.mesh.F[12] === PAT.camo && !l.fence ? netMat : fenceMat); this.group.add(s.net); }
+    const big = s.B.build(uberMat), det = s.D.build(uberMat); s.big = big; s.det = det; for (const [m, n] of [[big, 9], [det, 9]]) { const a = l.rx > 600 ? this.slice(m, s, n) : [m]; this.group.add(...a); if (m === det) this.fine.push(...a); } if (s.mesh) { s.net = s.mesh.build(s.mesh.F[12] === PAT.camo && !l.fence ? netMat : fenceMat); this.group.add(s.net); }
     this.list.push(s); this.map[l.id] = s;
+  },
+  // cut a long airfield into strips so that only the ones in view are drawn
+  slice(m, s, n) {
+    const g = m.geometry, I = g.index.array, P = g.attributes.position.array, L = s.l, W = L.rx * 2 + 40, bin = i => { const a = I[i] * 3, u = (P[a] - L.x) * s.c - (P[a + 2] - L.z) * s.s; return clamp(Math.floor((u / W + .5) * n), 0, n - 1); }, N = new Uint32Array(n); for (let i = 0; i < I.length; i += 3) N[bin(i)] += 3; const A = [...N].map(k => new I.constructor(k)), at = new Uint32Array(n), B = A.map(() => new T.Box3()), v = V3(); for (let i = 0; i < I.length; i += 3) { const k = bin(i), a = A[k]; for (let j = 0; j < 3; j++) { a[at[k]++] = I[i + j]; const q = I[i + j] * 3; B[k].expandByPoint(v.set(P[q], P[q + 1], P[q + 2])); } }
+    return A.map((a, k) => { if (!a.length) return null; const q = new T.BufferGeometry(); for (const t in g.attributes) q.setAttribute(t, g.attributes[t]); q.setIndex(new T.BufferAttribute(a, 1)); q.boundingSphere = B[k].getBoundingSphere(new T.Sphere()); q.boundingBox = B[k]; const o = new T.Mesh(q, m.material); o.castShadow = o.receiveShadow = true; return o; }).filter(Boolean);
   },
   // flight deck is y = 0, waterline y = -e
   carrier(s, r) {

@@ -2,7 +2,7 @@
 const Engine = {
   init(canvas) {
     const r = this.r = new T.WebGLRenderer({ canvas, antialias: false, powerPreference: 'high-performance', stencil: false }); r.toneMapping = T.ACESFilmicToneMapping; r.toneMappingExposure = 1.12; r.shadowMap.enabled = true; r.shadowMap.type = T.PCFSoftShadowMap; r.info.autoReset = false;
-    this.scene = new T.Scene(); this.scene.fog = new T.FogExp2(0xa9bccb, 8e-5); this.cam = new T.PerspectiveCamera(62, 1, .5, 24000); U.noise.value = makeNoiseTex();
+    this.scene = new T.Scene(); this.scene.fog = new T.FogExp2(0xa9bccb, 8e-5); this.cam = new T.PerspectiveCamera(62, 1, .5, 42000); U.noise.value = makeNoiseTex();
     const sun = this.sun = new T.DirectionalLight(0xffffff, 3); sun.castShadow = true; sun.shadow.bias = -.0004; sun.shadow.normalBias = .06; this.scene.add(sun, sun.target); this.hemi = new T.HemisphereLight(0xffffff, 0x555544, .4); this.scene.add(this.hemi);
     this.spot = new T.SpotLight(0xfff2dc, 0, 420, .42, .55, 1.4); this.scene.add(this.spot, this.spot.target); this.pts = []; for (let i = 0; i < 4; i++) { const p = new T.PointLight(i === 3 ? 0xff9a4a : 0xffe2b8, 0, i === 3 ? 90 : 70, 1.6); this.scene.add(p); this.pts.push(p); }
     this.pm = new T.PMREMGenerator(r); this.composer(); this.applyQuality(); addEventListener('resize', () => this.resize());

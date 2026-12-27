@@ -13,6 +13,28 @@ You start with a worn UH-60 that can only carry cargo on the hook. Take contract
 
 `Esc` pauses. Every key can be changed under Controls. Progress saves in the browser's local storage.
 
+## The map
+
+The world is 24.6 km on a side. Your base, Ridgeway Field, is near the middle.
+
+| Side | Civilian airport | Military air base |
+| --- | --- | --- |
+| North | Northgate International | Frostline Air Base |
+| East | Harrow International | Stonewall Air Base |
+| South | Marlow International | Garrick Air Base |
+| West | Westmark International | Holloway Air Base |
+
+Each one has a 2,700 m runway, taxiways, a control tower, parked aircraft and its own helicopter apron with fuel and pickup pads. Air bases also sell ammunition. Roads connect all of them, and freight, charter, medical and military contracts start from each.
+
+**Hostile territory** is the red area in the north-east corner of the map. Seven militia outposts sit inside it: Camp Viper, Scorpion Fort, The Kiln, Raven Post, Jackal Strip, Cinder Gap and the headquarters, Wolfhead Command.
+
+- Every contract that attacks someone on land now happens in there. Defence and resupply jobs stay at the friendly outposts along the edge.
+- A warning appears when you cross the border, and a red label stays on screen while you are inside. The tablet map, cockpit maps and radar scope all mark the outposts.
+- Each outpost has a garrison that fires on you inside about 600 m. Clear one for a bounty and it stays quiet for 14 hours of game time.
+- Civilian and supply contracts stay outside the red area, so a pure cargo career never has to enter it. Downed aircrew rescues and air assaults do go in.
+
+The mountains are shaped by a water-erosion simulation that runs while the game loads, so ridges, gullies and valleys drain the way real ones do.
+
 ## Aircraft stats
 
 | Aircraft | Internals | Armor | Weight | Payload | Support |
@@ -121,7 +143,7 @@ The CH-180L starts with two optional 12.7 mm gatlings at the ramp. Upgrade I add
 | Overdue trawler | Radar fit | Check radar contacts at sea until you find the right boat |
 | ASW strike | Submarine hunter | Find and sink submarines before they reach the carrier group |
 | Fast-boat defence | Support 4 | Sink attack boats running at the carrier |
-| Column strike | Support 8 | Break up a moving convoy |
+| Column strike | Support 8 | Break up a convoy driving out of a militia outpost |
 | Sea rescue | Rescue hoist | Hoist survivors from a life raft |
 | Mechanized assault | Osprey Upgrade I | Carry a fighting vehicle and its infantry to the front, then support their attack |
 | Battalion airlift, Emplacement support | Osprey Upgrade I | Move large troop groups, or a gun on the hook with its crew in the cabin |

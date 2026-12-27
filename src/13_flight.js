@@ -84,7 +84,7 @@ class Heli {
     const a = F.multiplyScalar(1 / m); this.nz = damp(this.nz, (a.y + GRAV) / GRAV, 6, h); v.addScaledVector(a, h); p.addScaledVector(v, h); Tq.applyQuaternion(_q.copy(q).invert()); const I = this.spec.I; w.x += (ax + Tq.x / I[0]) * h; w.y += (ay + Tq.y / I[1]) * h; w.z += (az + Tq.z / I[2]) * h; const wm = 3; w.x = clamp(w.x, -wm, wm); w.y = clamp(w.y, -wm, wm); w.z = clamp(w.z, -wm, wm); if (onG && this.coll < .25) w.multiplyScalar(Math.exp(-3 * h));
     _q2.set(w.x * h * .5, w.y * h * .5, w.z * h * .5, 0); _q.copy(q).multiply(_q2); q.set(q.x + _q.x, q.y + _q.y, q.z + _q.z, q.w + _q.w).normalize(); if (up.y < .2 && nC === 0 && this.agl < 3) this.crash('rollover');
     // map edge: strong headwind rather than a wall
-    const E = 7900; for (const k of ['x', 'z']) if (Math.abs(p[k]) > E) v[k] -= Math.sign(p[k]) * (Math.abs(p[k]) - E) * .05 * h * 10; if (p.y > 1900) v.y -= (p.y - 1900) * .02 * h * 10;
+    const E = WH - 292; for (const k of ['x', 'z']) if (Math.abs(p[k]) > E) v[k] -= Math.sign(p[k]) * (Math.abs(p[k]) - E) * .05 * h * 10; if (p.y > 1900) v.y -= (p.y - 1900) * .02 * h * 10;
     this.stepSling(h);
   }
   touch(vy, wl) { const g = this.ac.cond; const k = vy > 2.4 ? (vy - 2.2) : 0; bus.emit('touch', vy, this.world(wl.l)); if (k > 0) { this.hurt('gear', k * k * 2.6 * (this.mass / this.pf.empty), 'hard landing'); if (g.gear < 30 || vy > 4) this.hurt('fuselage', k * 2.2, 'hard landing'); this.shake = Math.min(1, this.shake + vy * .12); if (vy > 8.5) this.crash('impact with the ground'); } }
