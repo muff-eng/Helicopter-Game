@@ -113,7 +113,7 @@ With a weapon aboard, `Y` puts you on the gun while an AI pilot flies. It takes 
 
 `Z` selects, left click or `K` fires. Look at a target: the sight settles on it when it is inside the weapon's arc. Bombs show where they will land.
 
-Every aircraft with hardpoints has its own list of stores, and each mount is picked separately on the **Fit** page, so the two sides never have to match. The support rating drops when a side carries no weapon. Every gun kicks: the mount slides back, the view jumps and the airframe takes the push, more for bigger calibers.
+Every aircraft with hardpoints has its own list of stores, and each mount is picked separately on the **Fit** page, so the two sides never have to match. The support rating drops when a side carries no weapon. Every gun kicks: the mount slides back, the view jumps and the airframe takes the push, more for bigger calibers. Muzzle flash, tracers, smoke, recoil feel and sound are set per gun (`FIRE` in `src/12_data.js`, `VOICE` in `src/17_audio.js`), and rotary barrels spin up and coast down.
 
 The Seahawk has four wing mounts, set to 4 Hellfires each at the start. Its fits add a bay machine gun, a 46 mm cannon whose rounds follow a locked target, 20 loitering munitions that pick their own targets, or torpedoes. The EWAR fit swaps the hook and cabin for a radome, a target designator and a jammer. The submarine hunter fit swaps them for a dipping sonar and 25 sonobuoys.
 

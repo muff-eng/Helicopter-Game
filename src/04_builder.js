@@ -129,7 +129,8 @@ class Builder {
     this.F = null; this.I = []; const m = new T.Mesh(g, mat); m.castShadow = m.receiveShadow = true; return m;
   }
 }
-const mkMesh = (f, mat) => { const b = new Builder(); f(b); return b.build(mat); };
+// rotating barrel clusters drawn inside f become children of the mesh, so they can spin (userData.spin)
+const mkMesh = (f, mat) => { const b = new Builder(); b.sp = []; f(b); const o = b.build(mat); for (const [m4, p] of b.sp) { const c = new Builder(); rotBarrels(c, { ...p, x: 0, y: 0 }); const q = c.build(mat), g = new T.Group(); m4.decompose(g.position, g.quaternion, g.scale); q.position.set(p.x || 0, p.y || 0, 0); g.add(q); o.add(g); (o.userData.spin ||= []).push(q); } return o; };
 
 // ---------- static collision ----------
 const Col = {
