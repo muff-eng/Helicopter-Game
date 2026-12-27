@@ -9,8 +9,9 @@ const Bays = {
   // is the next store of this kind inside the hull?
   inside(h, g) { const n = h.pf.inb?.[g], a = Weapons.ammo(h.ac, g); return !!(n && h.model.bay && g !== 'buoy' && a > 0 && a <= n); },
   quiet: h => !!(h.pf.stealth && h.model.bay && h.model.bay.t < .06),
-  ready(h) { const b = h.model.bay; return (b.belly ? h.model.doors[2].t : h.model.doors[0].t) > .95 && (!b.tray || b.tr > .95); },
-  open(h, g) { const b = h.model.bay, bel = g === 'cruise' ? 1 : 0, tr = g !== 'hell' && !bel ? 1 : 0; if (b.g !== g) { b.g = g; b.belly = bel; b.tray = tr; } if (b.c <= 0) Snd.play('open'); b.c = 2.4; b.belly = bel; b.tray = tr; },
+  ready(h) { const b = h.model.bay; return (b.belly ? h.model.doors[2].t > .95 : [0, 1].every(i => !(b.sd >> i & 1) || h.model.doors[i].t > .95)) && (!b.tray || b.tr > .95); },
+  // only the bays that still hold this weapon open
+  open(h, g) { const b = h.model.bay; b.sd = (h.model.stores[g] || []).slice(0, Weapons.ammo(h.ac, g)).reduce((s, o) => s | (o.userData.bay === undefined ? 0 : o.userData.bay < 0 ? 1 : o.userData.bay > 0 ? 2 : 3), 0) || 3; const bel = g === 'cruise' ? 1 : 0, tr = g !== 'hell' && !bel ? 1 : 0; if (b.g !== g) { b.g = g; b.belly = bel; b.tray = tr; } if (b.c <= 0) Snd.play('open'); b.c = 2.4; b.belly = bel; b.tray = tr; },
   // 1 when the shot can go now. Otherwise opens up and remembers it
   gate(h, g) { if (!this.inside(h, g)) return 1; const b = h.model.bay; this.open(h, g); if (this.ready(h)) { b.q = 0; return 1; } b.q = g; return 0; },
   say(h) { const p = h.pf, b = h.model.bay; if (!b) return null; return p.wings ? null : this.quiet(h) ? ['Stealth: hard to detect', '#a9dc85'] : ['Bay open: visible to radar', '#f6bd4b']; }
