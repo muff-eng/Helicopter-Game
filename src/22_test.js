@@ -4,7 +4,7 @@ const Testing = {
   // a separate company that lives only in memory
   start() {
     this.god = 0; this.ammo = 1; this.fuel = 0; this.say = ''; Career.test = 1; const S = Career.fresh(); S.name = 'Test Flight'; S.money = this.MONEY; S.rep = TIERS[TIERS.length - 1][1]; S.fl.tut = 9; S.ac = []; S.uid = 1; for (const k in CUST) S.stand[k] = 80;
-    for (const k of ['ch180', ...Object.keys(AIR).filter(k => k !== 'ch180')]) { Career.buy(k, false); const a = S.ac[S.ac.length - 1]; a.mins = 60; for (const u of UPG[k]) a.up[u.id] = 1; a.hpf = a.arf = 1; const p = perf(a); a.fuel = p.fuelCap; Career.arm(a, 1); } S.active = S.ac[0].uid; for (const k in VEHS) Career.buyVeh(k);
+    for (const k of ['ch180', ...Object.keys(AIR).filter(k => k !== 'ch180')]) { Career.buy(k, false); const a = S.ac[S.ac.length - 1]; a.mins = 60; for (const u of UPG[k]) { a.up[u.id] = 1; if (u.opt) (a.optb ||= {})[u.opt] = 1; } a.hpf = a.arf = 1; const p = perf(a); a.fuel = p.fuelCap; Career.arm(a, 1); } S.active = S.ac[0].uid; for (const k in VEHS) Career.buyVeh(k);
     S.money = this.MONEY; S.ledger = []; S.tot = {}; S.offers = []; Career.restock(); Weather.day = 1; Weather.hour = 10; Weather.set('clear', true);
   },
   stop() { if (!Career.test) return; Career.test = 0; Career.S = null; this.clear(); },
@@ -19,7 +19,7 @@ const Testing = {
   heal() { const h = Game.heli, a = h.ac; for (const [c] of COMPS) a.cond[c] = 100; a.hpf = a.arf = 1; a.dmgVis = 0; a.since = 0; a.fuel = h.pf.fuelCap; Career.arm(a, 1); Weapons.stores(h); return 'Repaired, refuelled and rearmed'; },
   go(id) { const h = Game.heli; if (h.load) h.release(); if (Game.job?.veh) VBay.stop(); Game.towOut(); Gunner.stop(); const s = Sites.map[id], z = Game.nearPad(s); h.hold = null; h.place(z.x, z.z, h.yaw); h.ac.loc = null; h.eng = false; h.rpm = 0; Game.job = null; return `Moved to ${LOC[id].name}`; },
   // take an upgrade back out, with everything that was built on top of it
-  remove(a, id) { const U = UPG[a.type], out = [id]; for (let n = 0; n !== out.length;) { n = out.length; for (const u of U) if (u.req && out.includes(u.req) && !out.includes(u.id)) out.push(u.id); } for (const k of out) delete a.up[k]; const u = cfgUp(a.type, a.config); if (u && !a.up[u.id]) a.config = AIR[a.type].cfg0 || 'transport'; Career.trim(a); Career.arm(a, 1); return null; }
+  remove(a, id) { const U = UPG[a.type], out = [id]; for (let n = 0; n !== out.length;) { n = out.length; for (const u of U) if (u.req && out.includes(u.req) && !out.includes(u.id)) out.push(u.id); } for (const k of out) { delete a.up[k]; const o = U.find(u => u.id === k)?.opt; if (o) { delete a.opt?.[o]; delete a.optb?.[o]; } } const u = cfgUp(a.type, a.config); if (u && !a.up[u.id]) a.config = AIR[a.type].cfg0 || 'transport'; Career.trim(a); Career.arm(a, 1); return null; }
 };
 Object.assign(UI, {
   t_test() {

@@ -1,6 +1,6 @@
 // Contracts for the special operations, engineer and Guardian fits. Each entry holds everything one kind of contract needs:
 // setup -> fee, desc, c = centre, R = distance it comes alive at, spawn, tick, goal, parts
-const quietK = h => h && h.pf.quiet ? .62 : 1; // how much of the normal distance hostiles notice an aircraft at
+const quietK = h => !h ? 1 : Bays.quiet(h) ? .4 : h.pf.quiet ? .62 : 1; // how much of the normal distance hostiles notice an aircraft at
 const flatAt = (x, z, R = 17) => { const a = World.hAt(x, z); if (World.slope(x, z) > .1) return 0; for (let i = 0; i < 8; i++) for (const r of [R * .5, R]) if (Math.abs(World.hAt(x + Math.cos(i * PI / 4) * r, z + Math.sin(i * PI / 4) * r) - a) > r * .11) return 0; return 1; };
 const inMap = (p, m = 6600) => p && Math.max(Math.abs(p[0]), Math.abs(p[1])) < m;
 Object.assign(UNIT, {
@@ -80,4 +80,4 @@ const SPEC = {
 // the mast radar holds a contact for a moment before it counts as found. Anyone can also stumble on one at close range
 function reveal(L, dt, h, R) { for (const t of L) { if (!t.hid || t.hp <= 0) continue; const d = t.p.distanceTo(h.p), o = h.p.clone(); o.y += 3; const see = d < 110 || (h.pf.mast && h.rpm > .5 && d < R && losClear(o, t.p.clone().setY(t.p.y + 2))); t.rv = clamp((t.rv || 0) + (see ? dt / (1.8 + d / R * 2.6) : -dt * .25), 0, 1); if (t.rv >= 1) { t.hid = 0; t.name = t.name.replace('Hidden a', 'A').replace('Hidden t', 'T'); Snd.play('beep'); Game.note(`Radar contact: ${t.name.toLowerCase()}`, 'good', 5); } } }
 for (const k in SPEC) { NAVY[k] = 1; NAVY_WAR[k] = 1; }
-Object.assign(NEED_TXT, { spec: 'Needs a Little Bird with Upgrade II', mine: 'Needs a mine setter', line: 'Needs mine clearing lines', mast: 'Needs an Apache with the Guardian radar', jam: 'Needs a radar jammer' });
+Object.assign(NEED_TXT, { spec: 'Needs a Little Bird with Upgrade II', mine: 'Needs a mine setter', line: 'Needs mine clearing lines', mast: 'Needs a mast radar: a Guardian Apache or a Comanche', jam: 'Needs a radar jammer' });
