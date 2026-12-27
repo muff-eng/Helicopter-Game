@@ -46,6 +46,10 @@ You start with a worn UH-60 that can only carry cargo on the hook. Take contract
 | AH-64 Upgrade I, Guardian | 100 | 300 | 23,000 lb | 11,000 lb | 10 |
 | AH-64 Upgrade II, Crimson | 200 | 300 | 29,000 lb | 11,000 lb | 10 |
 | AH-64 Upgrade III, Shooting Star | 200 | 200 | 18,650 lb | 11,000 lb | 8 |
+| RAH-66 Comanche | 100 | 100 | 7,765 lb | 10,600 lb | 10 |
+| RAH-66 Upgrade I, External | 100 | 100 | 8,542 lb | 10,600 lb | 10 |
+| RAH-66 Upgrade II, Naval | 100 | 125 | 8,930 lb | 10,600 lb | 10 |
+| RAH-66 Upgrade III, Delta | 150 | 125 | 10,930 lb | 10,600 lb | 10 |
 | CH-180L Goliath | 175 | 50 | 48,000 lb | 80,000 lb | 1 (2 with jamming pods) |
 | CH-180L Upgrade I, AH conversion | 175 | 50 | 60,000 lb | 80,000 lb | 5 |
 | CH-180L Upgrade II, EW GROSS | 155 | 50 | 57,600 lb | 80,000 lb | 6 |
@@ -99,9 +103,13 @@ The Kiowa has a pylon on each side for a 7.62 mm, three-barrel 16.2 mm (320 RPM)
 
 The Apache has a chin gun that follows your view and four hardpoints. Pick 4 Hellfires, a 32-rocket pod or 2 Mavericks for each one on the **Fit** page. Upgrade I puts a radar on the mast that finds hidden vehicles and high aircraft, and gives the 30 mm rounds fins that follow a locked target. Upgrade II adds four more chin guns: 50 mm semi-automatic (120 RPM), 30 mm incendiary, 27 mm (1,870 RPM) and twin 14.5 mm (400 RPM). Upgrade III swaps both engines for one jet, which pushes whenever you fly nose down or hold a cruise.
 
+The Comanche keeps everything inside: 6 Hellfires, 4 Mavericks, 2 HARMs and 2 Sidewinders behind side doors that open for each shot, plus a three-barrel 20 mm chin gun that folds away when you are not using it. With the doors shut and no external wings, radars see it at 1,050 m instead of 3,700 m and need twice as long to lock on. HARMs only follow radars, Sidewinders only follow aircraft and drones, Harpoons only follow ships. Upgrade I bolts on wings with four pylons for 4 Hellfires, 2 Mavericks, 4 HARMs, 2 Sidewinders or 2 Harpoons each, and gives up the stealth until you take them off on the **Fit** page. Upgrade II adds armor, a rack of 30 sonobuoys and a link to drones launched by ships and ground units: `U` calls them overhead, and firing sends one at your target or drops a torpedo on a submarine contact. Upgrade III adds the cruise missile.
+
+The cruise missile drops from the belly, unfolds its wings and follows the ground to the locked target, the contract's target, or the point you aimed at, up to 50 km away. Press `U` to fly it yourself from its nose camera while the Comanche holds position. The flight controls steer, `Space` and `Shift` set the throttle, `C` changes the view, and fire detonates its 340 kg warhead. `U` again hands it back to the autopilot.
+
 The CH-180L starts with two optional 12.7 mm gatlings at the ramp. Upgrade I adds a 155 mm howitzer that replaces the bay, lowers through the belly before it fires, moves only 5 degrees and shoves the aircraft backwards (12 rounds); a side 105 mm howitzer (36 rounds) and a side 27 mm cannon, alone or together; or a ramp rack of 48 Hellfires. Upgrade II adds the tall radome, four jamming pods and the longest radar range, with jamming that lasts twice as long. Upgrade III adds 12 vertical launch cells. Each missile splits into four munitions that chase their own targets.
 
-`U` works the mission system: it jams radars in a radar fit and drops a sonobuoy in a submarine hunter fit. `F` lowers the dipping sonar.
+`U` works the mission system: it jams radars in a radar fit and drops a sonobuoy in a submarine hunter fit, and on a Comanche it calls linked drones or takes over a flying cruise missile. `F` lowers the dipping sonar.
 
 ## Radar, naval and strike contracts
 
@@ -121,8 +129,14 @@ The CH-180L starts with two optional 12.7 mm gatlings at the ramp. Upgrade I add
 | Special operations raid | Little Bird Upgrade II | Fly operators in quietly, stand off while they set a charge, pick them up and bring them home |
 | Road denial | Mine setter | Lay mines on a road before a hostile column arrives |
 | Minefield breach | Mine clearing lines | Clear a lane so friendly armor can cross |
-| Forest hunt | Apache Upgrade I | Find vehicles hidden under the trees with the mast radar and destroy them |
-| High intercept | Apache Upgrade I | Shoot down recon drones circling far overhead before they finish |
+| Forest hunt | Apache Upgrade I or Comanche | Find vehicles hidden under the trees with the mast radar and destroy them |
+| High intercept | Apache Upgrade I or Comanche | Shoot down recon drones circling far overhead before they finish |
+| Ghost reconnaissance, Coastal radar survey | Comanche without wings | Photograph radar sites without letting one lock on |
+| Corvette strike | Support 8 | Sink missile corvettes before they reach the carrier group |
+| Drone strike command, Ship-launched drone strike | Comanche Upgrade II | Steer other units' drones onto hostile positions, with a bonus for each drone kill |
+| Linked submarine hunt | Comanche Upgrade II | Find submarines and have ship drones drop the torpedoes |
+| Bunker breaker, Command ship strike | Comanche cruise missile bay | Break a target only the cruise missile can hurt |
+| Cruise missile trials | Comanche cruise missile bay | Fly the missile by hand through gates and into a target |
 
 ## Work made for each aircraft
 
@@ -138,6 +152,7 @@ Some customers ask for an aircraft by name. The contract board lists that work f
 | Little Bird | Power line inspection, elk herd count, stranded hikers, surgeon shuttle, film crews, rope technicians, rooftop team insertion |
 | Kiowa | Artillery spotting, convoy scout, trail crew shuttle, rapid response drop, plus inspections and herd counts |
 | Apache | Convoy overwatch, drone swarm defence, armor park strike, target designation |
+| Comanche | Ghost reconnaissance, coastal radar survey, radar hunt, silent armor strike, drone interception, corvette strike, drone strike command, submarine hunt, bunker breaker, command ship strike, missile trials |
 | CH-180L | Mass evacuation, relief megadrop, field hospital move, whole house move, rescue submersible rush, rocket stage transfer |
 
 How the new kinds of work are flown:
