@@ -362,6 +362,8 @@ const FIRE = {
 const HEAVY = ['hell', 'bomb', 'how', 'how1', 'b250', 'b500', 'c46', 'loit', 'mav', 'c50', 'line', 'h105', 'h155', 'vls', 'p30', 'harm', 'aim9', 'harp', 'cruise', 'link'], NEED_SUP = [0, 2, 3, 6, 8];
 const capOf = (p, g) => p.caps?.[g] ?? GUNS[g].cap;
 const armsOf = p => [...p.guns.filter(g => !GUNS[g].tool), ...(p.stock || [])];
+// progression speed: multiplies every contract's fee and the reputation it earns
+const PACE = { pay: 1.2, rep: 1.2 };
 const TIERS = [['Unknown Operator', 0, 'Small local loads. Customers are cautious.'], ['Local Contractor', 70, 'Longer routes, vehicles and two active contracts.'], ['Established Transport Company', 200, 'Chinook purchase, military logistics, heavy freight.'], ['Regional Logistics Provider', 430, 'Mountain and contested deliveries, three active contracts.'], ['Major Military & Industrial Contractor', 800, 'Experimental cargo and combat support.'], ['Elite Aviation Contractor', 1350, 'The heaviest, most demanding work in the region.']];
 const SLOTS = [1, 2, 2, 3, 3, 4];
 const CUST = {
