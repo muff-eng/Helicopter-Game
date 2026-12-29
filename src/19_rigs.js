@@ -1,7 +1,7 @@
 // CH-180L rigs: vehicles in the cargo bay, the 155 mm gun that lives indoors, and JATO
 
 // what fits through the ramp. 1 drives itself in and out, 2 is pulled in on the cargo winch
-const VBAY = { mbt: 1, apc: 1, hmmwv: 1, pickup: 1, dozer: 1, mbtw: 2, howitzer: 2 };
+const VBAY = { mbt: 1, apc: 1, lav: 1, hmmwv: 1, pickup: 1, dozer: 1, mbtw: 2, howitzer: 2 };
 const VBay = {
   get geo() { const a = Game.heli?.ac; return a?.type === 'c130' ? a.up.sup ? [6.93, 10.93, 1.05] : [4.9, 8.9, 1.05] : [4.95, 10.42, 1.47]; }, get EDGE() { return this.geo[0]; }, get FOOT() { return this.geo[1]; }, get FL() { return this.geo[2]; }, get REACH() { return Game.heli?.pf.plane ? 80 : 60; }, // ramp hinge line and foot, aft of the centre of gravity, and the height of the bay floor
   // where a vehicle's middle sits when it is stowed: a tank hangs its gun forward, so it rides near the ramp
@@ -61,7 +61,7 @@ const VBay = {
   rest(h, L) {
     const z = this.bz(L), a = L.s[2] * .27, E = this.EDGE; let y = this.FL, k = 0; if (z + a > E && CARGO[L.type].car) { const d = h.model.doors[0].t, e = d * d * (3 - 2 * d), sl = lerp(.268, -this.FL / (this.FOOT - E), e), r = (z + a - E) * sl; k = r / (2 * a); y += r / 2; } h.world(V3(0, y - h.cg + L.s[1] / 2, z), L.p); L.q.copy(h.q); if (k) L.q.multiply(_q.setFromAxisAngle(_a.set(1, 0, 0), -Math.atan(k))); L.v.copy(h.v); L.sync();
   },
-  prompt(h, K) { const n = this.more(h); if (n) return `${K('load')}  Drive the ${this.name(n)} in as well`; if (h.vbs.length > 1) return `${K('load')}  Drive the ${h.vbs.length} cars out`; if (h.vb) return `${K('load')}  ${VBAY[h.vb.type] === 2 ? 'Winch out' : 'Drive out'} the ${this.name(h.vb)}`; if (!h.pf.veh || h.ac.cabinKg) return null; const L = this.near(h); return L ? `${K('load')}  ${VBAY[L.type] === 2 ? 'Winch' : 'Drive'} the ${this.name(L)} into the bay` : null; }
+  prompt(h, K) { const n = this.more(h); if (n) return `${K('load')}  Drive the ${this.name(n)} in as well`; if (h.vbs.length > 1) return `${K('load')}  Drive the ${h.vbs.length} cars out`; if (h.vb) return `${K('load')}  ${VBAY[h.vb.type] === 2 ? 'Winch out' : 'Drive out'} the ${this.name(h.vb)}`; if (!h.pf.veh || h.ac.cabinKg) return null; const L = this.near(h), c = L?.vc && h.pf.plane ? L.vq.nv.c.filter(c => c.st === 'pad' || c.st === 'field').length : 0; return c > 1 ? `${K('load')}  Drive the ${c} cars into the bay` : L ? `${K('load')}  ${VBAY[L.type] === 2 ? 'Winch' : 'Drive'} the ${this.name(L)} into the bay` : null; }
 };
 const w2v = V3();
 

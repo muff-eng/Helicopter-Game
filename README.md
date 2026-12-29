@@ -125,6 +125,15 @@ The Hercules is an airplane, so it lives at airports. Buying it parks it at the 
 - **Upgrade II** has a forward and a rear gun mount on the left side, plus a middle one when the other two are light enough. The pylons take 4 Hellfires, 2 Mavericks, a Harpoon, a HARM or a pod that controls three drones. Fly a left-hand circle around the target, or press `Y` and let the AI pilot do it.
 - **Upgrade III** carries two jamming pods. `3` switches between **Blanket**, where each pod blinds up to five targets, and **Focus**, where they work on one target until it is yours to turn on the enemy or shut down. Look at a target and fire to select it, and press `U` to jam.
 
+## VIP vehicle transport
+
+A wealthy investor buys cars that arrive at the four international airports: Audi R8s, Dodge Vipers and classic Mustang fastbacks, in different colours. Fly them to Halcyon Estate, a private airstrip and mansion in the west.
+
+- Park on the stand and press the load key. A C-130 with a clear bay takes all three: they drive in one after another. The CH-180L transport fit takes one per trip.
+- At the estate the load key drives them out to marked bays in front of the car gallery.
+- The cars are chained down but not armored. Hard landings, steep banks and high g scratch them, and the fee drops with their condition.
+- Cars stay aboard in a saved game. If you unload somewhere else, they wait there for you.
+
 ## Countermeasures
 
 `1` drops flares, which pull heat-seeking missiles away. `2` drops chaff, which breaks radar locks and decoys radar-guided missiles. The warning on screen names the missile and the key. Counts are per aircraft and are reloaded with the other ammunition.
@@ -169,6 +178,8 @@ The Seahawk has four wing mounts, set to 4 Hellfires each at the start. Its fits
 The Osprey starts with a twin 14.5 mm door gun on the left that takes a third of the bay. Upgrade II adds a rack of 12 Hellfires in the bay, 20 mm cannons on both sides, or a 105 mm howitzer firing out of the ramp with 24 rounds, or 40 with the external racks. Upgrade III adds a tail radar with gunpods, torpedoes with sonobuoys, or gunpods with 250 lb bombs, and keeps the whole bay and the hook.
 
 The Little Bird carries either people or weapons, never cargo. It starts with 7.62 mm gunners on both sides, or six infantry on the outside benches. Upgrade I adds two pods of 14 rockets, two Hellfires a side, and 20 mm, twin 14.5 mm, 12.7 mm or 7.62 mm gunpods. Upgrade II makes it quieter, so hostiles notice it later and hit it less. Upgrade III adds a mine setter with 8 mines, a radar jammer pod, and lines that blast a lane through a minefield, each with 7.62 mm gunpods.
+
+**Nose hyper gatling turret (Little Bird and every Kiowa).** A square 7.62 mm turret that fires 5,600 rounds a minute, with 8,000 rounds on the Little Bird and 12,000 on the Kiowa. The barrels spin for three quarters of a second before the first round leaves, and tapping the trigger again while they still turn cuts that wait. It costs 540 to 620 lb, speed and seats, and on the Kiowa it replaces the nose twin, the belly turret and the rear seats.
 
 The Kiowa has a pylon on each side for a 7.62 mm, three-barrel 16.2 mm (320 RPM) or 20 mm gun pod, 7 rockets, one Hellfire, or a supply container for the pylon supply contracts. Upgrade I adds a sling hook. Upgrade II adds pairs of Hellfires, a Maverick, 30 mm pods and a twin 14.5 mm nose gun that swings 10 degrees each way. Upgrade III stretches the airframe, adds two outer pylons and two seats, or a 25 mm belly turret in place of the seats. The turret finds its own targets, fires 30 rounds, folds into the bay to reload and comes back out. `U` tells it to hold fire.
 
@@ -215,6 +226,7 @@ The CH-180L starts with two optional 12.7 mm gatlings at the ramp. Upgrade I add
 | Fleet blackout | EC-130 | Blind a group of warships while they are attacked |
 | Strike package escort, Air defense suppression | EC-130 | Keep radars blind for friendly aircraft |
 | Airborne command post | EC-130 | Direct a ground battle from above |
+| VIP vehicle transport | C-130, CH-180L | Fly collector cars from an international airport to a private airstrip |
 
 ## Work made for each aircraft
 

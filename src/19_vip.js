@@ -13,7 +13,7 @@ const Vip = {
   },
   bay: (q, i) => { const s = Sites.map[q.to], l = s.vip || Vip.row(s); return l[i % l.length]; },
   // where this car should end up if we are parked at the right place, else null
-  spot(L, h) { const q = L.vq, i = q.nv.c.indexOf(L.vc), p = this.bay(q, i); return hyp(p.x - h.p.x, p.z - h.p.z) < 190 ? p : null; },
+  spot(L, h) { const q = L.vq, i = q.nv.c.indexOf(L.vc), p = this.bay(q, i); return hyp(p.x - h.p.x, p.z - h.p.z) < 270 ? p : null; },
   cap: h => h.pf.plane ? 3 : 1,
   // a car has finished driving: in (out = 0) or out of the aircraft. Then the next one moves
   done(h, L, out) {
@@ -24,7 +24,7 @@ const Vip = {
 };
 SPEC.vip = {
   civ: 1, R: 1e9, c: q => LOC[q.from],
-  setup(q, k, r) { const D = this2(LOC[q.from], LOC[q.to]) / 1000, M = ['r8', 'viper', 'stang'].sort(() => r() - .5), n = k.cars || 3; if (r() < .3) M[2] = M[0]; q.nv = { c: M.slice(0, n).map(ty => ({ ty, m: Math.round(r.range(...CARGO[ty].m) / 10) * 10, r: r(), st: 'pad', dmg: 0 })) }; q.dist = D; return 6500 + n * (3600 + D * 270); },
+  setup(q, k, r) { const D = this2(LOC[q.from], LOC[q.to]) / 1000, M = ['r8', 'viper', 'stang'].sort(() => r() - .5), n = k.cars || 3; if (r() < .3) M[2] = M[0]; q.nv = { c: M.slice(0, n).map(ty => ({ ty, m: Math.round(r.range(...CARGO[ty].m) / 10) * 10, r: r(), st: 'pad', dmg: 0 })) }; q.dist = D; return 9000 + n * (5200 + D * 330); },
   desc(q, f, t) { const l = q.nv.c.map(c => CARGO[c.ty].n), a = l.map(n => (/^[AEIOU]/.test(n) ? 'an ' : 'a ') + n), n = l.length; return `${n > 1 ? `${['', '', 'Two', 'Three'][n]} cars have` : 'A car has'} just been shipped in to ${f}: ${n > 1 ? a.slice(0, -1).join(', ') + ' and ' + a[n - 1] : a[0]}. Fly ${n > 1 ? 'them' : 'it'} to the private airstrip at ${t} for a wealthy investor. The C-130 carries all three at once, the CH-180L one per trip. Knocks and hard landings come off the fee.`; },
   spawn(q, n, N) {
     const s = Sites.map[q.from], row = Vip.row(s), h = Game.heli; N.L = n.c.map((c, i) => { if (c.st === 'lost') return null; const L = new Load(c.ty, c.m, c.r), p = c.st === 'done' ? Vip.bay(q, i) : c.st === 'field' && c.x !== undefined ? c : row[i % 3]; L.vc = c; L.vq = q; L.noh = 1; L.dmg = c.dmg; L.place(p.x, p.z, p.yaw || 0); L.rig.visible = false; return L; });
