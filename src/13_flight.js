@@ -17,7 +17,7 @@ class Heli {
   }
   refresh() { this.pf = perf(this.ac); this.mass = this.pf.empty + this.pf.crew + this.ac.fuel + (this.ac.cabinKg || 0); }
   rebuild() { if (this.model) { this.model.group.removeFromParent(); this.model.dispose(); } this.model = HELI_MODEL[this.ac.type].build(this.ac); Engine.scene.add(this.model.group); const m = this.model; this.cg = HELI_MODEL[this.ac.type].cgY; this.wh = m.wheels.map(w => ({ w, l: V3(w.g.position.x, w.y - this.cg - w.r, w.g.position.z), c: 0 })); this.anchor = V3(0, m.hook.y - this.cg, m.hook.z); this.sync(); }
-  place(x, z, yaw) { const y = Col.floor(x, z, World.top(x, z) + 1.6); this.p.set(x, y + this.cg - .03, z); this.q.setFromAxisAngle(V3(0, 1, 0), yaw); this.v.set(0, 0, 0); this.w.set(0, 0, 0); this.coll = 0; this.tilt = this.na = this.jt = this.jb = this.ju = 0; this.contact = 9; this.hook.p.copy(this.p).y -= this.cg; this.hook.v.set(0, 0, 0); this.hookL = this.spec.winch[0]; this.sync(); }
+  place(x, z, yaw) { const y = Col.floor(x, z, World.top(x, z) + 1.6); this.p.set(x, y + this.cg - .03, z); this.q.setFromAxisAngle(V3(0, 1, 0), yaw); this.v.set(0, 0, 0); this.w.set(0, 0, 0); this.coll = 0; this.tilt = this.na = this.jt = this.jb = this.ju = 0; this.contact = 9; this.hook.p.copy(this.p).y -= this.cg; this.hook.v.set(0, 0, 0); this.hookL = this.spec.winch[0]; if (this.spec.plane) { Plane.reset(this); if (this.hold) this.hold = null; } this.sync(); }
   sync() { const g = this.model.group; g.position.copy(this.p); g.quaternion.copy(this.q); for (const w of this.wh) { w.w.g.position.y = w.w.y + clamp(w.c, 0, .16) + (w.w.up || 0); } if (this.pf.jet) this.model.jet = this.jt; g.updateMatrixWorld(true); }
   dir(x, y, z, o = V3()) { return o.set(x, y, z).applyQuaternion(this.q); }
   world(l, o = V3()) { return o.copy(l).applyQuaternion(this.q).add(this.p); }
@@ -34,6 +34,7 @@ class Heli {
   crash(why) { if (this.dead) return; if (Career.test && Testing.god) { this.v.multiplyScalar(.2); if (this.p.y < this.cg + .5) this.p.y = this.cg + .5; const e = _eu.setFromQuaternion(this.q, 'YXZ'); this.q.setFromAxisAngle(V3(0, 1, 0), e.y); this.w.set(0, 0, 0); return; } this.dead = true; this.eng = false; this.crashWhy = why; if (this.load) this.release(true); bus.emit('crash', this, why); }
 
   step(h, inp) {
+    if (this.pf.plane) { this.tenV.set(0, 0, 0); this.ten = 0; Plane.step(this, h); return; }
     const ac = this.ac, pf = this.pf, p = this.p, v = this.v, w = this.w, q = this.q, ai = this.hold && this.hold.mode === 'ai', asst = settings.assist !== 'manual' || ai; const c = ac.cond, t = U.time.value;
     // engines
     const has = this.eng && ac.fuel > 0; const spool = has ? .16 * lerp(.6, 1, c.engine / 100) : -.05 - this.coll * .16 + clamp(-v.y * .02, 0, .3); this.rpm = clamp(this.rpm + spool * h * (has && this.rpm > .97 ? (1 - this.rpm) * 30 : 1), 0, 1);
@@ -91,7 +92,7 @@ class Heli {
   impact(k, why, pt) { this.shake = Math.min(1.4, this.shake + k * .1); if (k > 10.5) { this.crash(why); return; } this.hurt('fuselage', k * k * .55 + k, why); if (pt[2] > 5) this.hurt('tail', k * k * .9 + 2, why); if (k > 4) { this.hurt('avionics', k, why); this.hurt('interior', k, why); } bus.emit('clang', k); }
   // slower checks: rotor clearance, trees, wires, wear, failures (30 Hz)
   slow(h) {
-    if (this.dead) return; const ac = this.ac, c = ac.cond, pf = this.pf, t = U.time.value; const spin = this.rpm > .35; this.near = 99; const L_ = this.load; this.lo = L_ ? L_.bottom() - Col.floor(L_.p.x, L_.p.z, L_.p.y) : 99;
+    if (this.pf.plane) { Plane.slow(this, h); return; } if (this.dead) return; const ac = this.ac, c = ac.cond, pf = this.pf, t = U.time.value; const spin = this.rpm > .35; this.near = 99; const L_ = this.load; this.lo = L_ ? L_.bottom() - Col.floor(L_.p.x, L_.p.z, L_.p.y) : 99;
     const tl = this.spec.tilt ? tiltA(this.tilt, this.spec.tilt) : 0, tc = Math.cos(tl), ts = Math.sin(tl); if (spin) for (const hb of this.spec.hubs) {
       const H = this.world(_a.set(hb[0], hb[1] + (hb[4] || 0) * tc, hb[2] - (hb[4] || 0) * ts), V3()), R = hb[3]; let hit = 0, why = ''; for (let i = 0; i < 10; i++) { const a = i / 10 * TAU + t * 7, r = this.dir(Math.cos(a) * R * .96, .1 + Math.sin(a) * R * .96 * ts, Math.sin(a) * R * .96 * tc, _b), X = H.x + r.x, Y = H.y + r.y, Z = H.z + r.z; if (World.hAt(X, Z) > Y) { hit += 2; why = 'rotor struck terrain'; } else { const b = Col.hit(X, Y, Z); if (b) { hit += b.soft ? .8 : 2.4; why = 'rotor struck a structure'; } } }
       Trees.forNear(H.x, H.z, R + 3, (A, o) => { const d = hyp(A[o] - H.x, A[o + 2] - H.z), s = (A[o + 3] % 1) * 2, ty = A[o + 3] | 0, th = [14, 17, 11.5, 8.6][ty] * s; if (A[o + 1] + th < H.y - .2) return; const y = (H.y - A[o + 1]) / th, rad = (ty < 2 ? 3 * (1 - y) : 3.4) * s; const gap = d - R - rad * .6; this.near = Math.min(this.near, gap); if (gap < 0) { hit += .5; why = 'rotor struck trees'; if (rand() < .5) FX.add(H.x + (A[o] - H.x) * .8, H.y, H.z + (A[o + 2] - H.z) * .8, { vx: (rand() - .5) * 14, vy: rand() * 5, vz: (rand() - .5) * 14, s0: .3, s1: .9, l: 1.5, c: [.07, .11, .03], a: .9, t: 3, g: 6 }); } });

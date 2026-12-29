@@ -28,7 +28,7 @@ const Relief = {
   // how strongly the land rises here, 0 in the lowlands
   mask(x, z) { const m = sstep(-1900, -4900, z + Noise.n(x / 3100, z / 3100 + 3) * 850 + (x > 2500 ? (x - 2500) * .16 : 0)); return m && x > 12000 ? m * (1 - sstep(5300, 6500, .55 * x + .83 * z)) : m; },
   // calmer ground around settlements and airfields
-  calm(x, z) { let k = 1; for (const l of LOCS) { if (l.peak || l.kind === 'wild') continue; const R = l.calm || (l.rx ? 1900 : l.r * 2.2 + 170), dx = x - l.x, dz = z - l.z, d = (dx * dx + dz * dz) / (R * R); if (d < 6) k *= 1 - .95 * Math.exp(-Math.pow(d, 1.7)); } return k; },
+  calm(x, z) { let k = 1; for (const l of LOCS) { if (l.peak || l.kind === 'wild') continue; const R = l.calm || (l.rx ? 1900 : l.r * 2.2 + 170), dx = x - l.x, dz = z - l.z; let d = (dx * dx + dz * dz) / (R * R); if (l.rx > 600 && d < 40) { const c = Math.cos(l.yaw), s = Math.sin(l.yaw), u = Math.max(0, Math.abs(dx * c - dz * s) - 3000), v = (dx * s + dz * c) * 1.15; d = (u * u + v * v) / (R * R); } if (d < 6) k *= 1 - .95 * Math.exp(-Math.pow(d, 1.7)); } return k; },
   lift(x, z) { const m = this.mask(x, z); if (m <= 0) return 0; const N = Noise, a = N.fbm(x / 4300 + 11, z / 4300 + 7, 3), b = N.n(x / 1300 + 3, z / 1300); return m * Math.max(.22, .72 + a * 1.2 + b * .2) * this.calm(x, z) * lerp(1, .32, Zone.in(x, z)) * (1 + .35 * sstep(-3600, -5200, z) * sstep(-9400, -7400, z)); },
   LV: [[512, 40, 2.4], [256, 26, 1.6], [128, 18, .8], [64, 12, .3], [32, 6, .12], [16, 3, .06]], UK: 138,
   async build(prog) {

@@ -112,6 +112,7 @@ const ISLES = [[9800, 15300, 4300, 2300, .05, 190], [17800, 6900, 2700, 1900, -.
 const LAKES = [[-16200, -1400, 850, 520, .5], [-21500, 5200, 560, 300, -.4], [-5350, -2650, 720, 430, .35], [3900, -3050, 260, 170, 1.1], [-900, 4300, 230, 150, .4]];
 
 const RIB = [0, 1, 2, 3].flatMap(k => [Math.cos(k * PI / 4), Math.sin(k * PI / 4)]);
+const RWZ = l => l.rx > 1300 ? 335 : l.rx === 1180 ? 285 : l.kind === 'airport' ? 120 : l.kind === 'airstrip' && l.v ? 85 : undefined; // how far the runway lies from the middle of its site
 const World = {
   H: new Float32Array(GN * GN), HO: new Float32Array(GN * GN), roads: [], wires: [], pylons: [], bridges: [], ctlA: null, ctlB: null,
   // ---- raw analytic height -----
@@ -183,6 +184,10 @@ const World = {
       for (const { H, c, W } of FS) { const i0 = Math.max(0, (l.x - RR + W) / c | 0), i1 = Math.min(GN - 1, (l.x + RR + W) / c + 1 | 0), j0 = Math.max(0, (l.z - RR + W) / c | 0), j1 = Math.min(GN - 1, (l.z + RR + W) / c + 1 | 0);
         for (let j = j0; j <= j1; j++) for (let i = i0; i <= i1; i++) { const X = i * c - W, Z = j * c - W, d = this.siteD(l, X, Z), k = j * GN + i; if (d < bl) { const t = sstep(l.peak ? 4 : 10, bl, d), h = lerp(l.e, H[k], t); H[k] = l.peak && d > 0 ? Math.max(h, l.e - d * .62 - d * d * .0012 + Noise.n(X / 40, Z / 40) * Math.min(d * .12, 9)) : h; } } }
     }
+    // approaches: nothing taller than a shallow glide path off either end of a runway, opening into a valley at the sides
+    for (const l of LOCS) { const v0 = RWZ(l); if (v0 === undefined) continue; const c = Math.cos(l.yaw), s = Math.sin(l.yaw), E = l.rx - 60, RR = l.rx + 5400, near = LOCS.filter(o => o !== l && hyp(o.x - l.x, o.z - l.z) < RR + 1500);
+      for (const { H, c: g, W } of FS) { const i0 = Math.max(0, (l.x - RR + W) / g | 0), i1 = Math.min(GN - 1, (l.x + RR + W) / g + 1 | 0), j0 = Math.max(0, (l.z - RR + W) / g | 0), j1 = Math.min(GN - 1, (l.z + RR + W) / g + 1 | 0);
+        for (let j = j0; j <= j1; j++) for (let i = i0; i <= i1; i++) { const X = i * g - W, Z = j * g - W, dx = X - l.x, dz = Z - l.z, r = Math.abs(dx * c - dz * s) - E, v = Math.abs(dx * s + dz * c - v0); if (r < 0 || r > 5400 || v > 2300) continue; const k = j * GN + i, h = H[k], sd = Math.max(0, v - 110 - r * .07), lim = l.e - 1.5 + r * .034 + sd * (.16 + Math.min(.3, sd * .0007)) + Math.max(0, r - 4300) * .35; if (h < lim - 34) continue; const q = sat(.5 + (lim - h) / 68), n = lerp(lim, h, q) - 34 * q * (1 - q) + Noise.n(X / 90, Z / 90) * Math.min(7, sd * .03); if (n >= h) continue; let w = sstep(0, 420, r); if (h > lim && w < 1) w = Math.max(w, sstep(0, 90, r)); for (const o of near) { const d = this.siteD(o, X, Z); if (d < 260) w *= sstep(20, 260, d); } H[k] = lerp(h, n, w); } } }
     // port: carve a dock basin on the seaward side
     { const l = LOC.port, c = Math.cos(l.yaw), s = Math.sin(l.yaw); for (let a = -330 - 0; a <= 330; a += 6) for (let b = 150; b < 1500; b += 6) { const x = l.x + a * c + b * s, z = l.z - a * s + b * c, i = Math.round((x + CW) / CELL), j = Math.round((z + CW) / CELL); if (i < 0 || j < 0 || i >= GN || j >= GN) continue; H[j * GN + i] = Math.min(H[j * GN + i], -9 * sstep(150, 175, b) - 1); } }
     await prog(.66, 'Laying roads'); this.buildRoads();
