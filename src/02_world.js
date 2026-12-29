@@ -66,6 +66,7 @@ const LOCS = [
   { id: 'cottonwood', name: 'Cottonwood', kind: 'town', x: -11900, z: 13500, r: 330, yaw: .5, desc: 'Ranch town where the farmland gives way to desert.' },
   { id: 'dusty', name: 'Dusty Creek Strip', kind: 'airstrip', v: 1, x: -21800, z: 9300, r: 200, rx: 660, rz: 180, fuel: 1, yaw: .5, desc: 'Ranch strip a long way from anywhere.' },
   { id: 'borax', name: 'Borax Mine', kind: 'quarry', x: -20700, z: 17600, r: 215, yaw: -.3, desc: 'Open pit on the edge of the salt flats.' },
+  { id: 'halcyon', name: 'Halcyon Estate', kind: 'estate', x: -17550, z: 9000, r: 240, rx: 680, rz: 244, gx: -250, fuel: 1, yaw: 0, desc: 'Private airstrip and mansion of an investor who collects cars.' },
   // ---- islands in the south-east ----
   { id: 'kestra', name: 'Kestra Island Airport', kind: 'regional', v: 3, x: 8700, z: 15300, r: 400, rx: 1180, rz: 400, fuel: 1, yaw: .08, desc: 'Holiday and supply airport for the Kestra Islands.' },
   { id: 'lagoon', name: 'Port Lagoon', kind: 'village', x: 11900, z: 14900, r: 150, yaw: .9, desc: 'Harbour village on Kestra Island.' },
@@ -100,7 +101,7 @@ const ROADS = [
   ['brannock', 'fairhaven', 0], ['fairhaven', 'harrow', 0], ['fairhaven', 'stonewall', 0], ['anvil', 'stonewall', 1], ['eagles', 'norden', 1], ['norden', 'northgate', 0], ['norden', 'frostline', 0], ['copper', 'northgate', 1],
   ['vulture', 'viper', 1], ['viper', 'scorpion', 1], ['scorpion', 'kiln', 1], ['kiln', 'wolf', 1], ['scorpion', 'cinder', 1], ['cinder', 'wolf', 1], ['viper', 'raven', 1], ['raven', 'jackal', 1], ['jackal', 'cinder', 1],
   ['northgate', 'skarn', 0], ['skarn', 'tinder', 1], ['frostline', 'icefall', 1], ['westmark', 'sandoval', 0], ['sandoval', 'redrock', 0], ['holloway', 'tamarack', 1], ['tamarack', 'redrock', 1], ['tamarack', 'blackpine', 1], ['blackpine', 'copper', 1],
-  ['garrick', 'cottonwood', 0], ['cottonwood', 'mesa', 0], ['mesa', 'borax', 1], ['mesa', 'dusty', 1], ['dusty', 'sandoval', 1], ['kestra', 'lagoon', 0], ['ashstrip', 'ember', 1],
+  ['garrick', 'cottonwood', 0], ['cottonwood', 'mesa', 0], ['mesa', 'borax', 1], ['mesa', 'dusty', 1], ['dusty', 'sandoval', 1], ['kestra', 'lagoon', 0], ['ashstrip', 'ember', 1], ['halcyon', 'cottonwood', 0],
   ['wolf', 'basilisk', 1], ['basilisk', 'hydra', 1], ['hydra', 'gorgon', 1], ['basilisk', 'locust', 1], ['locust', 'gorgon', 1], ['raven', 'mantis', 1], ['mantis', 'locust', 1]
 ];
 const POWER = [['harlan', 'millbrook'], ['harlan', 'port'], ['harlan', 'brannock'], ['millbrook', 'home'], ['millbrook', 'depot'], ['depot', 'airport'], ['brannock', 'fairhaven'], ['quarry', 'ashford'], ['airport', 'meadow'], ['westmark', 'sandoval'], ['cottonwood', 'mesa']];
@@ -112,7 +113,7 @@ const ISLES = [[9800, 15300, 4300, 2300, .05, 190], [17800, 6900, 2700, 1900, -.
 const LAKES = [[-16200, -1400, 850, 520, .5], [-21500, 5200, 560, 300, -.4], [-5350, -2650, 720, 430, .35], [3900, -3050, 260, 170, 1.1], [-900, 4300, 230, 150, .4]];
 
 const RIB = [0, 1, 2, 3].flatMap(k => [Math.cos(k * PI / 4), Math.sin(k * PI / 4)]);
-const RWZ = l => l.rx > 1300 ? 335 : l.rx === 1180 ? 285 : l.kind === 'airport' ? 120 : l.kind === 'airstrip' && l.v ? 85 : undefined; // how far the runway lies from the middle of its site
+const RWZ = l => l.rx > 1300 ? 335 : l.rx === 1180 ? 285 : l.kind === 'airport' ? 120 : l.kind === 'airstrip' && l.v ? 85 : l.kind === 'estate' ? 150 : undefined; // how far the runway lies from the middle of its site
 const World = {
   H: new Float32Array(GN * GN), HO: new Float32Array(GN * GN), roads: [], wires: [], pylons: [], bridges: [], ctlA: null, ctlB: null,
   // ---- raw analytic height -----
@@ -199,14 +200,15 @@ const World = {
   // chutes and rock ribs that run down a steep face, blended from four fixed directions so they follow the fall line
   ribs(x, z, gx, gz) { let s = 0, w = 0; for (let k = 0; k < 4; k++) { const c = RIB[k * 2], d = RIB[k * 2 + 1], a = Math.abs(gx * c + gz * d); if (a < .7) continue; const q = (a - .7) * (a - .7), u = x * d - z * c, v = x * c + z * d; s += q * ((1 - 2 * Math.abs(Noise.n(u / 74 + k * 9, v / 330))) * 5.5 + Noise.n(u / 27 + 3, v / 120 + k * 5) * 3.2); w += q; } return w ? s / w + 1.2 * Noise.n(x / 23, z / 23 + 7) : 0; },
   // where roads meet a site: a point outside it and one just inside. Big airfields have one gate on the land side
-  gate(l) { if (!(l.rx > 1000)) return null; const c = Math.cos(l.yaw), s = Math.sin(l.yaw), p = v => [l.x + v * s, l.z + v * c]; return { o: p(-l.rz - 120), i: p(-l.rz + 6) }; },
+  gated: l => l.rx > 1000 || l.gx !== undefined,
+  gate(l) { if (!this.gated(l)) return null; const c = Math.cos(l.yaw), s = Math.sin(l.yaw), u = l.gx || 0, p = v => [l.x + u * c + v * s, l.z - u * s + v * c]; return { o: p(-l.rz - 120), i: p(-l.rz + 6) }; },
   buildRoads() {
     const S = 128, G = WH * 2 / S, hh = new Float32Array(G * G), lake = new Uint8Array(G * G), pen = new Uint8Array(G * G);
     const cx = i => i * S - WH + S / 2; for (let j = 0; j < G; j++) for (let i = 0; i < G; i++) { const k = j * G + i; hh[k] = this.hAt(cx(i), cx(j)); lake[k] = this.lakeD(cx(i), cx(j)) < 40 || hh[k] < -12 ? 1 : 0; LOCS.forEach((l, q) => { if (l.rx > 1000 ? this.siteD(l, cx(i), cx(j)) < 70 : l.r > 60 && hyp(cx(i) - l.x, cx(j) - l.z) < (l.rx || l.r) + 60) pen[k] = q + 1; }); }
     const nb = [[1, 0], [-1, 0], [0, 1], [0, -1], [1, 1], [1, -1], [-1, 1], [-1, -1], [2, 1], [2, -1], [-2, 1], [-2, -1], [1, 2], [1, -2], [-1, 2], [-1, -2]];
     const used = new Uint8Array(G * G);
     const path = (a, b) => {
-      const ga = this.gate(a)?.o || [a.x, a.z], gb = this.gate(b)?.o || [b.x, b.z], cell = p => clamp((p[0] + WH) / S | 0, 0, G - 1) + clamp((p[1] + WH) / S | 0, 0, G - 1) * G, s = cell(ga), e = cell(gb), ia = a.rx > 1000 ? -1 : LOCS.indexOf(a) + 1, ib = b.rx > 1000 ? -1 : LOCS.indexOf(b) + 1;
+      const ga = this.gate(a)?.o || [a.x, a.z], gb = this.gate(b)?.o || [b.x, b.z], cell = p => clamp((p[0] + WH) / S | 0, 0, G - 1) + clamp((p[1] + WH) / S | 0, 0, G - 1) * G, s = cell(ga), e = cell(gb), ia = this.gated(a) ? -1 : LOCS.indexOf(a) + 1, ib = this.gated(b) ? -1 : LOCS.indexOf(b) + 1;
       const g = new Float32Array(G * G).fill(1e9), from = new Int32Array(G * G).fill(-1), ex = e % G, ey = e / G | 0, F = [0], C = [s]; g[s] = 0; // binary heap on F
       const add = (f, c) => { let i = F.length; F.push(f); C.push(c); while (i) { const p = (i - 1) >> 1; if (F[p] <= f) break; F[i] = F[p]; C[i] = C[p]; i = p; } F[i] = f; C[i] = c; }, take = () => { const r = C[0], f = F.pop(), c = C.pop(), n = F.length; if (n) { let i = 0; for (;;) { let k = i * 2 + 1; if (k >= n) break; if (k + 1 < n && F[k + 1] < F[k]) k++; if (F[k] >= f) break; F[i] = F[k]; C[i] = C[k]; i = k; } F[i] = f; C[i] = c; } return r; };
       while (F.length) {

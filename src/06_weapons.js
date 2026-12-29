@@ -55,6 +55,24 @@ function bomb(b, x, y, z, k = 1) { const C = M(0x4c503a, .62), g = k > 1.3; b.pu
   around(4, (c, s, a) => { b.push(0, 0, 0, 0, 0, a); b.prof([[.46, .11], [.68, .235], [.94, .235], [.94, .06]], .012, C, { bv: 0 }); if (g) { b.prof([[-.84, .05], [-.76, .17], [-.68, .17], [-.68, .1]], .012, WGUN2, { bv: 0 }); } b.pop(); }, PI / 4); if (g) { b.sph(0, 0, -.93, .062, WSEEK, { s: 14 }); zt(b, 0, 0, -.68, -.88, .108, WGUN2, { s: 18, r2: .068 }); } else zt(b, 0, 0, .95, .86, .205, C, { s: 4, open: 1 }); for (const q of [-.17, .17]) { b.box(0, .15, q, .05, .035, .07, WGUN2); b.tor(0, .2, q, .024, .008, WEDGE, { s: 10 }); } lugs(b, .2, .62); b.pop(); }
 // 12.7 mm five-barrel gatling with its feed and motor
 function gatling(b, x, y, z, ry = 0) { b.push(x, y, z, ry); gunRotary(b, { n: 5, R: .06, r: .02, z0: -.12, z1: -1.3, cl: [.28, .62, .96] }); gunBody(b, { z0: .5, z1: -.08, w: .22, h: .23 }); b.cyl(.0, .1, .34, .07, .2, WGUN2, { rx: -PI / 2, s: 16 }); zt(b, -.15, .02, .34, .02, .055, WGUN2, { s: 14 }); zt(b, -.15, .02, .36, .33, .062, WEDGE, { s: 14 }); ammoBox(b, .02, -.5, .28, .34, .3, .46); gunBelt(b, [[.14, -.18, .24], [.21, -.08, .22], [.2, .02, .2], [.12, .03, .18]], .13, .017); b.pipe([0, -.14, .12], [0, -.6, .12], .045, MAT.dsteel, { s: 12 }); b.cyl(0, -.2, .12, .075, .07, WEDGE, { s: 14 }); for (const q of [-1, 1]) b.box(q * .12, -.16, .12, .02, .18, .12, WGUN2, { c: 1 }); gunSight(b, 0, .2, .02, .8); b.pop(); }
+// 7.62 mm hyper gatling: eight thin barrels in a square shroud. It tilts inside hyperBox, which only turns
+function hyperGun(b) {
+  gunRotary(b, { n: 8, R: .052, r: .0112, z0: -.16, z1: -.9, cl: [.52, .74, .97] }); b.box(0, 0, .02, .2, .19, .36, WGUN, { c: 1, bv: .02 }); b.box(0, 0, -.2, .22, .22, .05, WGUN2, { c: 1, bv: .012 });
+  for (const q of [-1, 1]) { b.box(q * .094, 0, -.36, .014, .2, .3, WGUN2, { c: 1, bv: .004 }); b.box(0, q * .094, -.36, .2, .014, .3, WGUN2, { c: 1, bv: .004 }); for (let i = 0; i < 4; i++) { b.box(q * .102, 0, -.26 - i * .064, .006, .12, .026, BORE, { c: 1 }); b.box(0, q * .102, -.26 - i * .064, .12, .006, .026, BORE, { c: 1 }); } for (const r of [-1, 1]) b.box(q * .09, r * .09, -.37, .03, .03, .33, WEDGE, { c: 1, bv: .008 }); }
+  for (const q of [-1, 1]) { b.box(q * .095, 0, -.515, .02, .21, .02, WEDGE, { c: 1 }); b.box(0, q * .095, -.515, .21, .02, .02, WEDGE, { c: 1 }); }
+}
+function hyperBox(b, C) {
+  b.box(0, 0, -.13, .235, .26, .3, BORE, { c: 1 }); for (const q of [-1, 1]) {
+    b.prof([[-.34, -.1], [-.29, .1], [-.2, .15], [.22, .15], [.33, .07], [.31, -.09], [.16, -.155], [-.24, -.155]], .1, C, { x: q * .172, bv: .02 }); b.box(q * .224, -.01, .02, .012, .2, .36, C, { c: 1, bv: .005 }); for (let i = 0; i < 5; i++) b.box(q * .231, .055 - i * .032, .1, .006, .014, .16, BORE, { c: 1 }); for (const z of [-.14, .185]) for (const y of [-.09, .07]) b.cyl(q * .23, y, z, .009, .008, WEDGE, { rz: -q * PI / 2, s: 6 }); b.box(q * .2315, -.045, -.09, .004, .05, .1, MAT.yellow, { c: 1 });
+  }
+  b.prof([[-.02, -.15], [-.02, .15], [.24, .15], [.36, .06], [.34, -.09], [.18, -.155]], .28, C, { bv: .02 }); b.box(0, .145, -.12, .3, .03, .3, C, { c: 1, bv: .01 }); b.cyl(0, .15, 0, .17, .05, WGUN2, { s: 28 }); b.cyl(0, .16, 0, .185, .02, WEDGE, { s: 28 }); for (let i = 0; i < 4; i++) b.box(0, .06 - i * .036, .335 - i * .004, .18, .016, .03, BORE, { c: 1, rx: .2 });
+  // its own sight in the left cheek, feed chute on the right
+  b.box(-.172, .045, -.335, .075, .07, .05, WGUN2, { c: 1, bv: .01, rx: -.25 }); b.box(-.172, .045, -.362, .055, .05, .006, OPTIC, { c: 1, rx: -.25 }); b.path([[.23, -.02, .2], [.27, .05, .16], [.25, .13, .1], [.17, .17, .06]], .032, WGUN2, 8); for (let i = 0; i < 5; i++) b.tor(.262 - i * .012, .03 + i * .03, .17 - i * .018, .034, .005, WEDGE, { s: 10, rx: 1.1 });
+}
+// the whole turret, hung under a nose. C: airframe colour
+function noseTurret(m, y, z, C) {
+  const g = new T.Group(), x = mkMesh(b => hyperBox(b, C)), t0 = m.tick; g.position.set(0, y, z); g.add(mkMesh(hyperGun), x); m.body.add(g); m.hyg = g; m.muzzles.hyg = V3(0, y, z); m.tick = (dt, s) => { t0?.(dt, s); x.rotation.x = -g.rotation.x; };
+}
 // 7.62 mm minigun on a pintle, gunner's grips behind
 function minigun(b) { gunRotary(b, { n: 6, R: .034, r: .0115, z0: -.14, z1: -.84, cl: [.36, .95] }); gunBody(b, { z0: .3, z1: -.12, w: .1, h: .13 }); zt(b, .085, -.02, .2, -.06, .035, WGUN2, { s: 12 }); gunGrips(b, 0, .01, .32, .85); ammoBox(b, -.17, -.24, .06, .15, .2, .28); gunBelt(b, [[-.14, -.02, .06], [-.15, .06, .05], [-.1, .08, .04], [-.04, .03, .03]], .08, .009); gunSight(b, 0, .12, .1, .62); b.box(0, -.1, .04, .07, .08, .12, WGUN2, { c: 1 }); }
 // 20 mm (k 1) or 12.7 mm (k .8) door gun: jacketed barrel, belt, box, sight and spade grips

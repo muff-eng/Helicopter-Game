@@ -113,8 +113,8 @@ const AIR = {
     title: ac => ac.up.ec ? 'EC-130J Commando' : ac.up.ac ? 'AC-130J Gunship' : ac.up.sup ? 'C-130J-30 Super Hercules' : 'C-130J Hercules', part: { rotor: 'Propellers', tail: 'Tail surfaces', trans: 'Propeller gearboxes' },
     crew: 560, fuelCap: 9000, burn: 3.4, tmax: 262000, pw: 11800000, wing: 162, R: 2.06, discs: 4, vne: 165, pMax: 17, rMax: 40, resp: 1, yaw: .3, climb: 14, I: [2300000, 3400000, 1700000], drag: [150, 140, 4], hookK: 0, winchK: 1, cab: 1, pax: 92, winch: [.5, 1], hook0: 1, wearK: .95, hotK: 11000, ref: 88252,
     comp: { rotor: 150000, tail: 84000, engine: 300000, trans: 140000, gear: 64000, fuselage: 190000, avionics: 98000, fuel: 60000, interior: 46000 }, service: 13800, refurb: 590000, hwhy: 'An airplane cannot carry a sling load',
-    big: 1, camK: 2.75, body: [2.25, -13.3, 12.4], exit: [-4.4, -8], park: [20.5, 15], names: ['Hercules', 'Fat Albert', 'Long Haul', 'Runway'],
-    pts: [[0, -.75, -13.1], [0, -2.05, -9], [0, -2.15, 4.8], [0, -1.95, 6.2], [0, -1.4, 7.9], [0, 2, 15.9], [20.2, 2.85, -.4], [-20.2, 2.85, -.4], [12, 2.4, -.8], [-12, 2.4, -.8], [4.95, .6, -4.6], [-4.95, .6, -4.6], [10.2, .85, -4.4], [-10.2, .85, -4.4], [7.9, 2.1, 13.6], [-7.9, 2.1, 13.6], [0, 8.9, 14.2]], hubs: [],
+    big: 1, camK: 2.75, body: [2.25, -11.5, 12.6], exit: [-4.4, -8], park: [20.5, 15], names: ['Hercules', 'Fat Albert', 'Long Haul', 'Runway'],
+    pts: [[0, -.85, -11.3], [0, -2.05, -8], [0, -2.15, 4.4], [0, -1.85, 6.1], [0, -1.1, 8.4], [0, 1.95, 17.8], [20.2, 2.85, .2], [-20.2, 2.85, .2], [12, 2.4, -.2], [-12, 2.4, -.2], [4.95, .25, -4.6], [-4.95, .25, -4.6], [10.2, .5, -4.4], [-10.2, .5, -4.4], [7.9, 2.1, 15.4], [-7.9, 2.1, 15.4], [0, 8.9, 16.2]], hubs: [],
     configs: { haul: 'Cargo bay', moab: 'MOAB bomb bay', spectre: 'AC-130 gun deck', ewac: 'EC-130 radar and jamming suite' }
   }
 };
@@ -293,9 +293,12 @@ const OPTS = { ch180: {
   jato: { name: 'JATO mounts', cost: 42000, hours: 4, d: 'Six rocket bottles on each side of the rear fuselage, pointing back and down. Four fire at a time, so there are three boosts per load. Gets a full Hercules off a dirt strip in a few seconds. 2,100 lb heavier.', fx: p => { p.jato = 1; p.empty += 2100 * LB; p.cdx = (p.cdx || 0) + .0014; p.stock = [...(p.stock || []), 'jato']; } }
 }, rah66: {
   wings: { keep: 1, name: 'External pylon wings', cost: 0, hours: 1, up: 'ext', d: 'Four pylons outside the bays, loaded below. 10% heavier and visible to every radar. With them off the Comanche is stealthy again.', fx: p => { p.stealth = 0; p.wings = 1; p.drag[2] *= 1.16; p.maintK *= 1.08; } }
+}, mh6: {
+  hyg: { name: 'Nose hyper gatling turret', cost: 58000, hours: 3, d: 'A square 7.62 mm turret under the nose that fires 5,600 rounds a minute from a belt of 8,000. The barrels need most of a second to spin up before the first round leaves. The price is weight and drag: 540 lb heavier, slower in every direction, two bench seats lost to the ammunition, and firing pushes the aircraft backwards. +2 support.', fx: p => { p.guns.unshift('hyg'); p.caps = { ...p.caps, hyg: 8000 }; p.empty += 540 * LB; p.pay -= 540 * LB; p.drag[2] *= 1.14; p.pax = Math.min(p.pax, 4); p.sup = Math.min(10, p.sup + 2); p.maintK *= 1.14; } }
 }, oh58: {
-  nose: { name: 'Nose twin 14.5 mm', cost: 34000, hours: 3, up: ['war', 'ex'], d: 'A twin-barrel 14.5 mm autocannon under the nose with 600 rounds. It swings 10 degrees in every direction, so point the aircraft first.', fx: p => { p.guns.unshift('n14'); p.maintK *= 1.06; } },
-  turret: { name: 'Belly 25 mm turret', cost: 118000, hours: 6, up: 'ex', d: 'An autocannon turret straight off an infantry fighting vehicle. It drops out of the belly by itself, picks its own targets, and folds back into the bay to reload every 30 rounds. It takes the place of the two rear seats.', fx: p => { p.turret = 1; p.pax = 0; p.paxWhy = 'The belly turret fills the rear cabin'; p.stock = [...(p.stock || []), 'b25']; p.maintK *= 1.12; p.empty += 0; } }
+  hyg: { x: ['nose', 'turret'], name: 'Nose hyper gatling turret', cost: 64000, hours: 3, d: 'A square 7.62 mm turret under the nose that fires 5,600 rounds a minute from a belt of 12,000. The barrels need most of a second to spin up before the first round leaves. The ammunition fills the rear cabin, so it replaces the nose twin 14.5 mm, the belly turret and the rear seats. 620 lb heavier, slower, and firing pushes the aircraft backwards. +2 support.', fx: p => { p.guns.unshift('hyg'); p.caps = { ...p.caps, hyg: 12000 }; p.empty += 620 * LB; p.pay -= 620 * LB; p.drag[2] *= 1.12; if (p.pax) { p.pax = 0; p.paxWhy = 'The nose turret ammunition fills the rear cabin'; } p.sup = Math.min(10, p.sup + 2); p.maintK *= 1.14; } },
+  nose: { x: ['hyg'], name: 'Nose twin 14.5 mm', cost: 34000, hours: 3, up: ['war', 'ex'], d: 'A twin-barrel 14.5 mm autocannon under the nose with 600 rounds. It swings 10 degrees in every direction, so point the aircraft first.', fx: p => { p.guns.unshift('n14'); p.maintK *= 1.06; } },
+  turret: { x: ['hyg'], name: 'Belly 25 mm turret', cost: 118000, hours: 6, up: 'ex', d: 'An autocannon turret straight off an infantry fighting vehicle. It drops out of the belly by itself, picks its own targets, and folds back into the bay to reload every 30 rounds. It takes the place of the two rear seats.', fx: p => { p.turret = 1; p.pax = 0; p.paxWhy = 'The belly turret fills the rear cabin'; p.stock = [...(p.stock || []), 'b25']; p.maintK *= 1.12; p.empty += 0; } }
 } };
 const optOn = (ac, k) => { const O = OPTS[ac.type]?.[k]; return !!O && (!O.up || [].concat(O.up).some(u => ac.up[u])) && (O.own?.includes(ac.config) || !!ac.opt?.[k] && !O.no?.includes(ac.config)); };
 // These airframes wear one package at a time. ac.own = every package paid for, ac.up = the one that is on. The Black Hawk and Chinook take separate parts instead, and those can be mixed
@@ -333,6 +336,8 @@ const GUNS = {
   torp: { name: 'Torpedoes', cap: 4, cost: 7500, rate: 1.5, dmg: 1, blast: 6, drop: 1, water: 1 },
   // Little Bird: gunners on both sides, then paired pods that fire straight ahead
   m762: { name: '7.62 mm side guns', cap: 1600, cost: .8, rate: .08, dmg: 13, blast: .9, spread: .005, arc: Object.assign([.35, 2.7, -1.25, .35], { mir: 1 }), crew: .24, look: 'Look out of either side to aim' },
+  // boxy nose turret: spool = seconds for the barrels to reach firing speed
+  hyg: { name: '7.62 mm hyper gatling', cap: 12000, cost: .15, rate: 60 / 5600, dmg: 7, blast: .8, spread: .0075, arc: [-1.9, 1.9, -1.15, .16], fast: 1, spool: .75, look: 'The nose turret cannot turn that far' },
   p7: { name: '7.62 mm gunpods', cap: 2400, cost: .4, rate: .06, dmg: 13, blast: .9, spread: .005, arc: [-.32, .32, -.7, .3], pod: 1 },
   p12: { name: '12.7 mm gunpods', cap: 1000, cost: 1.4, rate: .12, dmg: 26, blast: 1.2, spread: .004, arc: [-.32, .32, -.7, .3], pod: 1 },
   p14: { name: '14.5 mm twin pods', cap: 700, cost: 2.4, rate: .12, dmg: 34, blast: 1.6, spread: .0035, arc: [-.32, .32, -.7, .3], pod: 2 },
@@ -382,7 +387,7 @@ const GUNS = {
 };
 // the shove of one shot: impulse on the airframe, how hard the view jumps (0 to 1), and how far the gun slides back in metres
 const KICK = {
-  m762: [70, .07, .02], p7: [60, .06, .02], ramp: [190, .16, .04], mgun: [190, .16, .04], gat: [170, .13, .03], p12: [170, .13, .03], rgat: [190, .1, .04], tw14: [320, .22, .06], p14: [260, .17, .05], x14: [330, .2, .06], n14: [260, .19, .05], p16: [430, .27, .06], door: [900, .42, .13], dual20: [900, .42, .13], p20: [620, .3, .09],
+  hyg: [24, .034, .012], m762: [70, .07, .02], p7: [60, .06, .02], ramp: [190, .16, .04], mgun: [190, .16, .04], gat: [170, .13, .03], p12: [170, .13, .03], rgat: [190, .1, .04], tw14: [320, .22, .06], p14: [260, .17, .05], x14: [330, .2, .06], n14: [260, .19, .05], p16: [430, .27, .06], door: [900, .42, .13], dual20: [900, .42, .13], p20: [620, .3, .09],
   xm20: [210, .11, .05], harm: [620, .36, 0], aim9: [260, .26, 0], harp: [820, .4, 0], cruise: [0, .5, 0], chin: [430, .2, .08], inc30: [430, .2, .08], p30: [640, .32, .1], b25: [380, .2, .1], c27: [150, .1, .05], s27: [260, .12, .07], c46: [1900, .55, .17], c50: [4600, .85, .26], gau8: [260, .15, .06], si30: [430, .2, .09], s50: [2600, .6, .24], g57: [3400, .62, .16], g74: [4200, .72, .34], t90: [9000, .95, .4], hn102: [0, 1.05, 0], px105: [0, 1.2, 0], bg14: [330, .2, .06], bg16: [430, .25, .06], bg20: [900, .4, .13], bg27: [260, .12, .07], bg46: [1900, .5, .17], moab: [0, .5, 0], rocket: [240, .2, 0], hell: [420, .3, 0], mav: [900, .4, 0], how: [0, 1, 0], how1: [0, 1.1, 0], h105: [0, 1.2, 0], h155: [0, 1.7, 0], vls: [0, .6, 0]
 };
 // how each gun looks and feels when it fires. L: muzzle ahead of the pivot. Flash: s size, j jet length in puffs, n side petals, r their angle (null = random, as on spinning barrels), k petal length, l life, c colour, b light.
@@ -390,6 +395,8 @@ const KICK = {
 // T: tracer { c colour, w width, l length, v speed, ev one round in so many, i impact size }
 const FIRE = {
   m762: { L: .9, s: .3, j: 2, n: 3, r: null, k: .7, l: .04, c: [3, 2.3, 1.2], b: 5, M: [.12, .6, .7], cs: .05, K: [1500, 62, .5], q: .012, sp: 46, T: { c: [1, .16, .1], w: .7, l: 30, v: 900, ev: 2, i: .5 } },
+  // no separate flashes: one steady pale flame and a ribbon of violet tracer
+  hyg: { L: .92, s: .3, j: 3, n: 0, l: .03, c: [2.6, 2.1, 3.2], b: 6, M: [.05, .9, .72], cs: .05, K: [2200, 84, .25], q: .005, T: { c: [.78, .5, 1], w: .8, l: 64, v: 1150, ev: 4, i: .4, hv: 3 } },
   p7: { L: .1, s: .34, j: 3, n: 0, l: .04, c: [3, 1.7, .7], b: 5, M: [.15, .7, .62], cs: .05, K: [1300, 56, .4], q: .012, sp: 42, T: { c: [1, .4, .3], w: .75, l: 24, v: 860, ev: 3, i: .55 } },
   ramp: { L: 1.4, s: .5, j: 1, n: 4, r: .785, k: 1, l: .05, c: [3, 1.8, .6], b: 8, M: [.3, .9, .6], cs: .08, K: [760, 40, 1.6], q: .03, T: { c: [1, .3, .1], w: 1, l: 18, v: 780, ev: 2, i: .9 } },
   mgun: { L: 1.45, s: .46, j: 2, n: 3, r: PI / 2, k: 1.15, l: .055, c: [3, 2.1, .9], b: 8, M: [.35, 1, .66], cs: .08, K: [640, 34, 2], q: .03, T: { c: [1, .55, .12], w: 1, l: 16, v: 760, ev: 2, i: .9 } },
