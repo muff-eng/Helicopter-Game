@@ -163,7 +163,7 @@ const PYL_ORD = ['h105', 'px105', 'hn102', 't90', 'g74', 'g57', 's50', 'c46', 'g
 function pylons(p, ac) {
   const O = PYLS[ac.type], P = pylOf(ac), C = pylCaps(ac), G = PYL_ORD.filter(g => C[g]), at = p.guns.indexOf('@'), own = p.guns.slice(); p.guns = p.guns.filter(g => g !== '@'); p.guns.splice(at >= 0 ? at : p.guns.includes('tag') ? p.guns.indexOf('tag') : p.guns.length, 0, ...G.filter(g => !p.guns.includes(g))); p.caps = { ...p.caps }; for (const g of G) p.caps[g] = C[g] + (own.includes(g) ? p.caps[g] ?? GUNS[g].cap : 0);
   let boxes = 0, arm = [0, 0], on = [0, 0]; P.forEach((k, i) => { if (pylOff(ac, i) === '-') return; const L = i < P.length / 2 ? 0 : 1, S = stoOf(ac.type, k); on[L]++; if (S[2] || pylOff(ac, i)) arm[L]++; if (k === 'tank') p.fuelCap += S === STO.wtank ? WTANK_KG : TANK_KG; if (k === 'box') boxes++; if (O.ex) p.empty += S[3] * LB; if (O.ex && k !== 'none' && !O.bay?.(i)) p.drag[2] *= 1.012; }); if (O.ex) O.def(ac).forEach((k, i) => { if (pylOff(ac, i) !== '-') p.empty -= stoOf(ac.type, k)[3] * LB; }); if (boxes) { p.box = boxes; p.boxKg = boxes * BOX_KG; p.why = ''; }
-  if (ac.type === 'c130') { const f = i => !pylOff(ac, i) && P[i] !== 'none', u = ac.up; p.cdx = (p.cdx || 0) + [0, 1].filter(f).length * .0011; if (u.ac) p.sup -= (f(2) ? 0 : 3) + (f(4) ? 0 : 4) + (f(0) || f(1) ? 0 : 1); else if (u.ec) { p.pods = [0, 1].filter(f).length; p.sup -= 2 - p.pods; } else { p.sup += [0, 1].filter(i => f(i) && P[i] === 'aim9').length; if (f(5)) p.sup += BAYG[P[5]].len > 3 ? 2 : 1; } p.sup = clamp(p.sup, 0, 10); const n = [0, 1].filter(i => f(i) && P[i] === 'dpod').length; if (n) { p.cmd = n * 3; if (!p.guns.includes('link')) p.guns.push('link'); } return; }
+  if (ac.type === 'c130') { const f = i => !pylOff(ac, i) && P[i] !== 'none', u = ac.up; p.cdx = (p.cdx || 0) + [0, 1].filter(f).length * .0011; if (u.ac) p.sup -= (f(2) ? 0 : 3) + (f(4) ? 0 : 4) + (f(0) || f(1) ? 0 : 1); else if (u.ec) { p.pods = [0, 1].filter(f).length; p.sup -= 2 - p.pods; if (!p.pods) { p.jam = 0; p.guns = p.guns.filter(g => g !== 'ewp'); } } else { p.sup += [0, 1].filter(i => f(i) && P[i] === 'aim9').length; if (f(5)) p.sup += BAYG[P[5]].len > 3 ? 2 : 1; } p.sup = clamp(p.sup, 0, 10); const n = [0, 1].filter(i => f(i) && P[i] === 'dpod').length; if (n) { p.cmd = n * 3; if (!p.guns.includes('link')) p.guns.push('link'); } return; }
   if (ac.type === 'mh60r') { const n = P.filter((k, i) => k === 'none' && !pylOff(ac, i)).length; p.empty -= n * 420 * LB; p.drag[2] *= 1 - n * .02; } if (!on[0]) return; const bare = arm.filter(n => !n).length; const spare = ac.type === 'oh58' && (optOn(ac, 'nose') || optOn(ac, 'turret')) ? 1 : 0; if (O.ex && !(O.bay && ac.config === 'bays')) p.sup = Math.min(10, p.sup + 2 - bare); else if (!spare && !p.guns.some(g => !GUNS[g].tool) && (ac.type === 'oh58' || !p.jam && !p.radar)) p.sup = 0; else p.sup = Math.max(0, p.sup - Math.max(0, bare - spare));
 }
 // each upgrade edits the performance block returned by perf()
@@ -274,7 +274,7 @@ const CFG = {
   // Hercules: a ramp gun shares the bay, and with one fitted no vehicle can drive in
   haul: (p, ac) => { const k = ramp130(ac); p.guns = ['@']; if (k) { p.cab = BAYG[k].bay; p.pax = Math.floor(p.pax * p.cab); p.maintK *= 1.05; } else p.veh = 1; },
   moab: (p, ac) => { p.cab = p.pax = 0; p.why = 'The MOAB takes the place of the cargo bay'; p.guns = ['moab', '@']; p.moab = 1; p.sup += 3; p.maintK *= 1.15; },
-  spectre: p => { p.cab = p.pax = 0; p.why = 'The gun deck fills the cargo bay'; p.guns = ['@', 'tag']; }, ewac: p => { p.radar = p.jam = 1; p.ew = 3; p.cab = .3; p.pax = 8; p.guns = ['tag']; },
+  spectre: p => { p.cab = p.pax = 0; p.why = 'The gun deck fills the cargo bay'; p.guns = ['@', 'tag']; }, ewac: p => { p.radar = p.jam = 1; p.ew = 3; p.cab = .3; p.pax = 8; p.guns = ['ewp', 'tag']; },
   a30: (p, ac) => apache(p, ac, 'chin'), a50: (p, ac) => apache(p, ac, 'c50'), a30i: (p, ac) => apache(p, ac, 'inc30'), a27: (p, ac) => apache(p, ac, 'c27'), a14: (p, ac) => apache(p, ac, 'x14')
 };
 function armed(p, k) { p.pax = 0; p.why = 'The weapons take the place of the benches'; p.maintK *= k; p.drag[2] *= 1.05; }
@@ -362,7 +362,7 @@ const GUNS = {
   harp: { name: 'Harpoon', cap: 4, cost: 14500, rate: 2, dmg: 1700, blast: 14, lock: .5, arc: [-1, 1, -1, .5], vm: 270, ac: 150, only: 'ship', rng: 6200, look: 'Harpoons only follow ships. Point the nose at one' },
   link: { name: 'Linked drones', cap: 8, cost: 2600, rate: .5, dmg: 860, blast: 8, lock: .4, arc: [-PI, PI, -1.5, .7], rng: 4200 },
   cruise: { name: 'Cruise missile', cap: 1, cost: 64000, rate: 2, dmg: 5200, blast: 42, lock: .3, arc: [-1.2, 1.2, -1.2, .6], rng: 7000, look: 'Point the nose nearer the target' },
-  tag: { name: 'Target designator', tool: 1, lock: .3, arc: [-PI, PI, -1.5, .7] },
+  ewp: { name: 'Jamming pods', tool: 1, ew: 1, lock: .3, arc: [-PI, PI, -1.5, .7], rng: 9000 }, tag: { name: 'Target designator', tool: 1, lock: .3, arc: [-PI, PI, -1.5, .7] },
   buoy: { name: 'Sonobuoys', cap: 25, cost: 160 }, jato: { name: 'JATO boosts', cap: 3, cost: 5200 },
   // Hercules: guns out of the left side. smart = the seeker rounds of the 46 mm, shell = you see it fly, scout = uncovers hidden targets on the way, prox = bursts above the target, nap = leaves the ground burning
   gau8: { name: '30 mm GAU-8 Avenger', cap: 1500, cost: 9, rate: 60 / 2100, dmg: 52, blast: 2.8, spread: .0038, arc: [.55, 2.6, -1.3, .25], crew: .3, fast: 1, push: 900, rng: 2400, eye: [.85, .6], look: 'Look left to aim' },
@@ -429,6 +429,9 @@ const FIRE = {
 };
 const HEAVY = ['hell', 'bomb', 'how', 'how1', 'b250', 'b500', 'c46', 'loit', 'mav', 'c50', 'line', 'h105', 'h155', 'vls', 'p30', 's50', 'g57', 'g74', 't90', 'hn102', 'px105', 'moab', 'bg46', 'gau8', 'harm', 'aim9', 'harp', 'cruise', 'link'], NEED_SUP = [0, 2, 3, 6, 8];
 const capOf = (p, g) => p.caps?.[g] ?? GUNS[g].cap;
+// flares and chaff each aircraft leaves the hangar with: [flares, chaff]
+const CMS = { uh60: [30, 30], ch47: [180, 60], ch53: [60, 60], mh60r: [32, 32], v22: [150, 60], oh58: ac => ac.up?.war || ac.up?.ex ? [30, 30] : null, ah64: [60, 30], rah66: [30, 30], ch180: [120, 120], c130: [300, 120] };
+const cmOf = ac => { const c = CMS[ac.type]; return typeof c === 'function' ? c(ac) : c || null; };
 const armsOf = p => [...p.guns.filter(g => !GUNS[g].tool), ...(p.stock || [])];
 // progression speed: multiplies every contract's fee and the reputation it earns
 const PACE = { pay: 1.2, rep: 1.2 };
