@@ -4,7 +4,8 @@ const FOES = LOCS.filter(l => l.foe).map(l => l.id);
 const colPath = q => LOC[q.to].foe ? Ambient.path(q.to, q.from) : Ambient.path(q.from, q.to);
 const Foe = {
   // standing garrison: heavy pieces, number of fighters, threat 1..4
-  G: { viper: [['technical', 'technical'], 9, 1], scorpion: [['technical', 'bunker'], 10, 2], kiln: [['technical', 'mortar'], 9, 1], raven: [['bunker', 'technical'], 8, 2], jackal: [['technical', 'technical', 'technical'], 10, 2], cinder: [['bunker', 'bunker', 'mortar'], 11, 3], wolf: [['bunker', 'bunker', 'armor', 'technical', 'technical', 'mortar'], 14, 4] },
+  G: { viper: [['technical', 'technical'], 9, 1], scorpion: [['technical', 'bunker'], 10, 2], kiln: [['technical', 'mortar'], 9, 1], raven: [['bunker', 'technical'], 8, 2], jackal: [['technical', 'technical', 'technical'], 10, 2], cinder: [['bunker', 'bunker', 'mortar'], 11, 3], wolf: [['bunker', 'bunker', 'armor', 'technical', 'technical', 'mortar'], 14, 4],
+    basilisk: [['bunker', 'bunker', 'technical', 'mortar'], 12, 4], mantis: [['bunker', 'technical'], 9, 3], hydra: [['technical', 'technical', 'technical', 'armor'], 12, 3], locust: [['bunker', 'technical', 'mortar'], 10, 3], gorgon: [['bunker', 'bunker', 'bunker', 'armor', 'armor', 'technical', 'mortar'], 15, 4], kraken: [['bunker', 'bunker', 'technical', 'mortar'], 12, 4] },
   THREAT: ['', 'Moderate', 'High', 'High', 'Extreme'], HOLD: 14, in: 0, t: 0,
   left(id) { return Math.max(0, ((Game.S?.foe || {})[id] || 0) - Career.abs()); },
   owed(id) { return Game.S.jobs.some(q => q.fight && !q.won && q.to === id); },

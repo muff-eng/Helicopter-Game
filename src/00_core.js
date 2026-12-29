@@ -35,7 +35,7 @@ const Noise = (() => {
   // gradient noise, optional integer period (tileable), returns ~-1..1
   function n(x, y, per = 256) {
     const xi = Math.floor(x), yi = Math.floor(y), xf = x - xi, yf = y - yi;
-    const x0 = ((xi % per) + per) % per & 255, y0 = ((yi % per) + per) % per & 255, x1 = (x0 + 1) % per & 255, y1 = (y0 + 1) % per & 255;
+    let x0 = xi & 255, y0 = yi & 255, x1 = x0 + 1 & 255, y1 = y0 + 1 & 255; if (per !== 256) { x0 = ((xi % per) + per) % per & 255; y0 = ((yi % per) + per) % per & 255; x1 = (x0 + 1) % per & 255; y1 = (y0 + 1) % per & 255; }
     const u = xf * xf * xf * (xf * (xf * 6 - 15) + 10), v = yf * yf * yf * (yf * (yf * 6 - 15) + 10);
     const a = p[p[x0] + y0], b = p[p[x1] + y0], c = p[p[x0] + y1], d = p[p[x1] + y1];
     const l0 = gx[a] * xf + gy[a] * yf, l1 = gx[b] * (xf - 1) + gy[b] * yf, l2 = gx[c] * xf + gy[c] * (yf - 1), l3 = gx[d] * (xf - 1) + gy[d] * (yf - 1);

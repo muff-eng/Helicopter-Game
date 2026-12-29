@@ -26,22 +26,22 @@ class Flow {
 }
 const Relief = {
   // how strongly the land rises here, 0 in the lowlands
-  mask(x, z) { return sstep(-1900, -4900, z + Noise.n(x / 3100, z / 3100 + 3) * 850 + (x > 2500 ? (x - 2500) * .16 : 0)); },
+  mask(x, z) { const m = sstep(-1900, -4900, z + Noise.n(x / 3100, z / 3100 + 3) * 850 + (x > 2500 ? (x - 2500) * .16 : 0)); return m && x > 12000 ? m * (1 - sstep(5300, 6500, .55 * x + .83 * z)) : m; },
   // calmer ground around settlements and airfields
   calm(x, z) { let k = 1; for (const l of LOCS) { if (l.peak || l.kind === 'wild') continue; const R = l.calm || (l.rx ? 1900 : l.r * 2.2 + 170), dx = x - l.x, dz = z - l.z, d = (dx * dx + dz * dz) / (R * R); if (d < 6) k *= 1 - .95 * Math.exp(-Math.pow(d, 1.7)); } return k; },
   lift(x, z) { const m = this.mask(x, z); if (m <= 0) return 0; const N = Noise, a = N.fbm(x / 4300 + 11, z / 4300 + 7, 3), b = N.n(x / 1300 + 3, z / 1300); return m * Math.max(.22, .72 + a * 1.2 + b * .2) * this.calm(x, z) * lerp(1, .32, Zone.in(x, z)) * (1 + .35 * sstep(-3600, -5200, z) * sstep(-9400, -7400, z)); },
   LV: [[512, 40, 2.4], [256, 26, 1.6], [128, 18, .8], [64, 12, .3], [32, 6, .12], [16, 3, .06]], UK: 138,
   async build(prog) {
-    const W = World, N = Noise, R = 24576, S1 = 512, E = WH + 512; let g = null;
+    const W = World, N = Noise, R = 36864, S1 = 512; let g = null; // coarse grids reach past the edge of the map, 32 m covers the map, 16 m its middle
     for (const [dx, it, k] of this.LV) {
-      const x0 = dx < 64 ? -E : -R, z0 = x0, f = new Flow(Math.round(-x0 * 2 / dx) + 1, Math.round((S1 - z0) / dx) + 1, dx, x0, z0), top = dx > 64;
+      const x0 = dx < 32 ? -CW - 512 : dx < 64 ? -WH - 512 : -R, z0 = x0, f = new Flow(Math.round(-x0 * 2 / dx) + 1, Math.round((S1 - z0) / dx) + 1, dx, x0, z0), top = dx > 64;
       if (top) for (let j = 0, c = 0; j < f.nz; j++) for (let i = 0; i < f.nx; i++, c++) { const x = x0 + i * dx, z = z0 + j * dx; f.u[c] = this.lift(x, z); const q = sat(N.fbm(x / 2100 + 40, z / 2100, 5) * 1.25 + .5); f.s[c] = lerp(.36, 1.12, q); f.e[c] = lerp(1.75, .5, q); }
       else { g.to(f, 'u'); g.to(f, 's'); g.to(f, 'e'); }
       if (g) g.to(f, 'h', 1.25); const amp = [0, 16, 13, 9, 3.4, 1][Math.log2(512 / dx)], w = 1 / (dx * 2.6);
       for (let j = 0, c = 0; j < f.nz; j++) for (let i = 0; i < f.nx; i++, c++) {
-        const x = x0 + i * dx, z = z0 + j * dx; if (z > -900 || this.mask(x, z) < .06 || W.riverD(x, z) < 25 || W.lakeD(x, z) < 25) { f.fix[c] = 1; f.h[c] = Math.max(5, W.low(x, z)); } else if (g) f.h[c] += N.n(x * w + 9, z * w) * amp; else f.h[c] = W.low(x, z) + (N.n(x / 1700, z / 1700) + 1) * 12;
+        const x = x0 + i * dx, z = z0 + j * dx; if (z > -900 || this.mask(x, z) < .06 || W.wetD(x, z) < 25) { f.fix[c] = 1; f.h[c] = Math.max(5, W.low(x, z)); } else if (g) f.h[c] += N.n(x * w + 9, z * w) * amp; else f.h[c] = W.low(x, z) + (N.n(x / 1700, z / 1700) + 1) * 12;
       }
-      const U = f.u.slice(); for (let c = 0; c < f.n; c++) f.u[c] *= k * this.UK; f.run(k, it); f.u = U; f.creep(dx > 64 ? .35 : .5, dx > 64 ? 1 : 2, dx * dx * 22); if (dx === 64) this.far = f; g = f; if (prog) await prog(dx);
+      const U = f.u.slice(); for (let c = 0; c < f.n; c++) f.u[c] *= k * this.UK; f.run(k, it); f.u = U; f.creep(dx > 64 ? .35 : .5, dx > 64 ? 1 : 2, dx * dx * 22); if (dx === 64) this.far = f; if (dx === 32) this.g2 = f; g = f; if (prog) await prog(dx);
     }
     this.g = g;
   }
