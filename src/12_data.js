@@ -273,7 +273,7 @@ const CFG = {
   vls: p => { p.radar = p.jam = 1; p.ew = 2; p.cab = .3; p.pax = Math.min(p.pax, 12); p.maintK *= 1.35; p.drag[2] *= 1.05; p.guns = ['vls', 'rgat', 'tag']; },
   // Hercules: a ramp gun shares the bay, and with one fitted no vehicle can drive in
   haul: (p, ac) => { const k = ramp130(ac); p.guns = ['@']; if (k) { p.cab = BAYG[k].bay; p.pax = Math.floor(p.pax * p.cab); p.maintK *= 1.05; } else p.veh = 1; },
-  moab: (p, ac) => { p.cab = p.pax = 0; p.why = 'The MOAB takes the place of the cargo bay'; p.guns = ['moab', '@']; p.sup += 3; p.maintK *= 1.15; },
+  moab: (p, ac) => { p.cab = p.pax = 0; p.why = 'The MOAB takes the place of the cargo bay'; p.guns = ['moab', '@']; p.moab = 1; p.sup += 3; p.maintK *= 1.15; },
   spectre: p => { p.cab = p.pax = 0; p.why = 'The gun deck fills the cargo bay'; p.guns = ['@', 'tag']; }, ewac: p => { p.radar = p.jam = 1; p.ew = 3; p.cab = .3; p.pax = 8; p.guns = ['tag']; },
   a30: (p, ac) => apache(p, ac, 'chin'), a50: (p, ac) => apache(p, ac, 'c50'), a30i: (p, ac) => apache(p, ac, 'inc30'), a27: (p, ac) => apache(p, ac, 'c27'), a14: (p, ac) => apache(p, ac, 'x14')
 };

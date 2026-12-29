@@ -3,7 +3,7 @@
 // what fits through the ramp. 1 drives itself in and out, 2 is pulled in on the cargo winch
 const VBAY = { mbt: 1, apc: 1, hmmwv: 1, pickup: 1, dozer: 1, mbtw: 2, howitzer: 2 };
 const VBay = {
-  EDGE: 4.95, FOOT: 10.42, FL: 1.47, REACH: 60, // ramp hinge line and foot, aft of the centre of gravity, and the height of the bay floor
+  get geo() { const a = Game.heli?.ac; return a?.type === 'c130' ? a.up.sup ? [7.5, 11.5, 1.05] : [5.6, 9.6, 1.05] : [4.95, 10.42, 1.47]; }, get EDGE() { return this.geo[0]; }, get FOOT() { return this.geo[1]; }, get FL() { return this.geo[2]; }, get REACH() { return Game.heli?.pf.plane ? 80 : 60; }, // ramp hinge line and foot, aft of the centre of gravity, and the height of the bay floor
   // where a vehicle's middle sits when it is stowed: a tank hangs its gun forward, so it rides near the ramp
   bz: L => L.type === 'mbt' || L.type === 'mbtw' ? -.3 : 0, half: L => L.type === 'mbt' || L.type === 'mbtw' ? 3.7 : L.s[2] / 2, name: L => CARGO[L.type].n,
   near(h = Game.heli) { let b = null, bd = this.REACH; for (const L of Load.all) { if (!VBAY[L.type] || L.held || L.gone || L.dead || L.v.length() > .5 || Math.abs(L.p.y - h.p.y) > 9) continue; const d = hyp(L.p.x - h.p.x, L.p.z - h.p.z); if (d < bd) { bd = d; b = L; } } return b; },
@@ -18,7 +18,7 @@ const VBay = {
     const out = this.FOOT + this.half(L) + 1.4, W = [], w2 = VBAY[L.type] === 2; if (dir > 0) { const a = this.loc(h, L); L.held = h; L.sleep = false; L.rig.visible = false; L.pl?.removeFromParent(); if (a.z < out - 1.5) { const s = a.x < 0 ? -1 : 1, X = 4.2 + L.s[0] / 2 + 1.2; if (Math.abs(a.x) < X || a.z < -4) W.push([s * Math.max(X, Math.min(Math.abs(a.x), 16)), Math.min(a.z, 4)]); W.push([s * X, Math.max(a.z, 5)]); } W.push([0, out]); }
     else { const q = L.q0, d = q && Game.drop(q); W.push([0, out]); if (d && !w2 && hyp(d.x - h.p.x, d.z - h.p.z) < 95) { const b = V3(d.x, h.p.y, d.z).sub(h.p).applyQuaternion(_q.copy(h.q).invert()), X = 4.2 + L.s[0] / 2 + 1.2; if (b.z < out - 1 && Math.abs(b.x) < X + 6) { const s = b.x < 0 ? -1 : 1; W.push([s * X, out], [s * X, Math.max(b.z, -14)]); } W.push([b.x, b.z]); } }
     // way points in world space, plus the length of the run for the progress bar
-    const P = W.map(([x, z]) => h.world(V3(x, -h.cg, z))), J = Game.job = { veh: 1, L, dir, t: 0, T: 1, di: 0, crew: [], P, i: 0, ph: dir > 0 ? 0 : 1, v: 0, sn: 0, far: 0, out }; let n = 0, o = dir > 0 ? L.p : P[0]; for (const p of P) { n += hyp(p.x - o.x, p.z - o.z); o = p; } J.len = n + (out - this.bz(L)) * 1.8; J.yaw = this.yaw(L); h.model.doors[0].want = 1; Snd.play('load'); Game.note(dir > 0 ? `${w2 ? 'Winching in' : 'Loading'} the ${this.name(L)}. Hold position` : `Unloading the ${this.name(L)}. Hold position`);
+    const P = W.map(([x, z]) => h.world(V3(x, -h.cg, z))), J = Game.job = { veh: 1, L, dir, t: 0, T: 1, di: 0, crew: [], P, i: 0, ph: dir > 0 ? 0 : 1, v: 0, sn: 0, far: 0, out }; let n = 0, o = dir > 0 ? L.p : P[0]; for (const p of P) { n += hyp(p.x - o.x, p.z - o.z); o = p; } J.len = n + (out - this.bz(L)) * 1.8; J.yaw = this.yaw(L); h.model.doors[0].want = 1; if (h.pf.plane) h.model.doors[1].want = 1; Snd.play('load'); Game.note(dir > 0 ? `${w2 ? 'Winching in' : 'Loading'} the ${this.name(L)}. Hold position` : `Unloading the ${this.name(L)}. Hold position`);
   },
   yaw(L) { const f = V3(0, 0, -1).applyQuaternion(L.q); return Math.atan2(-f.x, -f.z); },
   // height of whatever the tracks are standing on, z metres aft of the centre of gravity: bay floor, ramp, then the ground
@@ -41,7 +41,7 @@ const VBay = {
   },
   // the cargo winch cable for things that cannot drive
   rope(h, L) { if (!L) { if (this.rp) this.rp.visible = false; return; } this.rp ||= (() => { const m = new T.Mesh(new T.CylinderGeometry(.028, .028, 1, 6), new T.MeshLambertMaterial({ color: 0x1b1c1d })); m.frustumCulled = false; Engine.scene.add(m); return m; })(); const a = h.world(V3(0, this.FL - h.cg + .35, -7.2)), b = V3(0, -L.s[1] * .18, -this.half(L)).applyQuaternion(L.q).add(L.p), d = b.clone().sub(a), D = d.length(); this.rp.visible = D > .3; this.rp.position.copy(a).addScaledVector(d, .5); this.rp.scale.y = D; this.rp.quaternion.setFromUnitVectors(V3(0, 1, 0), d.divideScalar(D || 1)); },
-  end() { const h = Game.heli; Game.job = null; this.rope(h, null); if (h.model.doors[0]) h.model.doors[0].want = 0; },
+  end() { const h = Game.heli; Game.job = null; this.rope(h, null); if (h.model.doors[0]) h.model.doors[0].want = 0; if (h.pf.plane) h.model.doors[1].want = 0; },
   done(out) {
     const J = Game.job, L = J.L, h = Game.heli, q = L.q0; this.end(); if (!out) { this.put(h, L); Game.note(`The ${this.name(L)} is chained down in the bay`, 'good'); Snd.play('accept'); if (q) Game.S.track = q.id; Career.save(); return; }
     this.free(h, L); Snd.play('accept'); if (q) { q.sl.st = 'field'; const d = Game.drop(q), e = hyp(L.p.x - d.x, L.p.z - d.z); if (e < 95 && !Ops.delivered(q, L)) { Game.loads.delete(q.id); L.dead = 90; L.q0 = null; const c = VBAY[L.type] === 2 ? .5 : 1 - Math.min(1, e / (d.r + 6)); Game.paid(q, 'sl', { acc: c, e }); return; } q.sl.x = L.p.x; q.sl.z = L.p.z; } Game.note(`The ${this.name(L)} is on the ground`, 'good');
