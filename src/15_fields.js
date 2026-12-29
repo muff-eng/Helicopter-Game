@@ -2,7 +2,7 @@
 const Fields = {
   mines: [], foe: [], lines: [], fires: [],
   // ---- fire: incendiary rounds keep hurting whatever stands in them ----
-  burn(p, r = 3) { const y = World.surf(p.x, p.z); if (p.y > y + 6 || World.hAt(p.x, p.z) < 0) return; for (const f of this.fires) if (hyp(f.p.x - p.x, f.p.z - p.z) < 2.6) { f.t = 5.5; return; } if (this.fires.length > 40) this.fires.shift(); this.fires.push({ p: V3(p.x, Math.max(y, p.y - .5), p.z), r, t: 5.5, k: rand() * .25 }); },
+  burn(p, r = 3, L = 5.5) { const y = World.surf(p.x, p.z); if (p.y > y + 6 || World.hAt(p.x, p.z) < 0) return; for (const f of this.fires) if (hyp(f.p.x - p.x, f.p.z - p.z) < 2.6) { f.t = Math.max(f.t, L); return; } if (this.fires.length > 60) this.fires.shift(); this.fires.push({ p: V3(p.x, Math.max(y, p.y - .5), p.z), r, t: L, k: rand() * .25 }); },
   // ---- mines dropped by the Little Bird ----
   mineGeo() { return this.mg ||= mkMesh(b => mineDisc(b, 0, 0, 0)).geometry; },
   drop(h, m, q) { const o = new T.Mesh(this.mineGeo(), uberMat); o.castShadow = true; Engine.scene.add(o); this.mines.push({ p: m.clone(), v: h.v.clone().multiplyScalar(.9), t: 0, o, q: q || Navy.own.find(q => q.sp === 'minelay' && !q._n.over) || null }); },
