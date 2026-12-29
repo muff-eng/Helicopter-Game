@@ -130,7 +130,7 @@ class Builder {
   }
 }
 // rotating barrel clusters drawn inside f become children of the mesh, so they can spin (userData.spin)
-const mkMesh = (f, mat) => { const b = new Builder(); b.sp = []; f(b); const o = b.build(mat); for (const [m4, p] of b.sp) { const c = new Builder(); rotBarrels(c, { ...p, x: 0, y: 0 }); const q = c.build(mat), g = new T.Group(); m4.decompose(g.position, g.quaternion, g.scale); q.position.set(p.x || 0, p.y || 0, 0); g.add(q); o.add(g); (o.userData.spin ||= []).push(q); } return o; };
+const mkMesh = (f, mat) => { const b = new Builder(); b.sp = []; b.hd = []; f(b); const o = b.build(mat); for (const [m4, F] of b.hd) { const c = new Builder(); F(c); const g = new T.Group(), q = c.build(mat), t = new T.Group(); m4.decompose(g.position, g.quaternion, g.scale); g.add(t); t.add(q); q.castShadow = true; t.position.y = .62; q.position.y = -.62; o.add(g); (o.userData.heads ||= []).push(t); } for (const [m4, p] of b.sp) { const c = new Builder(); rotBarrels(c, { ...p, x: 0, y: 0 }); const q = c.build(mat), g = new T.Group(); m4.decompose(g.position, g.quaternion, g.scale); q.position.set(p.x || 0, p.y || 0, 0); g.add(q); o.add(g); (o.userData.spin ||= []).push(q); } return o; };
 
 // ---------- static collision ----------
 const Col = {

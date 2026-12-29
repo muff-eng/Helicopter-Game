@@ -46,40 +46,52 @@ The mountains are shaped by a water-erosion simulation that runs while the game 
 | CH-53 Sea Stallion | 50 | 100 | 23,628 lb | 16,000 lb | 0 |
 | CH-53 Upgrade I | 50 | 100 | 20,084 lb | 20,000 lb | 0 |
 | CH-53E Super Stallion | 50 | 110 | 33,226 lb | 36,000 lb | 0 (2 with ramp gun) |
-| CH-53K King Stallion | 50 | 160 | 43,878 lb | 36,000 lb | 0 (5 with cannon, 8 with bombs) |
+| CH-53K King Stallion | 50 | 150 | 43,878 lb | 36,000 lb | 0 (5 with cannon, 8 with bombs) |
 | MH-60R Seahawk | 75 | 75 | 15,170 lb | 6,620 lb | 4 |
 | MH-60R Upgrade I | 100 | 75 | 16,687 lb | 6,620 lb | 5 |
-| MH-60R Upgrade II, submarine hunter fit | 100 | 75 | 20,480 lb | 9,700 lb | 9 |
-| MH-60R Upgrade III | 100 | 90 | 18,204 lb | 6,620 lb | 10 |
-| MH-60R Upgrade III, coaxial rotor fit | 100 | 90 | 21,997 lb | 11,620 lb | 10 |
+| MH-60R Upgrade II, submarine hunter fit | 75 | 75 | 18,963 lb | 9,700 lb | 8 |
+| MH-60R Upgrade III | 75 | 90 | 16,687 lb | 6,620 lb | 9 |
+| MH-60R Upgrade III, coaxial rotor fit | 75 | 90 | 20,859 lb | 11,620 lb | 9 |
 | V-22 Osprey | 125 | 20 | 35,000 lb | 12,500 lb | 2 |
 | V-22 Upgrade I | 125 | 20 | 35,000 lb | 15,500 lb | 2 |
-| V-22 Upgrade II | 125 | 50 | 38,500 lb | 15,500 lb | 6 |
-| V-22 Upgrade III | 125 | 100 | 43,750 lb | 19,500 lb | 10 |
+| V-22 Upgrade II | 125 | 50 | 38,500 lb | 12,500 lb | 6 |
+| V-22 Upgrade III | 125 | 70 | 40,250 lb | 16,500 lb | 9 (7 without a weapon fit) |
 | MH-6 Little Bird | 50 | 25 | 2,200 lb | 3,100 lb | 1 |
 | MH-6 Upgrade I, AH conversion | 50 | 25 | 2,200 lb | 3,100 lb | 4 |
-| MH-6 Upgrade II, special ops | 50 | 25 | 1,870 lb | 3,100 lb | 6 |
-| MH-6 Upgrade III, offensive utility | 50 | 25 | 1,870 lb | 3,100 lb | 10 |
+| MH-6 Upgrade II, special ops | 50 | 25 | 1,870 lb | 3,100 lb | 3 |
+| MH-6 Upgrade III, offensive utility | 50 | 25 | 2,200 lb | 3,100 lb | 6 |
 | OH-58 Kiowa | 60 | 40 | 3,829 lb | 3,000 lb | 2 |
 | OH-58 Upgrade I, Charlie | 70 | 40 | 3,829 lb | 3,550 lb | 3 |
-| OH-58 Upgrade II, Warrior | 70 | 40 | 4,329 lb | 3,550 lb | 6 |
-| OH-58 Upgrade III, EX | 70 | 60 | 5,329 lb | 4,750 lb | 10 |
+| OH-58 Upgrade II, Warrior | 60 | 40 | 4,329 lb | 3,000 lb | 5 |
+| OH-58 Upgrade III, EX | 60 | 60 | 4,829 lb | 4,200 lb | 6 |
 | AH-64 Apache | 100 | 250 | 23,000 lb | 11,000 lb | 10 |
 | AH-64 Upgrade I, Guardian | 100 | 300 | 23,000 lb | 11,000 lb | 10 |
-| AH-64 Upgrade II, Crimson | 200 | 300 | 29,000 lb | 11,000 lb | 10 |
-| AH-64 Upgrade III, Shooting Star | 200 | 200 | 18,650 lb | 11,000 lb | 8 |
+| AH-64 Upgrade II, Crimson | 200 | 250 | 29,000 lb | 11,000 lb | 10 |
+| AH-64 Upgrade III, Shooting Star | 100 | 150 | 12,650 lb | 11,000 lb | 8 |
 | RAH-66 Comanche | 100 | 100 | 7,765 lb | 10,600 lb | 10 |
 | RAH-66 Upgrade I, External | 100 | 100 | 8,542 lb | 10,600 lb | 10 |
-| RAH-66 Upgrade II, Naval | 100 | 125 | 8,930 lb | 10,600 lb | 10 |
-| RAH-66 Upgrade III, Delta | 150 | 125 | 10,930 lb | 10,600 lb | 10 |
+| RAH-66 Upgrade II, Naval | 100 | 125 | 8,153 lb | 10,600 lb | 10 |
+| RAH-66 Upgrade III, Delta | 150 | 100 | 9,765 lb | 10,600 lb | 10 |
 | CH-180L Goliath | 175 | 50 | 48,000 lb | 80,000 lb | 1 (2 with jamming pods) |
-| CH-180L Upgrade I, AH conversion | 175 | 50 | 60,000 lb | 80,000 lb | 5 |
-| CH-180L Upgrade II, EW GROSS | 155 | 50 | 57,600 lb | 80,000 lb | 6 |
-| CH-180L Upgrade III, Cruiser | 155 | 350 | 81,600 lb | 80,000 lb | 10 |
+| CH-180L Upgrade I, AH conversion | 175 | 50 | 60,000 lb | 80,000 lb | 6 with a weapon fit |
+| CH-180L Upgrade II, EW GROSS | 155 | 50 | 45,600 lb | 80,000 lb | 4 |
+| CH-180L Upgrade III, Cruiser | 175 | 350 | 72,000 lb | 80,000 lb | 10 |
+
+Each row is the aircraft with that one package on.
 
 Armor absorbs damage before internals do. At zero internals the aircraft is lost. A sling load counts against payload at half its weight, up to the hook rating.
 
 The Osprey's nacelles tilt by themselves: it hovers like a helicopter and turns into an airplane from about 45 to 110 knots. Its support rating counts only while a weapon fit is mounted.
+
+## Buying, packages and previews
+
+- **Buy aircraft** is its own tablet page. Sort by price, weight, payload, seats, armor, support, speed or range, filter by what the aircraft can do, and look at each one in 3D with any of its packages on.
+- Packages (Upgrade I, II, III) do not stack. Buy one once, then switch to it, to another one you own, or back to the standard aircraft for free. Each package remembers its own fit and stores. The Black Hawk and Chinook are the exception: their parts work together and can each be taken off or put back.
+- Saves from older versions keep everything that was bought and start with one package on.
+- **Preview** shows a package, fit, piece of equipment or weapon on your aircraft, with the change in its stats, before you pay. Taking a weapon off a hardpoint is free.
+- Drag to look around the aircraft and scroll to zoom. The buttons underneath put it in the air or open its doors and bays.
+
+**Encyclopedia** on the main menu has every aircraft, gun, missile and bomb in 3D with a short description, its numbers and what carries it. Guns can be test fired.
 
 ## The CH-180L and its magnet
 
@@ -97,7 +109,7 @@ The 155 mm howitzer rides inside the bay and only adds drag while it is lowered.
 
 ## Testing mode
 
-**Testing mode** on the main menu starts a separate company with every aircraft, upgrade and ground vehicle unlocked. Your career save is not read or changed. The tablet gains a **Testing** page: repair and rearm anywhere, endless ammunition or fuel, no damage, practice targets, loads to lift, weather, time of day, and moving to any site. Upgrades can be removed again on the **Aircraft** page. Nothing from testing mode is saved.
+**Testing mode** on the main menu starts a separate company with every aircraft, upgrade and ground vehicle unlocked. Your career save is not read or changed. The tablet gains a **Testing** page: repair and rearm anywhere, endless ammunition or fuel, no damage, practice targets, loads to lift, weather, time of day, and moving to any site. Every package is already owned, so you can swap them freely on the **Aircraft** page. Nothing from testing mode is saved.
 
 ## Flight sticks and HOTAS
 
