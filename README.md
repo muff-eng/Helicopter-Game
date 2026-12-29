@@ -2,7 +2,7 @@
 
 A 3D cargo helicopter simulator in one HTML file. Open `index.html` in a desktop browser with WebGL 2. No server, install or network connection is needed.
 
-You start with a worn UH-60 that can only carry cargo on the hook. Take contracts, fly the load, get paid, keep the aircraft alive, and work up to a refurbished cabin, a CH-47, a CH-53, an MH-60R, a V-22, an MH-6, an AH-64, the four-fan CH-180L and armed variants.
+You start with a worn UH-60 that can only carry cargo on the hook. Take contracts, fly the load, get paid, keep the aircraft alive, and work up to a refurbished cabin, a CH-47, a CH-53, an MH-60R, a V-22, an MH-6, an AH-64, the four-fan CH-180L, a C-130J Hercules and armed variants.
 
 ## First flight
 
@@ -15,7 +15,7 @@ You start with a worn UH-60 that can only carry cargo on the hook. Take contract
 
 ## The map
 
-The world is 24.6 km on a side. Your base, Ridgeway Field, is near the middle.
+The world is 49 km on a side. Your base, Ridgeway Field, is near the middle.
 
 | Side | Civilian airport | Military air base |
 | --- | --- | --- |
@@ -26,7 +26,9 @@ The world is 24.6 km on a side. Your base, Ridgeway Field, is near the middle.
 
 Each one has a 2,700 m runway, taxiways, a control tower, parked aircraft and its own helicopter apron with fuel and pickup pads. Air bases also sell ammunition. Roads connect all of them, and freight, charter, medical and military contracts start from each.
 
-**Hostile territory** is the red area in the north-east corner of the map. Seven militia outposts sit inside it: Camp Viper, Scorpion Fort, The Kiln, Raven Post, Jackal Strip, Cinder Gap and the headquarters, Wolfhead Command.
+Farther out are five regional fields: Skarn Valley Airport in the northern mountains, Redrock Army Airfield and Mesa Regional in the western desert, Kestra Island Airport in the southern sea and Elmo Naval Air Station off the east coast. Around them lie towns, mines, camps, dirt strips and mountain stations.
+
+**Hostile territory** is the red area in the north-east of the map. Near the border sit seven militia outposts: Camp Viper, Scorpion Fort, The Kiln, Raven Post, Jackal Strip, Cinder Gap and Wolfhead Command. Deeper in are six tougher ones: Basilisk Air Defence Sector, Mantis Radar Ridge, Hydra Airfield, Locust Depot, Kraken Island Fortress and the high command at Gorgon Citadel.
 
 - Every contract that attacks someone on land now happens in there. Defence and resupply jobs stay at the friendly outposts along the edge.
 - A warning appears when you cross the border, and a red label stays on screen while you are inside. The tablet map, cockpit maps and radar scope all mark the outposts.
@@ -76,6 +78,10 @@ The mountains are shaped by a water-erosion simulation that runs while the game 
 | CH-180L Upgrade I, AH conversion | 175 | 50 | 60,000 lb | 80,000 lb | 6 with a weapon fit |
 | CH-180L Upgrade II, EW GROSS | 155 | 50 | 45,600 lb | 80,000 lb | 4 |
 | CH-180L Upgrade III, Cruiser | 175 | 350 | 72,000 lb | 80,000 lb | 10 |
+| C-130J Hercules | 500 | 250 | 88,252 lb | 46,700 lb | 0 |
+| C-130J Upgrade I, Super Hercules | 500 | 200 | 86,046 lb | 52,304 lb | 0 (more with a ramp gun, Sidewinders or MOAB) |
+| C-130J Upgrade II, AC-130 | 500 | 300 | 101,490 lb | 46,700 lb | 10 |
+| C-130J Upgrade III, EC-130 | 500 | 200 | 90,458 lb | 28,020 lb | 4 |
 
 Each row is the aircraft with that one package on.
 
@@ -91,7 +97,7 @@ The Osprey's nacelles tilt by themselves: it hovers like a helicopter and turns 
 - **Preview** shows a package, fit, piece of equipment or weapon on your aircraft, with the change in its stats, before you pay. Taking a weapon off a hardpoint is free.
 - Drag to look around the aircraft and scroll to zoom. The buttons underneath put it in the air or open its doors and bays.
 
-**Encyclopedia** on the main menu has every aircraft, gun, missile and bomb in 3D with a short description, its numbers and what carries it. Guns can be test fired.
+**Encyclopedia** on the main menu has every aircraft, gun, missile and bomb in 3D with a short description, its numbers and what carries it. Guns can be test fired. Guns that share a model on different aircraft share one page, such as 12.7 mm Standard, with a button for each mount.
 
 ## The CH-180L and its magnet
 
@@ -107,9 +113,40 @@ Two extras are sold separately on the **Fit** page, under Equipment. Jamming pod
 
 The 155 mm howitzer rides inside the bay and only adds drag while it is lowered. Holding fire lowers it, the mission system key (`U`) lowers or raises it by hand, and it goes back up by itself after a few seconds or near the ground.
 
+## The C-130J Hercules
+
+The Hercules is an airplane, so it lives at airports. Buying it parks it at the nearest one, and the hangar pages work at any of the 13 airfields with a long runway. The tablet map shows them.
+
+- **Take off**: `I` starts the engines, hold `Space` for full power, and pull back (`S`) at the lift-off speed shown on screen. Flaps and landing gear work by themselves.
+- **Fly**: `Space` and `Left Shift` move the throttle and it stays where you leave it. The nose stays where you point it. `H` is the autopilot: it holds height, heading and speed.
+- **Land**: line up with a runway and follow the guidance on screen. After touchdown hold `Left Shift` for brakes and reverse thrust. Held longer at a standstill, it backs the aircraft up.
+- **Base gear** is on the **Fit** page: an air-to-air refueling set, a MOAB that takes the whole bay, and JATO mounts (`O`).
+- **Upgrade I** adds a ramp gun from 12.7 to 46 mm, where a bigger gun leaves less bay, and a pylon under each wing for a fuel tank or two Sidewinders.
+- **Upgrade II** has a forward and a rear gun mount on the left side, plus a middle one when the other two are light enough. The pylons take 4 Hellfires, 2 Mavericks, a Harpoon, a HARM or a pod that controls three drones. Fly a left-hand circle around the target, or press `Y` and let the AI pilot do it.
+- **Upgrade III** carries two jamming pods. `3` switches between **Blanket**, where each pod blinds up to five targets, and **Focus**, where they work on one target until it is yours to turn on the enemy or shut down. Look at a target and fire to select it, and press `U` to jam.
+
+## Countermeasures
+
+`1` drops flares, which pull heat-seeking missiles away. `2` drops chaff, which breaks radar locks and decoys radar-guided missiles. The warning on screen names the missile and the key. Counts are per aircraft and are reloaded with the other ammunition.
+
+| Aircraft | Flares | Chaff |
+| --- | --- | --- |
+| UH-60 | 30 | 30 |
+| CH-47 | 180 | 60 |
+| CH-53 | 60 | 60 |
+| MH-60R | 32 | 32 |
+| V-22 | 150 | 60 |
+| OH-58 Upgrades II and III | 30 | 30 |
+| AH-64 | 60 | 30 |
+| RAH-66 | 30 | 30 |
+| CH-180L | 120 | 120 |
+| C-130J | 300 | 120 |
+
+Totals follow published dispenser fits where there are any. How a mixed load is split between flares and chaff is a choice, and the numbers for the Comanche, which never entered service, and the fictional CH-180L are estimates. The Little Bird and the first two Kiowas have no dispensers.
+
 ## Testing mode
 
-**Testing mode** on the main menu starts a separate company with every aircraft, upgrade and ground vehicle unlocked. Your career save is not read or changed. The tablet gains a **Testing** page: repair and rearm anywhere, endless ammunition or fuel, no damage, practice targets, loads to lift, weather, time of day, and moving to any site. Every package is already owned, so you can swap them freely on the **Aircraft** page. Nothing from testing mode is saved.
+**Testing mode** on the main menu starts a separate company with every aircraft, upgrade and ground vehicle unlocked. Your career save is not read or changed. The tablet gains a **Testing** page: repair and rearm anywhere, endless ammunition or fuel, no damage, practice targets, loads to lift, weather, time of day, and moving to any site. Every package is already owned, so you can swap them freely on the **Aircraft** page. The Hercules can be moved to any airfield with a long runway. Nothing from testing mode is saved.
 
 ## Flight sticks and HOTAS
 
@@ -171,6 +208,13 @@ The CH-180L starts with two optional 12.7 mm gatlings at the ramp. Upgrade I add
 | Linked submarine hunt | Comanche Upgrade II | Find submarines and have ship drones drop the torpedoes |
 | Bunker breaker, Command ship strike | Comanche cruise missile bay | Break a target only the cruise missile can hurt |
 | Cruise missile trials | Comanche cruise missile bay | Fly the missile by hand through gates and into a target |
+| Tanker track | Hercules refueling set | Fly a steady track while helicopters take fuel from your hoses |
+| Tunnel complex strike | MOAB | Collapse a tunnel system nothing else can reach |
+| Gunship raid, Armor park raid, Overwatch orbit, Road interdiction | AC-130 | Circle and work the side guns |
+| Radar seizure | EC-130 | Take over an air defence site and hold it until ground troops arrive |
+| Fleet blackout | EC-130 | Blind a group of warships while they are attacked |
+| Strike package escort, Air defense suppression | EC-130 | Keep radars blind for friendly aircraft |
+| Airborne command post | EC-130 | Direct a ground battle from above |
 
 ## Work made for each aircraft
 
@@ -188,6 +232,7 @@ Some customers ask for an aircraft by name. The contract board lists that work f
 | Apache | Convoy overwatch, drone swarm defence, armor park strike, target designation |
 | Comanche | Ghost reconnaissance, coastal radar survey, radar hunt, silent armor strike, drone interception, corvette strike, drone strike command, submarine hunt, bunker breaker, command ship strike, missile trials |
 | CH-180L | Mass evacuation, relief megadrop, field hospital move, whole house move, rescue submersible rush, rocket stage transfer |
+| Hercules | Airport freight, machinery and vehicle airlift, armor by air, shift change, hospital transfer and evacuation flights, battalion rotation, relief and container airdrops, mass parachute drop, airtanker attacks |
 
 How the new kinds of work are flown:
 

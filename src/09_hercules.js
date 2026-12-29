@@ -1,4 +1,4 @@
-// C-130J Hercules: the one aeroplane. Four turboprops under a high wing, a ramp at the back, and room for almost anything in between
+// C-130J Hercules: the one airplane. Four turboprops under a high wing, a ramp at the back, and room for almost anything in between
 // fp and ap are the fuselage plugs of the stretched Super Hercules, ahead of and behind the wing. Stations are always written for the short body and moved by K
 const HWING = { y: x => 4.78 + Math.abs(x) * .042, le: x => 11.2 + Math.abs(x) * .045, c: x => Math.abs(x) < 5.4 ? 4.85 : lerp(4.85, 2.5, (Math.abs(x) - 5.4) / 14.5) }, HENG = [-10.2, -4.95, 4.95, 10.2], HPYL = 7.6, HPOD = 13.7;
 const mkHerc = (fp, ap) => {

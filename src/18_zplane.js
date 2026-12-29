@@ -1,4 +1,4 @@
-// Work for aeroplanes: runway to runway freight, loads that leave through the ramp in the air, tanking, fire bombing and the big bomb
+// Work for airplanes: runway to runway freight, loads that leave through the ramp in the air, tanking, fire bombing and the big bomb
 const PLANE_SP = { awacs: 1, sam: 1, jamesc: 1, boats: 1, column: 1, hunt: 1, high: 1, spot: 1, convoy: 1, swarm: 1, park: 1, frig: 1, para: 1, jump: 1, maffs: 1, tank: 1, bunk: 1, seize: 1, fleet: 1 };
 Object.assign(CABIN, { retard: 'fire retardant' }); Object.assign(Haul.look, { retard: [0xc0392b, 1.3] });
 Object.assign(NEED_TXT, { aar: 'Needs the air-to-air refueling set', moab: 'Needs the MOAB bomb bay', pods: 'Needs an EC-130 with jamming pods' });
