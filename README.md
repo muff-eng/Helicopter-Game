@@ -223,16 +223,20 @@ In assisted flight the middle of the throttle holds height, forward climbs and b
 
 ## Autopilot
 
-A $5,000 upgrade for any aircraft, on the Upgrades page in the hangar. It stays in with every package and fit. `5` turns it on and off.
+A $5,000 upgrade for any aircraft, on the Packages page in the hangar. It stays in with every package and fit. `5` turns it on and off.
 
 - It flies to the tracked contract's next stop, or home when you have no contract, and climbs over the terrain on the way.
 - **Helicopters** take off, fly there and land on the pad. Over a sling load or a drop zone they stop and hand you the controls. They stop short of a fight.
 - **Airplanes** take off when lined up on a runway, line up at the other end, fly the approach, land and brake. They go around if the approach is bad.
+- Once you have hooked up, dropped, loaded or unloaded, it counts down three seconds and flies the next leg by itself, then the next accepted contract. `5` during the countdown cancels.
+- Airplanes taxi to the runway and turn round on their own.
 - Moving the stick gives you the controls straight away. `H` stops a helicopter in a hover.
 
 The simple hover and cruise hold on `H` is still free.
 
 ## Gunner seat
+
+`Z` steps through the weapons and then to none. Guns that are not selected rest pointing straight out of their door, or straight ahead under the nose.
 
 With a weapon aboard, `Y` puts you on the gun while an AI pilot flies. It takes off if needed, flies to the job or the nearest hostiles, and holds the aircraft so the selected weapon can bear. `W S` moves closer or farther, `Space` and `Left Shift` change height, `A D` reverses the circle, `H` marks a point to circle, `V` looks at the target, `C` switches between the gun and the outside view, and the wheel zooms. `Y` gives you the controls back.
 

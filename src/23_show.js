@@ -9,7 +9,7 @@ const Show = {
   // stand a model where the real one is parked. src = the model it replaces, all = clear the whole apron
   put(a, at, src, all) {
     const k = JSON.stringify([a.uid, a.type, a.up, a.config, a.pyl, a.opt, a.livery, a.lv, a.bay, a._bay, a.id]); if (this.m && this.key === k) { this.m.ac = a; this.src = src; this.all = all; this.hide(); return; }
-    if (this.m?.ac.type !== a.type) this.lift = this.rpm = 0; this.drop(); const m = this.m = HELI_MODEL[a.type].build(a); m.ac = a; this.key = k; this.src = src; this.all = all; m.group.position.copy(at.p); m.group.quaternion.copy(at.q); this.y0 = at.p.y; this.pop = 1; Engine.scene.add(m.group); m.group.traverse(o => { o.castShadow &&= true; }); m.group.position.y = this.y0 + this.lift; this.hide();
+    if (this.m?.ac.type !== a.type) this.lift = this.rpm = 0; this.drop(); const m = this.m = HELI_MODEL[a.type].build(a); m.ac = a; Weapons.stow(m, perf(a).guns); this.key = k; this.src = src; this.all = all; m.group.position.copy(at.p); m.group.quaternion.copy(at.q); this.y0 = at.p.y; this.pop = 1; Engine.scene.add(m.group); m.group.traverse(o => { o.castShadow &&= true; }); m.group.position.y = this.y0 + this.lift; this.hide();
   },
   drop() { if (this.m) { this.m.group.removeFromParent(); this.m.dispose(); this.m = null; } if (this.w) { this.w.g.removeFromParent(); this.w.g.traverse(o => o.geometry && o.geometry.dispose()); this.w = null; } this.key = ''; this.fire = null; },
   clear() { this.drop(); this.src = null; this.all = 0; this.fly = this.open = this.lift = this.rpm = 0; this.hide(); },

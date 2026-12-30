@@ -2,19 +2,32 @@
 // It steers through the same hold the AI gunner pilot uses, so the flight model does the flying
 const Auto = {
   COST: 5000, on: 0, say: '', what: '', h: null, G: null, st: '', T: 0, vd: V3(),
-  has: a => !!a?.ap,
+  wait: null, has: a => !!a?.ap,
   buy(a) { if (a.ap) return 'Already fitted'; if (!Career.can(this.COST)) return 'Not enough funds'; Career.tx('upgrade', -this.COST, `Autopilot, ${a.name}`); a.ap = 1; Career.time(1); Career.save(); return null; },
   toggle(h) {
-    const no = s => { Game.note(s, 'warn'); Snd.play('deny'); }; if (this.on) { this.off('Autopilot off. You have the controls'); return; }
-    if (!this.has(h.ac)) return no(`No autopilot in this aircraft. Add one on the Upgrades page for ${money(this.COST)}`); if (Game.job) return no('Wait until loading has finished'); if (h.ac.fuel <= 0) return no('Fuel tanks are empty'); if (!h.eng && h.agl > 3) return no('The engines are off'); if (h.ac.cond.avionics < 8) return no('The avionics are too badly damaged for the autopilot');
+    const no = s => { Game.note(s, 'warn'); Snd.play('deny'); }; if (this.on) { this.off('Autopilot off. You have the controls'); return; } if (this.wait?.n > 0) { this.wait = null; Game.note('Autopilot off. You have the controls'); Snd.play('close'); return; }
+    if (!this.has(h.ac)) return no(`No autopilot in this aircraft. Add one on the Packages page for ${money(this.COST)}`); if (Game.job) return no('Wait until loading has finished'); if (h.ac.fuel <= 0) return no('Fuel tanks are empty'); if (!h.eng && h.agl > 3) return no('The engines are off'); if (h.ac.cond.avionics < 8) return no('The avionics are too badly damaged for the autopilot');
     this.h = h; this.q = Game.tracked; this.G = this.goal(h); if (!this.G) return no('Nowhere to go. Accept a contract, or fly away from base first');
-    if (h.pf.plane && h.contact) { const E = this.strip(h); if (!E) return no('Line up with a runway first. The autopilot takes off from there'); this.E = E; this.st = 'roll'; } else { this.st = h.contact ? 'up' : 'go'; this.E = null; }
-    this.on = 1; this.T = 0; this.ct = this.th = 0; this.est = 0; this.arr = 0; this.need = h.p.y; this.vl = 99; this.vd.copy(h.v).setY(0); this.dn = 0; h.hold = null; h.eng = true; if (h.pf.plane) { h.gd = h.contact ? 1 : 0; h.fm = null; } Stick.rest(); Game.mst.x = Game.mst.y = 0; Snd.play('open'); Game.note(`Autopilot on: ${this.G.t || 'flying the route'}. Move the stick to take over`, 'good', 6);
+    if (h.pf.plane && h.contact && this.G.site?.plane && this.G.site.out(h.p.x, h.p.z) < 40) { const g = this.G, q = this.q; if (q) this.wait = { q: q.id, h, k: g.k, t: g.t, x: g.x, z: g.z, s: g.site, n: 0, m: 0 }; Game.note(`Already here. ${g.t || ''}`, 'good', 6); return; }
+    if (h.pf.plane && h.contact) { const E = this.strip(h); if (E) { this.E = E; this.st = 'roll'; } else { const F = this.field(h); if (!F) return no('There is no runway here to take off from'); this.E = F; this.st = 'taxi'; this.tx = { x: 0, s: 0 }; } } else { this.st = h.contact || h.load && h.agl < h.hookL + h.load.s[1] + 20 ? 'up' : 'go'; this.E = null; } this.wait = null; this.say = '';
+    this.on = 1; this.T = 0; this.ct = this.th = 0; this.est = 0; this.arr = 0; this.need = h.p.y; this.vl = 99; this.vd.copy(h.v).setY(0); this.dn = this.gt = 0; h.hold = null; h.eng = true; if (h.pf.plane) { h.gd = h.contact ? 1 : 0; h.fm = null; } Stick.rest(); Game.mst.x = Game.mst.y = 0; Snd.play('open'); Game.note(`Autopilot on: ${this.G.t || 'flying the route'}. Move the stick to take over`, 'good', 6);
   },
   off(s, k = '', keep) { if (!this.on) return; const h = this.h; this.on = 0; this.say = ''; if (h) { h.stick.set(0, 0, 0); h.ped = h.cIn = 0; h.hold = null; if (h.pf.plane) h.gam = Math.atan2(h.v.y, Math.max(20, hyp(h.v.x, h.v.z))); else if (keep && settings.assist !== 'manual' && !h.contact) h.hold = { mode: 'hover', x: h.p.x, z: h.p.z, y: h.p.y }; } if (s) Game.note(s, k, 6); Snd.play('close'); },
+  // one leg is done: hand over, but stay ready for the next leg
+  park(h, s, keep) { const g = this.G, q = this.q; this.off(s, 'good', keep); this.wait = q ? { q: q.id, h, k: g.k, t: g.t, x: g.x, z: g.z, s: h.pf.plane && g.site, n: 0, m: 0 } : null; },
+  // waiting for the pilot to hook up, load or unload. When the contract has somewhere new to go, count down and carry on
+  idle(dt, h, sx, sy, pd, cl) {
+    const w = this.wait, J = Game.S.jobs, old = J.some(j => j.id === w.q); if (h !== w.h || h.dead || !h.eng && !h.contact || !old && !J.length) { this.wait = null; this.say = ''; if (!old && !J.length && h === w.h && !h.dead) Game.note(`No contracts left. ${keyName(bind('apilot'))} flies you home`, '', 6); return; }
+    const g = this.goal(h), q = Game.tracked, near = g && (hyp(g.x - w.x, g.z - w.z) < 60 || w.s && g.site === w.s), same = !g || q.id === w.q && (g.k === w.k && g.t === w.t && (g.k === 'fight' || near || hyp(g.x - h.p.x, g.z - h.p.z) < 150) || w.k === 'drop' && g.k === 'pick' && near);
+    if (same || Game.job) { w.n = 0; this.say = ''; return; } const busy = Math.abs(sx) > .1 || Math.abs(sy) > .1 || Math.abs(pd) > .1 || cl;
+    if (busy) { w.n = 0; this.say = 'let go of the stick to continue'; if ((w.m += dt) > 12) { this.wait = null; this.say = ''; } return; }
+    if (!w.n) Game.note(`Autopilot carries on: ${g.t || 'next stop'}. ${keyName(bind('apilot'))} cancels`, '', 4); w.n += dt; this.say = `carrying on in ${Math.max(1, Math.ceil(3 - w.n))}`; if (w.n > 3) { this.wait = null; this.toggle(h); }
+  },
   goal(h) { const q = Game.tracked, g = q ? Game.goal(q) : Game.homeGoal(); return g && isFinite(g.x) ? g : null; },
   // the runway the plane is standing on and lined up with, with room left to get off
   strip(h) { for (const s of Sites.list) { if (!s.plane || !s.rw || hyp(s.l.x - h.p.x, s.l.z - h.p.z) > 3500) continue; for (const E of Plane.ends(s)) { const r = Plane.rel(E, h.p.x, h.p.z); if (r.al > -40 && r.al < E.L * .45 && Math.abs(r.lat) < E.W * .5 && Math.abs(wrapA(E.yaw - h.yaw)) < .3) return E; } } return null; },
+  // off the runway or facing the wrong way: which direction has the most room
+  field(h) { const s = Sites.list.filter(s => s.plane && s.rw).sort((a, b) => hyp(a.l.x - h.p.x, a.l.z - h.p.z) - hyp(b.l.x - h.p.x, b.l.z - h.p.z))[0]; if (!s || s.out(h.p.x, h.p.z) > 80) return null; const [A, B] = Plane.ends(s), a = Plane.rel(A, h.p.x, h.p.z).al; return a < A.L / 2 ? A : B; },
   // called every frame in place of the pilot's hands
   input(dt, h, sx, sy, pd, cl) {
     if (h !== this.h || h.dead) { this.on = 0; return; } if (Math.abs(sx) > .35 || Math.abs(sy) > .35 || Math.abs(pd) > .4) { this.off('You have the controls'); return; }
@@ -26,7 +39,7 @@ const Auto = {
   // ---------- helicopters ----------
   heli(dt, h, g) {
     const p = h.p, lh = h.load ? h.hookL + h.load.s[1] + 5 : 0, dx = g.x - p.x, dz = g.z - p.z, d = hyp(dx, dz) || 1, ux = dx / d, uz = dz / d;
-    if (h.contact) { h.hold = null; this.vd.set(0, 0, 0); if (this.dn) { this.say = 'Touching down'; if (h.landed) this.off(`Autopilot: landed. ${g.t || ''}`, 'good'); return; } if (d < 12 && !h.load && this.lands(h, g)) { this.off('Already there', 'warn'); return; } this.say = h.rpm > .96 ? 'Lifting off' : 'Waiting for rotor speed'; this.st = 'up'; if (h.rpm > .96) h.cIn = 1; return; }
+    if (h.contact) { h.hold = null; this.vd.set(0, 0, 0); if (this.dn) { this.say = 'Touching down'; h.cIn = -.2; this.gt = h.landed && h.coll < .04 ? (this.gt || 0) + dt : 0; if (this.gt > .6) this.park(h, `Autopilot: landed. ${g.t || ''}`); return; } if (d < 12 && !h.load && this.lands(h, g)) { this.park(h, `Already there. ${g.t || ''}`); return; } this.say = h.rpm > .96 ? 'Lifting off' : 'Waiting for rotor speed'; this.st = 'up'; if (h.rpm > .96) h.cIn = 1; return; }
     const D = h.hold && h.hold.mode === 'ai' ? h.hold : h.hold = { mode: 'ai', vx: h.v.x, vz: h.v.z, ax: 0, az: 0, y: p.y, yaw: h.yaw };
     if (this.st === 'up') { D.vx = D.vz = 0; D.y = p.y + 9; this.say = 'Climbing out'; if (h.agl < 22 + lh) return; this.st = 'go'; }
     // how close is close enough: over a load or a pad, but well short of a fight
@@ -35,10 +48,10 @@ const Auto = {
     if ((this.ct -= dt) <= 0) { this.ct = .16; const c = 45 + lh, sp = hyp(h.v.x, h.v.z), up = h.pf.climb * .6; let nd = World.surf(p.x, p.z) + c, vl = 999; for (let i = 1, r = 14; i <= 24; i++, r += 14 + i * 5) { if (r > d + 40) break; const w = Math.min(1, r / 160), gx = sp > 4 ? lerp(h.v.x / sp, ux, w * .6) : ux, gz = sp > 4 ? lerp(h.v.z / sp, uz, w * .6) : uz, x = p.x + gx * r, z = p.z + gz * r; let y = World.surf(x, z) + c; if (r < 260 && Col.hit(x, p.y - lh, z, 14)) y = Math.max(y, p.y + 30); if (r < sp * 15 + 120) nd = Math.max(nd, y); const m = y - p.y; if (m > 6) vl = Math.min(vl, r * up / m); } this.need = nd; this.vl = Math.max(vl, 4); }
     const gy = Math.max(World.surf(g.x, g.z), g.y ?? -99), land = this.lands(h, g), over = e < 3.2 && hyp(h.v.x, h.v.z) < 2.2;
     if (over && !far) this.arr = 1; else if (d > 14) { this.arr = 0; this.dn = 0; }
-    if (far && e < 30) { this.off('Autopilot: holding short of the target area. You have the controls', 'good', 1); return; }
+    if (far && e < 30) { this.park(h, 'Autopilot: holding short of the target area. You have the controls', 1); return; }
     if (this.arr) {
       if (land) { this.dn = 1; D.y = p.y - (h.agl > 22 ? 4.5 : h.agl > 7 ? 2.4 : 1.1) / .6; this.say = 'Landing'; }
-      else { const y = gy + (h.load ? lh + 2 : g.L ? g.L.s[1] + h.hookL + 6 : 24); D.y = Math.max(y, p.y - 7); this.say = 'Moving into position'; if (Math.abs(p.y - y) < 2.5 || h.agl < lh + 5) { this.off(g.k === 'pick' ? 'Autopilot: over the load. Lower the hook and attach' : g.k === 'drop' ? 'Autopilot: over the drop zone. Lower the load and release' : `Autopilot: arrived. ${g.t || ''}`, 'good', 1); return; } }
+      else { const y = gy + (h.load ? lh + 2 : g.L ? g.L.s[1] + h.hookL + 6 : 24); D.y = Math.max(y, p.y - 7); this.say = 'Moving into position'; if (Math.abs(p.y - y) < 2.5 || h.agl < lh + 5) { this.park(h, g.k === 'pick' ? 'Autopilot: over the load. Lower the hook and attach' : g.k === 'drop' ? 'Autopilot: over the drop zone. Lower the load and release' : `Autopilot: arrived. ${g.t || ''}`, 1); return; } }
     } else { D.y = Math.max(this.need, e < 120 ? gy + 30 + lh : 0); const gap = this.need - p.y; if (gap > 8) V *= clamp(1 - (gap - 8) / 55, .1, 1); this.say = `${this.what}, ${UN.di(d).join(' ')}`; }
     const wx = ux * V, wz = uz * V, ex = wx - this.vd.x, ez = wz - this.vd.z, el = hyp(ex, ez), s = (h.load ? 1.8 : 4.4) * dt, k = el > s ? s / el : 1; this.vd.x += ex * k; this.vd.z += ez * k; D.vx = this.vd.x; D.vz = this.vd.z; if (d > 25) D.yaw = Math.atan2(-ux, -uz);
   },
@@ -48,12 +61,19 @@ const Auto = {
   get L0() { return this.h?.pf.fan ? 7400 : 5600; },
   plane(dt, h, g) {
     const p = h.p, yaw = h.yaw, V = h.ias;
+    if (this.st === 'taxi') { // to the centreline, back along it if the run is short, then round into the takeoff direction
+      const E = this.E, r = Plane.rel(E, p.x, p.z), t = this.tx, need = Math.min(E.L - 120, h.pf.fan ? 1500 : 1200), s = h.v.dot(h.dir(0, 0, -1)); h.hold = null; h.fm = null; if (h.rpm < .9) { this.say = 'Waiting for the engines'; h.coll = 0; return; }
+      if (!t.s) t.s = Math.abs(r.lat) > E.W * .4 ? 1 : 2; if (t.s === 1 && Math.abs(r.lat) < 14) t.s = 2; if (t.s === 2 && (E.L - r.al > need || r.al < 70)) { t.s = 3; t.d = 0; }
+      const turn = (al, lt) => { const X = E.a.x + E.d.x * al - E.d.z * lt, Z = E.a.z + E.d.z * al + E.d.x * lt; return wrapA(Math.atan2(-(X - p.x), -(Z - p.z)) - yaw); }; t.al ??= clamp(r.al, 40, E.L - 40);
+      let e = t.s === 1 ? turn(t.al + 25, 0) : t.s === 2 ? turn(r.al - 90, 0) : wrapA(E.yaw + clamp(r.lat * .02, -.35, .35) - yaw); if (t.s === 3) { if (Math.abs(e) > 2.4) { t.d ||= Math.abs(r.lat) > 4 ? -Math.sign(r.lat) : Math.sign(e); if (Math.sign(e) !== t.d) e = t.d * 3; } else if (Math.abs(e) < .12 && Math.abs(wrapA(E.yaw - yaw)) < .22) { this.st = 'roll'; return; } }
+      h.ped = clamp(-e * 2.2, -1, 1); const v = Math.abs(e) > .35 ? 4.5 : t.s === 2 ? 16 : t.s === 1 ? 10 : 7; h.coll = s > v + 1.5 ? 0 : clamp(.04 + (v - s) * .05, .03, .4); this.say = t.s === 3 ? 'Lining up' : 'Taxiing to the runway'; return;
+    }
     if (this.st === 'roll') { // takeoff run down the middle, then a clean climb
       const E = this.E, r = Plane.rel(E, p.x, p.z), er = wrapA(E.yaw + clamp(r.lat * .012, -.15, .15) - yaw); if (h.contact) { h.hold = null; h.ped = clamp(-er * 4, -1, 1); this.say = h.rpm > .95 ? 'Takeoff run' : 'Waiting for the engines'; if (h.rpm > .95) h.cIn = 1; if (V > h.vst * 1.05) h.stick.y = -.55; return; }
       this.say = 'Climbing out'; h.cIn = 1; h.stick.y = h.gam < 7 * DEG ? -.4 : 0; if (h.agl > 60) { this.st = 'go'; this.E = null; this.th = 0; h.stick.y = 0; h.cIn = 0; } return;
     }
     if (this.st === 'stop') { // rolling out: brakes, reverse, and back to the pilot
-      const E = this.E, r = Plane.rel(E, p.x, p.z), er = wrapA(E.yaw + clamp(r.lat * .012, -.15, .15) - yaw); h.hold = null; h.ped = clamp(-er * 4, -1, 1); h.coll = approach(h.coll, 0, dt * 2); const s = h.v.dot(h.dir(0, 0, -1)); this.say = 'Braking'; if (h.agl > 4 && !h.contact) { h.gam = Math.min(h.gam, -1.2 * DEG); return; } h.cIn = -1; if (s < 4 && h.contact) this.off('Autopilot: landed. Taxi to the stand', 'good'); return;
+      const E = this.E, r = Plane.rel(E, p.x, p.z), er = wrapA(E.yaw + clamp(r.lat * .012, -.15, .15) - yaw); h.hold = null; h.ped = clamp(-er * 4, -1, 1); h.coll = approach(h.coll, 0, dt * 2); const s = h.v.dot(h.dir(0, 0, -1)); this.say = 'Braking'; if (h.agl > 4 && !h.contact) { h.gam = Math.min(h.gam, -1.2 * DEG); return; } h.cIn = -1; if (s < .7 && h.contact) this.park(h, `Autopilot: landed. ${g.t || ''}`); return;
     }
     const D = h.hold && h.hold.mode === 'ai' ? h.hold : h.hold = { mode: 'ai', y: p.y, spd: V, hd: yaw }; D.gf = 0; const vz = h.pf.vk || 1, cr = Math.min(h.pf.vne * .8, 175), s = g.site;
     const bound = s && s.rw && (g.rw || g.fix || g.k === 'cabin' || g.k === 'home' || g.k === 'pick'); let hd, want = 0, spd = cr, free = 0;

@@ -15,7 +15,7 @@ const Gunner = {
   toggle() { if (this.on) { this.stop(); return; } const h = Game.heli, w = this.why(h); if (w) { Game.note(w, 'warn'); Snd.play('deny'); return; } this.start(h); },
   start(h) {
     this.on = 1; if (h.pf.plane) { h.gd = 0; h.fm = null; } Stick.rest(); this.t = 0; this.was = Game.cam === 3 ? 0 : Game.cam; Game.cam = 4; this.kR = 1; this.kH = 0; this.fov = 50; this.pin = this.tg = null; this.up = h.agl > 25 ? 1 : 0; this.th = 0; this.auto = 1; this.leg = null; this.g = null; this.vd.set(h.v.x, 0, h.v.z); this.home = h.p.clone(); this.c.copy(h.p); this.cv.set(0, 0, 0); this.need = h.p.y; h.stick.set(0, 0, 0); h.ped = h.cIn = 0; h.aF = h.aR = 0; h.hold = { mode: 'ai', vx: h.v.x, vz: h.v.z, ax: 0, az: 0, y: h.p.y, yaw: h.yaw }; this.say = 'Taking the controls';
-    if (!h.eng) h.eng = true; const g = Weapons.cur(h); Game.note(`You are on the ${GUNS[g].name}. The AI pilot is flying`, 'good', 6); Snd.play('accept');
+    if (!h.eng) h.eng = true; h.ac.safe = 0; const g = Weapons.cur(h); Game.note(`You are on the ${GUNS[g].name}. The AI pilot is flying`, 'good', 6); Snd.play('accept');
   },
   stop(msg) { if (!this.on) return; this.on = 0; Stick.rest(); const h = Game.heli; if (Game.cam === 4) { Game.cam = this.was; Game.yaw = 0; Game.pit = Game.pit0(); } this.hide(h, 1); if (!h) return; h.stick.set(0, 0, 0); h.ped = h.cIn = 0; h.hold = null; if (h.dead) return; Game.mst.x = Game.mst.y = 0; if (!h.contact && settings.assist !== 'manual' && h.eng && !h.pf.plane) Game.hover(); if (h.pf.plane) { h.gam = 0; h.coll = Math.max(h.coll, .6); } Game.note(msg || 'You have the controls', msg ? 'bad' : 'good', 5); },
   // the figure manning the gun would block the view from its seat

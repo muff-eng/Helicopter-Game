@@ -25,7 +25,15 @@ const Shots = {
   }
 };
 const Weapons = {
-  i: 0, cd: 0, aim: V3(), lock: null, arcOk: true, side: 1, tagT: 0, bay: 0, list(h) { return h ? h.pf.guns : []; }, cur(h) { const l = this.list(h); return l.length ? l[this.i % l.length] : null; }, next() { this.i++; },
+  i: 0, cd: 0, aim: V3(), lock: null, arcOk: true, side: 1, tagT: 0, bay: 0, list(h) { return h ? h.pf.guns : []; }, cur(h) { const l = this.list(h); return l.length && !h.ac.safe ? l[this.i % l.length] : null; },
+  // step through the weapons, then to none at all: every gun goes back to its rest position
+  next(h) { const n = this.list(h).length; if (!n) return; if (h.ac.safe) { h.ac.safe = 0; this.i = 0; return; } this.i = this.i % n + 1; if (this.i >= n) { this.i = 0; if (!Gunner.on) h.ac.safe = 1; } },
+  // where a gun waits when nobody is using it: straight out of its door, straight ahead under the nose, straight back on the ramp
+  rest(A, s = 1) { const c = (A[0] + A[1]) / 2; return A.mir ? s * clamp(PI / 2, A[0], A[1]) : A[0] < 0 && A[1] > 0 ? 0 : c > 2.6 ? c : clamp(Math.sign(c) * PI / 2, A[0], A[1]); },
+  stow(m, guns, dt, cur) {
+    const go = (o, y, x) => { const R = o.rotation, k = dt ? 1 - Math.exp(-dt * 5) : 1; R.set(lerp(R.x, x, k), R.y + (y - R.y) * k, 0, 'YXZ'); };
+    for (const g of guns) { const N = m.mnt?.[g]; if (N) { if (g !== cur) for (const e of N) go(e.g, this.rest(e.arc || SIDEARC), -.06); continue; } const n = GUNMESH[g], A = GUNS[g].arc; if (!n || !A || g === 'xm20' || GUNS[g].dip || n === GUNMESH[cur] && !A.mir) continue; for (const s of A.mir ? [1, -1] : [1]) { const o = m[A.mir ? n + (s > 0 ? 'L' : 'R') : n]; if (o && !(g === cur && s === this.face)) go(o, this.rest(A, s), g === 'h105' || g === 'how1' ? 0 : -.06); } }
+  },
   ammo(ac, g) { return (ac.ammo ||= {})[g] || 0; },
   // hardpoints that feed a weapon, and the spot the next store comes off (ammo already counted down)
   posts(h, g) { return h.model.stations?.filter(q => q.g === g) || []; },
@@ -39,7 +47,7 @@ const Weapons = {
   // where a store released now would land
   fall(p0, v0) { const p = p0.clone(), v = v0.clone(); let t = 0; for (; t < 22; t += .05) { v.y -= GRAV * .05; p.addScaledVector(v, .05); if (World.surf(p.x, p.z) > p.y) break; } p.t = t; return p; },
   update(dt, h, fire, first) {
-    this.cd -= dt; this.tagT -= dt; this.scan = (this.scan || 0) - dt; const g = this.cur(h), dk = h.model.bay; if (h.model.hyg || this.sv) this.spin(dt, h, g, fire); h.model.gunOut = g === 'xm20' && !h.dead; if (dk && dk.q && dk.q !== g) dk.q = 0; if (dk && dk.q && Bays.ready(h)) { fire = first = true; dk.q = 0; } this.bay = approach(this.bay, g && (GUNS[g].drop && h.model.bombBay || GUNS[g].dip) ? 1 : 0, dt * 1.2); if (!g || h.dead) { this.lock = null; return; } const G = GUNS[g], ac = h.ac, cam = Engine.cam, cd = cam.getWorldDirection(V3()); this.crew(dt, h, G.crew && (fire || Gunner.on) ? g : null);
+    this.cd -= dt; this.tagT -= dt; this.scan = (this.scan || 0) - dt; const g = this.cur(h), dk = h.model.bay; if (!h.dead) { this.stow(h.model, h.pf.guns, dt, g); if (h.ac.safe && first && h.pf.guns.length && !Gunner.on) bus.emit('note', `Weapons are stowed. ${keyName(bind('weapon'))} brings them out`); } if (h.model.hyg || this.sv) this.spin(dt, h, g, fire); h.model.gunOut = g === 'xm20' && !h.dead; if (dk && dk.q && dk.q !== g) dk.q = 0; if (dk && dk.q && Bays.ready(h)) { fire = first = true; dk.q = 0; } this.bay = approach(this.bay, g && (GUNS[g].drop && h.model.bombBay || GUNS[g].dip) ? 1 : 0, dt * 1.2); if (!g || h.dead) { this.lock = null; return; } const G = GUNS[g], ac = h.ac, cam = Engine.cam, cd = cam.getWorldDirection(V3()); this.crew(dt, h, G.crew && (fire || Gunner.on) ? g : null);
     let o = h.p.clone(), d; const A = this.arc(h, g), MN = h.model.mnt?.[g];
     if (G.drop) { const m = g === 'mine' ? this.mz(h, 'mineL') : h.model.muzzles[g] ? this.mz(h, g) : this.posts(h, g).length ? h.world(V3(0, this.posts(h, g)[0].p.y - h.cg, this.posts(h, g)[0].p.z)) : this.mz(h, h.model.muzzles[g + 'L'] ? g + 'L' : 'bay'), f = this.fall(m, h.v); this.fallT = f.t; this.aim.copy(f); this.arcOk = true; if (this.scan <= 0) { this.scan = .12; if (G.water) { this.lock = Navy.near(f); } else { let b = null, bd = G.lock ? 260 : 42; for (const t of this.foes()) { const c = this.at(t), q = hyp(c.x - f.x, c.z - f.z); if (q < bd && (t.p || !b || !b.p)) { bd = q; b = t; } } this.lock = b; } } }
     else if (G.free) { this.arcOk = true; h.dir(0, 0, -1, this.aim).setY(0).normalize().multiplyScalar(420).add(h.p); if (this.scan <= 0) { this.scan = .3; this.lock = Navy.seek(h.p, 1500); if (h.pf.reach) { this.scan = 1; const q = Kami.pick(h, this.lock); this.far = q; if (q) this.aim.copy(q.p); } } if (h.pf.reach && this.far) this.aim.copy(this.far.p); }
