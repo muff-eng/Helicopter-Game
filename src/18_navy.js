@@ -29,7 +29,7 @@ const Navy = {
   desc(q, f, t) {
     if (SPEC[q.sp]) return SPEC[q.sp].desc(q, f, t); const S = keyName(bind('sys')), n = q.nv; return {
       awacs: `Friendly armor and infantry are pushing through hostile ground near ${t}. Circle the battlefield with a radar, look at each target and fire the designator to tag it. Friendly guns engage whatever you tag while your data link holds. The fewer losses they take, the better the fee.`,
-      sam: `${n.s?.length} radar-guided missile sites are closing the airspace around ${t}. Stay low to keep under the radar, press ${S} to jam, then pop up and destroy the radar and launcher at each site.`,
+      sam: `${n.s?.length} radar-guided missile sites are closing the airspace around ${t}. ${q.need === 'mq' ? `Keep the C-17 well back, launch the MQ-84K with ${S} and send it in low. Its shape halves the range at which radar finds it. Destroy the radar and launcher at each site.` : `Stay low to keep under the radar, press ${S} to jam, then pop up and destroy the radar and launcher at each site.`}`,
       jamesc: `A transport helicopter must get from ${f} to ${t} past ${n.s?.length} radar sites. Stay within ${UN.di(900).join(' ')} of it and press ${S} to jam whenever a radar locks on. Destroying the sites also works.`,
       asw: `${n.n} hostile submarines are closing on the carrier group. Press ${S} to drop sonobuoys around a contact, or lower a dipping sonar with ${keyName(bind('hookDn'))} for an exact fix, then drop a torpedo near the contact before they reach firing range.`,
       boats: `${n.n} armed boats are running at the carrier group. Sink them before they do serious damage.`,

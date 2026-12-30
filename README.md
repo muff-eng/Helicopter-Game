@@ -2,7 +2,7 @@
 
 A 3D cargo helicopter simulator in one HTML file. Open `index.html` in a desktop browser with WebGL 2. No server, install or network connection is needed.
 
-You start with a worn UH-60 that can only carry cargo on the hook. Take contracts, fly the load, get paid, keep the aircraft alive, and work up to a refurbished cabin, a CH-47, a CH-53, an MH-60R, a V-22, an MH-6, an AH-64, the four-fan CH-180L, a C-130J Hercules and armed variants.
+You start with a worn UH-60 that can only carry cargo on the hook. Take contracts, fly the load, get paid, keep the aircraft alive, and work up to a refurbished cabin, a CH-47, a CH-53, an MH-60R, a V-22, an MH-6, an AH-64, the four-fan CH-180L, a C-130J Hercules, a C-17 Globemaster and armed variants.
 
 ## First flight
 
@@ -82,6 +82,10 @@ The mountains are shaped by a water-erosion simulation that runs while the game 
 | C-130J Upgrade I, Super Hercules | 500 | 200 | 86,046 lb | 52,304 lb | 0 (more with a ramp gun, Sidewinders or MOAB) |
 | C-130J Upgrade II, AC-130 | 500 | 300 | 101,490 lb | 46,700 lb | 10 |
 | C-130J Upgrade III, EC-130 | 500 | 200 | 90,458 lb | 28,020 lb | 4 |
+| C-17 Globemaster | 400 | 200 | 277,000 lb | 170,900 lb | 0 |
+| C-17 Upgrade I, Globe-sprinter | 300 | 200 | 263,150 lb | 175,172 lb | 0 |
+| C-17 Upgrade II, FORT | 450 | 250 | 304,700 lb | 179,445 lb | 2 |
+| C-17 Upgrade III, Offensive Conversion | 400 | 200 | 290,850 lb | 128,175 lb | 10 |
 
 Each row is the aircraft with that one package on.
 
@@ -125,18 +129,31 @@ The Hercules is an airplane, so it lives at airports. Buying it parks it at the 
 - **Upgrade II** has a forward and a rear gun mount on the left side, plus a middle one when the other two are light enough. The pylons take 4 Hellfires, 2 Mavericks, a Harpoon, a HARM or a pod that controls three drones. Fly a left-hand circle around the target, or press `Y` and let the AI pilot do it.
 - **Upgrade III** carries two jamming pods. `3` switches between **Blanket**, where each pod blinds up to five targets, and **Focus**, where they work on one target until it is yours to turn on the enemy or shut down. Look at a target and fire to select it, and press `U` to jam.
 
+## The C-17 Globemaster
+
+The rival of the Hercules: three times its weight, more than three times its payload and four and a half times its price. It handles like the Hercules, and the takeoff, landing and autopilot keys are the same. The model is built to the published size: 174 ft long, 169 ft 10 in across the winglets and 55 ft 1 in tall. Give it room when you taxi and turn.
+
+- **Bay**: 102 seats or 170,900 lb. The floor is wide enough for tracked armor and folded helicopters, and narrow vehicles such as Humvees park side by side in two lanes. `L` loads the next one until the floor or the payload is full. The side seats fold up by themselves.
+- **Base gear**: a refueling pod under each wing and twelve heavy JATO bottles. Four burn per press of `O`, so there are three boosts per load.
+- **Upgrade I, Globe-sprinter** has bigger engines: about 100 knots more top speed and a shorter takeoff.
+- **Upgrade II, FORT** has a longer bay and cockpit, drop tanks and two weapons that run themselves. The laser turret tracks an incoming missile and burns out its seeker, so it flies wide or blows up early. The 23 mm flak turret folds out of the belly against aircraft, helicopters, drones and missiles, never against the ground. `U` holds its fire.
+- **Upgrade III, Offensive Conversion** gives the bay one of three fits, and each takes all the cargo space.
+  - **Drone center**: 25 suicide drones that you fly yourself and 50 loitering munitions, both launched from any distance.
+  - **Munition bay**: a front, a middle and a rear gun on the left side. Every position takes a twin 14.5 mm LR, a 27 mm rapid fire, a GAU-8, a 30 mm or a 40 mm PER. The rear one also takes 90 mm twin cannons or a 155 mm howitzer.
+  - **MQ-84K**: a delta wing strike drone. `U` slides it off the ramp, rockets bring it up to speed while its wings and fins unfold, and then you fly it. Its bay holds 2 250 lb bombs and 2 Sidewinders, 4 250 lb bombs, 2 500 lb guided bombs, 6 Hellfires, 4 Mavericks or 4 Sidewinders. `U` again sends it home to the ramp, where the crew loads it again: three more loads ride in the C-17. The AI pilot flies the C-17 meanwhile.
+
 ## VIP vehicle transport
 
 A wealthy investor buys cars that arrive at the four international airports: Audi R8s, Dodge Vipers and classic Mustang fastbacks, in different colours. Fly them to Halcyon Estate, a private airstrip and mansion in the west.
 
-- Park on the stand and press the load key. A C-130 with a clear bay takes all three: they drive in one after another. The CH-180L transport fit takes two per trip.
+- Park on the stand and press the load key. A C-130 or a C-17 with a clear bay takes all three: they drive in one after another. The CH-180L transport fit takes two per trip.
 - At the estate the load key drives them out to marked bays in front of the car gallery.
 - The cars are chained down but not armored. Hard landings, steep banks and high g scratch them, and the fee drops with their condition.
 - Cars stay aboard in a saved game. If you unload somewhere else, they wait there for you.
 
 ## Army vehicles
 
-Nineteen army vehicles can ride inside the C-130 or the CH-180L transport fit, or hang from a hook that is strong enough. Land near one and press `L`. Short ones ride two at a time: press `L` again while another waits behind the ramp. The C-130 bay is too narrow for tracked armor and folded helicopters.
+Nineteen army vehicles can ride inside the C-17, the C-130 or the CH-180L transport fit, or hang from a hook that is strong enough. Land near one and press `L`. Short ones ride two at a time: press `L` again while another waits behind the ramp. The C-130 bay is too narrow for tracked armor and folded helicopters.
 
 Once you set one down it goes to work by itself. `4` switches everyone between **Attack**, **Follow me** and **Hold here**.
 
@@ -176,6 +193,8 @@ Three contracts end in a battle: **Light armor to the fight**, **Stryker assault
 | RAH-66 | 30 | 30 |
 | CH-180L | 120 | 120 |
 | C-130J | 300 | 120 |
+| C-17 | 650 (900 with FORT) | 450 (600 with FORT) |
+| MQ-84K | 25 | 25 |
 
 Totals follow published dispenser fits where there are any. How a mixed load is split between flares and chaff is a choice, and the numbers for the Comanche, which never entered service, and the fictional CH-180L are estimates. The Little Bird and the first two Kiowas have no dispensers.
 
@@ -217,9 +236,11 @@ The cruise missile drops from the belly, unfolds its wings and follows the groun
 
 The CH-180L starts with two optional 12.7 mm gatlings at the ramp. Upgrade I adds a 155 mm howitzer that replaces the bay, lowers through the belly before it fires, moves only 5 degrees and shoves the aircraft backwards (12 rounds); a side 105 mm howitzer (36 rounds) and a side 27 mm cannon, alone or together; or a ramp rack of 48 Hellfires. Upgrade II adds the tall radome, four jamming pods and the longest radar range, with jamming that lasts twice as long. Upgrade III adds 12 vertical launch cells. Each missile splits into four munitions that chase their own targets.
 
-**Remote drones** (Comanche Upgrade II, AC-130 drone pods): press `U`, or select them and fire. The AI pilot circles the aircraft in a safe area while you fly each drone from its nose camera, starting about 600 m from the target. Steer with the flight keys, stick or mouse and hit the target: the drone explodes, and the next one starts on the next target. An orange marker stays on the current target, or sits at the edge of the screen and says which way to turn. Hostiles are outlined in red, even behind trees and hills. `K` or a click detonates early, `U` returns to the aircraft, and drones that have not exploded are not used up.
+**Remote drones** (Comanche Upgrade II, AC-130 drone pods, C-17 drone center): press `U`, or select them and fire. The AI pilot circles the aircraft in a safe area while you fly each drone from its nose camera, starting about 600 m from the target. Steer with the flight keys, stick or mouse and hit the target: the drone explodes, and the next one starts on the next target. An orange marker stays on the current target, or sits at the edge of the screen and says which way to turn. Hostiles are outlined in red, even behind trees and hills. `K` or a click detonates early, `U` returns to the aircraft, and drones that have not exploded are not used up.
 
 `U` works the mission system: it jams radars in a radar fit and drops a sonobuoy in a submarine hunter fit, and on a Comanche or a Hercules with drone pods it starts a remote drone, or on the Comanche takes over a flying cruise missile. `F` lowers the dipping sonar.
+
+The C-17's munition bay fires sideways like the AC-130: fly a left-hand circle, or press `Y` and let the AI pilot fly it. The 40 mm PER fires 90 rounds a minute, reaches further than any other gun and does great damage, but only when it hits directly. The 155 mm howitzer pushes the whole aircraft sideways and has the largest blast of any gun.
 
 ## Radar, naval and strike contracts
 
@@ -247,15 +268,21 @@ The CH-180L starts with two optional 12.7 mm gatlings at the ramp. Upgrade I add
 | Linked submarine hunt | Comanche Upgrade II | Find submarines and have ship drones drop the torpedoes |
 | Bunker breaker, Command ship strike | Comanche cruise missile bay | Break a target only the cruise missile can hurt |
 | Cruise missile trials | Comanche cruise missile bay | Fly the missile by hand through gates and into a target |
-| Tanker track | Hercules refueling set | Fly a steady track while helicopters take fuel from your hoses |
+| Tanker track | Hercules refueling set or C-17 | Fly a steady track while helicopters take fuel from your hoses |
 | Tunnel complex strike | MOAB | Collapse a tunnel system nothing else can reach |
 | Gunship raid, Armor park raid, Overwatch orbit, Road interdiction | AC-130 | Circle and work the side guns |
 | Radar seizure | EC-130 | Take over an air defence site and hold it until ground troops arrive |
 | Fleet blackout | EC-130 | Blind a group of warships while they are attacked |
 | Strike package escort, Air defense suppression | EC-130 | Keep radars blind for friendly aircraft |
 | Airborne command post | EC-130 | Direct a ground battle from above |
-| Light armor to the fight, Stryker assault, Heavy armor to the fight | C-130, CH-180L | Bring army vehicles to an airfield under threat, then support their attack |
-| VIP vehicle transport | C-130, CH-180L | Fly collector cars from an international airport to a private airstrip |
+| Light armor to the fight, Stryker assault, Heavy armor to the fight | C-17, C-130, CH-180L | Bring army vehicles to an airfield under threat, then support their attack |
+| Armored platoon, Stryker brigade, folded helicopter and convoy airlifts, Abrams rapid deployment | C-17 | Load several vehicles in one flight and drive them out at the other end |
+| Battalion deployment, Theater resupply, Outsize freight charter, Data center move, Regional evacuation | C-17 | Loads that only the biggest bay can take |
+| Contested airlift | C-17 FORT | Fly armor past missile sites and attack drones and let the turrets deal with them |
+| Stand-off drone raid, Long-range armor hunt | C-17 drone center | Strike from far outside their reach |
+| Unmanned air defense strike, Delta wing strike | C-17 with the MQ-84K | Fly the drone in while the Globemaster stays away |
+| Mothership fire support | C-17 munition bay | Circle and work the side guns |
+| VIP vehicle transport | C-17, C-130, CH-180L | Fly collector cars from an international airport to a private airstrip |
 
 ## Work made for each aircraft
 

@@ -6,7 +6,7 @@ Object.assign(CARGO, {
 });
 Object.assign(VBAY, { r8: 1, viper: 1, stang: 1 }); Object.assign(NEED_TXT, { veh: 'Needs a clear bay and ramp for vehicles' }); PLANE_SP.vip = 1;
 CUST.vance = ['Vance Private Collection', 'civ', []];
-const Vw = q => q.sp === 'push' ? 'vehicle' : 'car'; // what a contract calls its vehicles
+const Vw = q => q.sp === 'push' || q.sp === 'lift' ? 'vehicle' : 'car'; // what a contract calls its vehicles
 const Vip = {
   // three free places in a row on the apron behind the parking stand, noses toward the aircraft
   row(s, W = 4.2) {
@@ -28,10 +28,10 @@ const Vip = {
 SPEC.vip = {
   civ: 1, R: 1e9, c: q => LOC[q.from],
   setup(q, k, r) { const D = this2(LOC[q.from], LOC[q.to]) / 1000, M = ['r8', 'viper', 'stang'].sort(() => r() - .5), n = k.cars || 3; if (r() < .3) M[2] = M[0]; q.nv = { c: M.slice(0, n).map(ty => ({ ty, m: Math.round(r.range(...CARGO[ty].m) / 10) * 10, r: r(), st: 'pad', dmg: 0 })) }; q.dist = D; return 9000 + n * (5200 + D * 330); },
-  desc(q, f, t) { const l = q.nv.c.map(c => CARGO[c.ty].n), a = l.map(n => (/^[AEIOU]/.test(n) ? 'an ' : 'a ') + n), n = l.length; return `${n > 1 ? `${['', '', 'Two', 'Three'][n]} cars have` : 'A car has'} just been shipped in to ${f}: ${n > 1 ? a.slice(0, -1).join(', ') + ' and ' + a[n - 1] : a[0]}. Fly ${n > 1 ? 'them' : 'it'} to the private airstrip at ${t} for a wealthy investor. The C-130 carries all three at once, the CH-180L two. Knocks and hard landings come off the fee.`; },
+  desc(q, f, t) { const l = q.nv.c.map(c => CARGO[c.ty].n), a = l.map(n => (/^[AEIOU]/.test(n) ? 'an ' : 'a ') + n), n = l.length; return `${n > 1 ? `${['', '', 'Two', 'Three'][n]} cars have` : 'A car has'} just been shipped in to ${f}: ${n > 1 ? a.slice(0, -1).join(', ') + ' and ' + a[n - 1] : a[0]}. Fly ${n > 1 ? 'them' : 'it'} to the private airstrip at ${t} for a wealthy investor. An airplane carries all three at once, the CH-180L two. Knocks and hard landings come off the fee.`; },
   spawn(q, n, N) {
     const s = Sites.map[q.from], row = [0, 1, 2].map(i => Vip.at(q, i)), h = Game.heli; N.L = n.c.map((c, i) => { if (c.st === 'lost') return null; const L = new Load(c.ty, c.m, c.r), p = c.st === 'done' ? Vip.bay(q, i) : c.st === 'field' && c.x !== undefined ? c : row[i % 3]; L.vc = c; L.vq = q; L.noh = 1; L.dmg = c.dmg; L.place(p.x, p.z, p.yaw || 0); L.rig.visible = false; return L; });
-    N.L.forEach(L => { if (L?.vc.st !== 'bay') return; if (h.pf.veh && VBay.room(h, L)) VBay.put(h, L); else L.vc.st = 'pad'; }); const e = row[2], y = e.yaw, m = People.make(q.sp === 'push' ? 'soldier' : 'worker', e.x + Math.cos(y) * 3.4, e.z - Math.sin(y) * 3.4, { busy: 1 }); m.q = q; m.yaw = y + PI / 2; N.pp.push(m);
+    N.L.forEach(L => { if (L?.vc.st !== 'bay') return; if (h.pf.veh && VBay.room(h, L)) VBay.put(h, L); else L.vc.st = 'pad'; }); const e = row[2], y = e.yaw, m = People.make(q.sp === 'push' || q.sp === 'lift' ? 'soldier' : 'worker', e.x + Math.cos(y) * 3.4, e.z - Math.sin(y) * 3.4, { busy: 1 }); m.q = q; m.yaw = y + PI / 2; N.pp.push(m);
   },
   cars(q, n, N, dt, h) {
     n.c.forEach((c, i) => {
