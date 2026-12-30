@@ -38,7 +38,7 @@ class Heli {
     const ac = this.ac, pf = this.pf, p = this.p, v = this.v, w = this.w, q = this.q, ai = this.hold && this.hold.mode === 'ai', asst = settings.assist !== 'manual' || ai; const c = ac.cond, t = U.time.value;
     // engines
     const has = this.eng && ac.fuel > 0; const spool = has ? .16 * lerp(.6, 1, c.engine / 100) : -.05 - this.coll * .16 + clamp(-v.y * .02, 0, .3); this.rpm = clamp(this.rpm + spool * h * (has && this.rpm > .97 ? (1 - this.rpm) * 30 : 1), 0, 1);
-    this.mass = pf.empty + pf.crew + ac.fuel + (ac.cabinKg || 0); const m = this.mass, up = this.dir(0, 1, 0, _a), wind = Weather.wind(p, t, _b); const va = _c.copy(v).sub(wind), vl = _d.copy(va).applyQuaternion(_q.copy(q).invert()); const vh = hyp(vl.x, vl.z); this.ias = -vl.z; this.agl = p.y - this.cg - Math.max(SEA, Col.floor(p.x, p.z, p.y));
+    this.mass = pf.empty + pf.crew + ac.fuel + (ac.cabinKg || 0) - (pf.jato ? JATO.gone(ac, this.jd) : 0); const m = this.mass, up = this.dir(0, 1, 0, _a), wind = Weather.wind(p, t, _b); const va = _c.copy(v).sub(wind), vl = _d.copy(va).applyQuaternion(_q.copy(q).invert()); const vh = hyp(vl.x, vl.z); this.ias = -vl.z; this.agl = p.y - this.cg - Math.max(SEA, Col.floor(p.x, p.z, p.y));
     const rho = 1 - Math.max(0, p.y) / pf.hotK, Tm = pf.tmax * rho * pf.eff * this.rpm * this.rpm, vk = vh / pf.vne; let ind = 1 - .34 * sstep(5, 30, vh); ind *= 1 - .17 * Math.exp(-Math.max(0, this.agl) / (pf.R * .55)); const par = .34 * vk * vk * vk, clb = clamp(v.y * .017, -.16, .35);
     // vortex ring state: fast vertical descent at low airspeed
     const vrs = sstep(-6.2, -9.5, v.y) * sstep(11, 5, vh) * (this.agl > 6 && has ? 1 : 0); this.vrs = vrs;
@@ -124,7 +124,7 @@ class Heli {
   release() { const L = this.load; this.mag = 0; if (!L) return null; L.held = null; L.soft = L.bottom() - Col.floor(L.p.x, L.p.z, L.p.y - L.s[1] * .4) < 2.6 ? 1.6 : 0; this.load = null; this.ten = 0; this.tenV.set(0, 0, 0); this.hook.p.copy(L.apexW(_a)); this.hook.v.copy(L.v); return L; }
   sway() { const L = this.load; if (!L) return null; const A = this.world(this.anchor, V3()), B = L.apexW(V3()), d = B.sub(A); return { x: d.x, z: d.z, y: d.y, ang: Math.atan2(hyp(d.x, d.z), -d.y) }; }
 }
-const JATO = { T: 4.2, a: .9, F: 390000 }; // one boost: seconds, and thrust as g on a light aircraft, capped in newtons for a heavy one
+const JATO = { T: 4.2, a: .9, F: 390000, kg: { ch180: 230, c130: 270 }, gone: (ac, on) => clamp(3 - (ac.ammo?.jato || 0) - (on ? 1 : 0), 0, 3) * JATO.kg[ac.type] }; // one boost: seconds, and thrust as g on a light aircraft, capped in newtons for a heavy one
 const MAGH = .95; // height of the lifting magnet, cable to face
 const w2 = V3(), w3 = V3(); const Vlen2 = v => hyp(v.x, v.z);
 

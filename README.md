@@ -109,7 +109,7 @@ The magnet lives in a well under the bay floor, behind sliding belly doors. It c
 
 Vehicles up to a battle tank also fit inside. In the transport fit, land within reach of the vehicle, wait for the ramp and press `L`: it drives in, or gets winched in if it can't drive. Press `L` again on the ground to unload. A tank contract pays the same either way.
 
-Two extras are sold separately on the **Fit** page, under Equipment. Jamming pods go on the forward fans. JATO boosters sit under the four corners of the cargo bay and point straight down; `O` fires one of three boosts.
+Two extras are sold separately on the **Fit** page, under Equipment. Jamming pods go on the forward fans. JATO boosters sit under the four corners of the cargo bay and point straight down; `O` fires one of three boosts. The spent bottles drop out of their sockets as soon as a boost is over.
 
 The 155 mm howitzer rides inside the bay and only adds drag while it is lowered. Holding fire lowers it, the mission system key (`U`) lowers or raises it by hand, and it goes back up by itself after a few seconds or near the ground.
 
@@ -120,7 +120,7 @@ The Hercules is an airplane, so it lives at airports. Buying it parks it at the 
 - **Take off**: `I` starts the engines, hold `Space` for full power, and pull back (`S`) at the lift-off speed shown on screen. Flaps and landing gear work by themselves.
 - **Fly**: `Space` and `Left Shift` move the throttle and it stays where you leave it. The nose stays where you point it. `H` is the autopilot: it holds height, heading and speed.
 - **Land**: line up with a runway and follow the guidance on screen. After touchdown hold `Left Shift` for brakes and reverse thrust. Held longer at a standstill, it backs the aircraft up.
-- **Base gear** is on the **Fit** page: an air-to-air refueling set, a MOAB that takes the whole bay, and JATO mounts (`O`).
+- **Base gear** is on the **Fit** page: an air-to-air refueling set, a MOAB that takes the whole bay, and JATO mounts (`O`), whose bottles fall off the racks when they burn out.
 - **Upgrade I** adds a ramp gun from 12.7 to 46 mm, where a bigger gun leaves less bay, and a pylon under each wing for a fuel tank or two Sidewinders.
 - **Upgrade II** has a forward and a rear gun mount on the left side, plus a middle one when the other two are light enough. The pylons take 4 Hellfires, 2 Mavericks, a Harpoon, a HARM or a pod that controls three drones. Fly a left-hand circle around the target, or press `Y` and let the AI pilot do it.
 - **Upgrade III** carries two jamming pods. `3` switches between **Blanket**, where each pod blinds up to five targets, and **Focus**, where they work on one target until it is yours to turn on the enemy or shut down. Look at a target and fire to select it, and press `U` to jam.
