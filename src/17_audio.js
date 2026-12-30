@@ -69,6 +69,11 @@ const Snd = {
     }
     const go = (q, a, k = .02) => { q.cancelScheduledValues(t); q.setTargetAtTime(a, t, k); }; go(H.r.gain, hot ? 1.1 * f.g : 0, hot ? .008 : .03); go(H.w.gain, .15 * Math.pow(v, 1.4) * f.g * (hot ? .55 : 1), .03); for (const q of [H.r.gain, H.w.gain]) q.setTargetAtTime(0, t + .14, .05); const F = 95 + 830 * Math.pow(v, 1.25) * (hot ? .955 : 1); for (const [o, k] of H.o) go(o.frequency, F * k, .025); go(H.W.frequency, 400 + 2100 * v, .03);
   },
+  // small electric propeller drone, heard from its own camera
+  drone(v, p) {
+    if (!this.on) return; const c = this.c, t = c.currentTime, f = this.far(p); let H = this.dr; if (!H) { const g = c.createGain(), b = c.createBiquadFilter(); g.gain.value = 0; b.type = 'bandpass'; b.frequency.value = 900; b.Q.value = .6; b.connect(g); g.connect(this.fx); H = this.dr = { g, b, o: [] }; for (const [k, ty, a] of [[1, 'sawtooth', .5], [1.013, 'sawtooth', .5], [2.02, 'triangle', .5]]) { const o = c.createOscillator(), q = c.createGain(); o.type = ty; o.frequency.value = 180; q.gain.value = a; o.connect(q); q.connect(b); o.start(); H.o.push([o, k]); } }
+    const go = (q, a) => { q.cancelScheduledValues(t); q.setTargetAtTime(a, t, .06); }; for (const [o, k] of H.o) go(o.frequency, (110 + 130 * v) * k); go(H.b.frequency, 500 + 600 * v); go(H.g.gain, .13 * f.g); H.g.gain.setTargetAtTime(0, t + .14, .05);
+  },
   // a car being driven on or off: v = 0..1 road speed, z = [idle note, second harmonic]
   car(v, z, p) {
     if (!this.on) return; const c = this.c, t = c.currentTime, f = this.far(p); let H = this.cr; if (!H) { const g = c.createGain(), lp = c.createBiquadFilter(), am = c.createGain(), lf = c.createOscillator(), la = c.createGain(); g.gain.value = 0; lp.type = 'lowpass'; lp.Q.value = 2.2; am.gain.value = .7; la.gain.value = .3; lf.type = 'square'; lf.connect(la); la.connect(am.gain); am.connect(lp); lp.connect(g); g.connect(this.fx); H = this.cr = { g, lp, lf, o: [] }; for (const [k, ty, a] of [[1, 'sawtooth', .6], [2, 'sawtooth', .35], [3, 'square', .16]]) { const o = c.createOscillator(), q = c.createGain(); o.type = ty; o.frequency.value = 40; q.gain.value = a; o.connect(q); q.connect(am); o.start(); H.o.push([o, k]); } lf.start(); }

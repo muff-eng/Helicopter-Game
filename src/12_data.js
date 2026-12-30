@@ -216,7 +216,7 @@ const UPG = {
   ],
   rah66: [
     { id: 'ext', name: 'Upgrade I: External Upgrade', cost: 420000, tier: 3, hours: 12, opt: 'wings', d: 'Bolt-on wings with four pylons, two a side. Each one takes four Hellfires, two Mavericks, four HARMs, two Sidewinders or two Harpoons, on top of what is in the bays. 10% heavier, and the stealth is gone while the wings are on. Take them off in the hangar to get it back.', fx: p => { p.ext = 1; p.tmax *= 1.12; } },
-    { id: 'naval', name: 'Upgrade II: Naval Expansion', cost: 760000, tier: 4, hours: 20, d: 'A navalised airframe with sturdy landing gear and denser armor: +25 armor, 5% heavier. The commander avionics put drones launched by ships and ground units under your control without using any bay space, and the bays can be swapped for a rack of 30 sonobuoys. Opens AWACS support and submarine hunting.', fx: p => { p.radar = p.cmd = 1; p.ref = 8150; p.tmax *= 1.04; p.maintK *= 1.15; } },
+    { id: 'naval', name: 'Upgrade II: Naval Expansion', cost: 760000, tier: 4, hours: 20, d: 'A navalised airframe with sturdy landing gear and denser armor: +25 armor, 5% heavier. The commander avionics let you fly remote drones into targets from their nose camera while the AI pilot flies the aircraft, without using any bay space, and the bays can be swapped for a rack of 30 sonobuoys. Opens AWACS support and submarine hunting.', fx: p => { p.radar = p.cmd = 1; p.ref = 8150; p.tmax *= 1.04; p.maintK *= 1.15; } },
     { id: 'delta', name: 'Upgrade III: Delta Conversion', cost: 1520000, tier: 4, hours: 30, d: 'A bigger internal structure and stronger engines: +50 internals, 2,000 lb heavier, faster in every direction. The bay can now carry a folding-wing cruise missile with a 340 kg warhead and 50 km of range. It hugs the ground to its target by itself, or you fly it from its own camera.', fx: p => { p.tmax *= 1.42; p.vne *= 1.1; p.climb *= 1.12; p.burn *= 1.2; p.hotK = 6800; p.ref = 9765; p.maintK *= 1.35; } }
   ],
   ch180: [
@@ -365,7 +365,7 @@ const GUNS = {
   harm: { name: 'HARM', cap: 2, cost: 9800, rate: 1.5, dmg: 760, blast: 9, lock: .5, arc: [-1, 1, -1, .5], vm: 520, ac: 340, only: 'radar', rng: 5200, look: 'HARMs only follow radars. Point the nose at one' },
   aim9: { name: 'Sidewinder', cap: 2, cost: 5200, rate: .9, dmg: 420, blast: 8, lock: .5, arc: [-1, 1, -1, .9], vm: 560, ac: 420, only: 'air', rng: 3800, look: 'Sidewinders only follow aircraft and drones. Point the nose at one' },
   harp: { name: 'Harpoon', cap: 4, cost: 14500, rate: 2, dmg: 1700, blast: 14, lock: .5, arc: [-1, 1, -1, .5], vm: 270, ac: 150, only: 'ship', rng: 6200, look: 'Harpoons only follow ships. Point the nose at one' },
-  link: { name: 'Linked drones', cap: 8, cost: 2600, rate: .5, dmg: 860, blast: 8, lock: .4, arc: [-PI, PI, -1.5, .7], rng: 4200 },
+  link: { name: 'Remote drones', cap: 8, cost: 2600, rate: .5, dmg: 1400, blast: 15, lock: .4, arc: [-PI, PI, -1.5, .7], rng: 4200 },
   cruise: { name: 'Cruise missile', cap: 1, cost: 64000, rate: 2, dmg: 5200, blast: 42, lock: .3, arc: [-1.2, 1.2, -1.2, .6], rng: 7000, look: 'Point the nose nearer the target' },
   ewp: { name: 'Jamming pods', tool: 1, ew: 1, lock: .3, arc: [-PI, PI, -1.5, .7], rng: 9000 }, tag: { name: 'Target designator', tool: 1, lock: .3, arc: [-PI, PI, -1.5, .7] },
   buoy: { name: 'Sonobuoys', cap: 25, cost: 160 }, jato: { name: 'JATO boosts', cap: 3, cost: 5200 },

@@ -17,7 +17,7 @@ const Testing = {
   drop(k) { const h = Game.heli, C = CARGO[k], p = this.spot(AIR[h.ac.type].big ? 42 : 26, 10); if (!p) return 'No flat ground ahead for a load'; const L = new Load(k, Math.round(lerp(...C.m, .6) / 10) * 10, .4); L.place(p.x, p.z, h.yaw + .4); L.tst = 1; return `${wt(L.mass)} ${C.n} set down ahead of you`; },
   clear() { if (Game.job?.veh) VBay.stop(); for (const e of [...Encounter.all]) if (!e.o.job) e.end(); for (const L of [...Load.all]) if (L.tst) { if (Game.heli?.load === L) Game.heli.release(); if (Game.heli?.vbs.includes(L)) VBay.free(Game.heli, L); L.remove(); } return 'Range cleared'; },
   heal() { const h = Game.heli, a = h.ac; for (const [c] of COMPS) a.cond[c] = 100; a.hpf = a.arf = 1; a.dmgVis = 0; a.since = 0; a.fuel = h.pf.fuelCap; Career.arm(a, 1); Weapons.stores(h); return 'Repaired, refuelled and rearmed'; },
-  go(id) { const h = Game.heli; if (h.load) h.release(); if (Game.job?.veh) VBay.stop(); Game.towOut(); Gunner.stop(); const s = Sites.map[id], z = h.pf.plane ? s.plane : Game.nearPad(s); if (!z) return `${LOC[id].name} has no runway for the Hercules`; h.hold = null; h.place(z.x, z.z, h.pf.plane ? z.yaw : h.yaw); h.ac.loc = null; h.eng = false; h.rpm = 0; Game.job = null; return `Moved to ${LOC[id].name}`; }
+  go(id) { const h = Game.heli; if (h.load) h.release(); if (Game.job?.veh) VBay.stop(); Game.towOut(); Gunner.stop(); Kami.clear(); const s = Sites.map[id], z = h.pf.plane ? s.plane : Game.nearPad(s); if (!z) return `${LOC[id].name} has no runway for the Hercules`; h.hold = null; h.place(z.x, z.z, h.pf.plane ? z.yaw : h.yaw); h.ac.loc = null; h.eng = false; h.rpm = 0; Game.job = null; return `Moved to ${LOC[id].name}`; }
 };
 Object.assign(UI, {
   t_test() {

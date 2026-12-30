@@ -191,7 +191,9 @@ The cruise missile drops from the belly, unfolds its wings and follows the groun
 
 The CH-180L starts with two optional 12.7 mm gatlings at the ramp. Upgrade I adds a 155 mm howitzer that replaces the bay, lowers through the belly before it fires, moves only 5 degrees and shoves the aircraft backwards (12 rounds); a side 105 mm howitzer (36 rounds) and a side 27 mm cannon, alone or together; or a ramp rack of 48 Hellfires. Upgrade II adds the tall radome, four jamming pods and the longest radar range, with jamming that lasts twice as long. Upgrade III adds 12 vertical launch cells. Each missile splits into four munitions that chase their own targets.
 
-`U` works the mission system: it jams radars in a radar fit and drops a sonobuoy in a submarine hunter fit, and on a Comanche it calls linked drones or takes over a flying cruise missile. `F` lowers the dipping sonar.
+**Remote drones** (Comanche Upgrade II, AC-130 drone pods): press `U`, or select them and fire. The AI pilot circles the aircraft in a safe area while you fly each drone from its nose camera, starting about 600 m from the target. Steer with the flight keys, stick or mouse and hit the target: the drone explodes, and the next one starts on the next target. Hostiles are outlined in red, even behind trees and hills. `K` or a click detonates early, `U` returns to the aircraft, and drones that have not exploded are not used up.
+
+`U` works the mission system: it jams radars in a radar fit and drops a sonobuoy in a submarine hunter fit, and on a Comanche or a Hercules with drone pods it starts a remote drone, or on the Comanche takes over a flying cruise missile. `F` lowers the dipping sonar.
 
 ## Radar, naval and strike contracts
 
@@ -215,7 +217,7 @@ The CH-180L starts with two optional 12.7 mm gatlings at the ramp. Upgrade I add
 | High intercept | Apache Upgrade I or Comanche | Shoot down recon drones circling far overhead before they finish |
 | Ghost reconnaissance, Coastal radar survey | Comanche without wings | Photograph radar sites without letting one lock on |
 | Corvette strike | Support 8 | Sink missile corvettes before they reach the carrier group |
-| Drone strike command, Ship-launched drone strike | Comanche Upgrade II | Steer other units' drones onto hostile positions, with a bonus for each drone kill |
+| Drone strike command, Ship-launched drone strike | Comanche Upgrade II | Fly remote drones into hostile positions, with a bonus for each drone kill |
 | Linked submarine hunt | Comanche Upgrade II | Find submarines and have ship drones drop the torpedoes |
 | Bunker breaker, Command ship strike | Comanche cruise missile bay | Break a target only the cruise missile can hurt |
 | Cruise missile trials | Comanche cruise missile bay | Fly the missile by hand through gates and into a target |

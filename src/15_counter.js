@@ -32,7 +32,7 @@ const CM = {
     for (const e of Encounter.all) if (!e.done) for (const p of e.h) if (p.ms && !p.dead && !p.fled) { const d = hyp(p.x - h.p.x, p.y - h.p.y, p.z - h.p.z); p.mcd = (p.mcd ?? 5 + rand() * 6) - dt; if (sc < 0) p.mv = p.mcd < 0 && p.mn !== 0 && h.agl > 15 && d > 240 && d < 2400 * quietK(h) && losClear(eyeOf(p), h.p); p.lk = p.mv && !this.fw ? (p.lk || 0) + dt / 2.8 : Math.max(0, (p.lk || 0) - dt * 1.4); if (p.lk > .3) { this.irl = 1; Navy.threat = Math.max(Navy.threat, 1.5); if ((this.gr = (this.gr || 0) - dt) < 0) { this.gr = .3; Snd.play('irlock'); } } if (p.lk >= 1) { p.lk = 0; p.mv = 0; p.mcd = 22 + rand() * 9; p.mn = (p.mn ?? 4) - 1; this.launch(p, h); } }
     for (const s of Shots.list) if (s.sam && s.tgt === h) { if (s.ir && s.t > .8 && !losClear(s.p, h.p)) { s.gp = s.p.clone().addScaledVector(s.v, 5).add(V3((rand() - .5) * 400, -160, (rand() - .5) * 400)); s.tgt = null; Game.note('The missile lost sight of you', 'good', 3); continue; } const d = s.p.distanceTo(h.p); Navy.threat = 2; if (d < this.ind) { this.ind = d; this.inb = s.ir ? 'flare' : 'chaff'; } }
     // whoever flies while you are on the guns looks after this, and the Hercules crew always does
-    if (Gunner.on && this.inb && this.ind < 1500 && this.cd <= 0 && !(this.as > U.time.value)) { this.as = U.time.value + 1.1; this.key(h, this.inb, 1); }
+    if ((Gunner.on || Kami.on) && this.inb && this.ind < 1500 && this.cd <= 0 && !(this.as > U.time.value)) { this.as = U.time.value + 1.1; this.key(h, this.inb, 1); }
   }
 };
 for (const t in HELI_MODEL) if (t !== 'c130') { const H = HELI_MODEL[t], b = H.build; H.build = function (ac, ...r) { return CM.mount(b.call(this, ac, ...r), ac); }; }

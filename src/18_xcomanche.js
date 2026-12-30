@@ -49,11 +49,11 @@ Object.assign(SPEC, {
   drones: {
     R: 4600, c: q => Work.mid(q.nv.t),
     setup(q, k, r, lv) { const n = Math.min(8, 4 + lv), t = Work.spread(LOC[q.to], n, 260, 500, 2100, 14, .34, Work.open); if (!t) return null; const kd = ['armor', 'launcher', 'mbt', 'technical', 'radar', 'mortar', 'armor', 'mbt'].map(k => UNIT[k] ? k : 'armor'); q.nv = { t: t.map((p, i) => [...p, 1, kd[i]]), lk: 0 }; return 18500 + n * 3600; },
-    desc: (q, f, t) => `Ships and ground batteries have attack drones ready but nobody near ${t} to steer them. Press ${keyName(bind('sys'))} to call them forward, find the ${q.nv.t.length} hostile positions, then select Linked drones and fire at each one. Every target a drone destroys adds 8% to the fee. Your own weapons count too, without the bonus.`,
+    desc: (q, f, t) => `Ships and ground batteries have attack drones ready but nobody near ${t} to steer them. Press ${keyName(bind('sys'))} to take one over near the target and fly it into one of the ${q.nv.t.length} hostile positions, outlined in red, while the AI pilot looks after the aircraft. Every target a drone destroys adds 8% to the fee. Your own weapons count too, without the bonus.`,
     spawn(q, n) { for (const p of n.t) if (p[2]) { const t = Navy.unit(q, p[3], p[0], p[1], rand() * TAU); t.u = p; t.S = null; Work.hostiles(q, p[0], p[1], 2, 18); } },
     tick(q, n, N) { for (const t of N.u) if (t.hp <= 0 && t.u[2]) { t.u[2] = 0; if (t.lk) { n.lk++; Game.note(`Drone kill. Bonus is now ${n.lk * 8}%`, 'good', 4); } Career.save(); } if (n.t.every(p => !p[2])) { const b = Math.round(q.pay * .08 * n.lk); Navy.fade(q); if (b) { q.pay += b; Career.win(q, 'All positions destroyed', [`${n.lk} drone kills`, b]); } else Career.win(q, 'All positions destroyed'); } },
     goal(q, h, G) { const c = Work.close(q.nv.t.filter(p => p[2]), h); return c && G(c.p[0], c.p[1], UNIT[c.p[3]].name, 60); },
-    parts(q, n) { return [[`Positions left ${n.t.filter(p => p[2]).length} of ${n.t.length}`, 0], [`Drone kills ${n.lk}, bonus ${n.lk * 8}%`, 0], [`${Links.free().length} drones overhead, ${Game.heli?.ac.ammo.link || 0} more on call`, 0]]; }
+    parts(q, n) { return [[`Positions left ${n.t.filter(p => p[2]).length} of ${n.t.length}`, 0], [`Drone kills ${n.lk}, bonus ${n.lk * 8}%`, 0], [`${Game.heli?.ac.ammo.link || 0} drones left`, 0]]; }
   },
   // ---------- one target only the big missile can break ----------
   cstrike: {
