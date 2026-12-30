@@ -7,7 +7,7 @@ const AIR = {
   uh60: {
     name: 'UH-60 Black Hawk', short: 'Black Hawk', price: 210000, tier: 1, sell: .45, blurb: 'Nimble, cheap to run and forgiving. The best place to learn the hook.',
     stats: ac => ({ transport: [75, 50, 10600, 9000, 0], smallarms: [75, 60, 11100, 9000, 3], attack: [75, 75, 12500, 10350, 10] })[ac.config],
-    crew: 270, fuelCap: 1080, burn: .62, tmax: 112000, R: 8.18, discs: 1, vne: 80, pMax: 24, rMax: 36, resp: 3.6, yaw: .95, climb: 9.5, I: [52000, 54000, 9500], drag: [30, 24, 3.05], hookK: 1, cab: 0, pax: 0, winch: [3, 32], wearK: 1, hotK: 4200, ref: 10600,
+    crew: 270, fuelCap: 1080, burn: .62, tmax: 112000, R: 8.18, discs: 1, vne: 80, pMax: 24, rMax: 36, resp: 3.6, yaw: .95, climb: 9.5, I: [52000, 54000, 9500], drag: [30, 24, 3.05], hookK: .8889, cab: 0, pax: 0, winch: [3, 32], wearK: 1, hotK: 4200, ref: 10600,
     comp: { rotor: 28000, tail: 12000, engine: 46000, trans: 36000, gear: 9000, fuselage: 30000, avionics: 14000, fuel: 8000, interior: 10000 }, service: 1600, refurb: 78000,
     camK: 1, body: [1.35, -4.9, 5], blades: 1.42, names: ['Mule', 'Second Wind', 'Packrat', 'Tin Goose'],
     pts: [[0, -1.0, -4.5], [0, -1.15, -2.5], [0, -1.15, 2.2], [1.1, -1.0, 0], [-1.1, -1.0, 0], [0, -.3, 9], [2.1, -.2, 8.9], [-2.1, -.2, 8.9], [0, 2.3, 10.2], [1.1, .6, 1], [-1.1, .6, 1]], hubs: [[0, 2.06, 0, 8.18]],
@@ -188,14 +188,14 @@ function pylons(p, ac) {
 const UPG = {
   uh60: [
     { id: 'interior', name: 'Refurbished interior', cost: 46000, tier: 0, hours: 5, d: 'Strips the wrecked cabin and fits liners, seats and cargo rollers. Opens the full payload to cabin freight or 11 passengers, at the same time as a sling load. Unlocks the cargo bay designer.', fx: p => { p.cab = 1; p.pax += 11; } },
-    { id: 'hook', name: 'Heavy-duty hook & winch', cost: 24000, tier: 0, hours: 2, d: 'Doubles the hook rating, so a sling load can use the whole payload allowance. Doubles winch speed.', fx: p => { p.hookK = 2; p.winchK = 2; } },
+    { id: 'hook', name: 'Heavy-duty hook & winch', cost: 24000, tier: 0, hours: 2, d: 'Raises the hook rating from 8,000 to 9,000 lb and doubles winch speed.', fx: p => { p.hookK = 2; p.winchK = 2; } },
     { id: 'stab', name: 'Load stabiliser', cost: 29000, tier: 1, hours: 2, d: 'Active hook damper. Swinging loads settle almost at once.', fx: p => { p.stab = 1; } },
     { id: 'tank', name: 'External fuel tanks', cost: 21000, tier: 0, hours: 2, d: 'Half as much fuel again in side tanks. Slightly more drag.', fx: p => { p.fuelCap += 520; p.drag[2] *= 1.05; } },
     { id: 'smallarms', name: '20 mm door cannon', cost: 68000, tier: 2, hours: 4, cfg: 'smallarms', d: 'Semi-automatic autocannon on a left-door pintle. The gunner returns fire on their own. Support 3/10, +10 armor.' },
     { id: 'attack', name: 'Attack Hawk conversion', cost: 360000, tier: 3, hours: 14, cfg: 'attack', d: 'Six hardpoints you load one by one with rockets, Hellfires, a Maverick, small bombs, gunpods or fuel, plus a five-barrel 12.7 mm gun each side. Support 10/10, 75 armor and 10,350 lb payload, at 60% more upkeep.' }
   ],
   ch47: [
-    { id: 'hook', name: 'Triple-hook heavy rig', cost: 58000, tier: 2, hours: 3, d: 'Doubles the hook rating, so a sling load can use the whole payload allowance. Doubles winch speed.', fx: p => { p.hookK = 2; p.winchK = 2; } },
+    { id: 'hook', name: 'Triple-hook heavy rig', cost: 58000, tier: 2, hours: 3, d: 'Raises the hook rating from 24,000 to 26,000 lb and doubles winch speed.', fx: p => { p.hookK = 2; p.winchK = 2; } },
     { id: 'stab', name: 'Load stabiliser', cost: 64000, tier: 2, hours: 3, d: 'Active hook damper for heavy swinging loads.', fx: p => { p.stab = 1; } },
     { id: 'tank', name: 'Long-range sponsons', cost: 52000, tier: 2, hours: 3, d: '40% more fuel in enlarged sponson tanks.', fx: p => { p.fuelCap += 1300; p.drag[2] *= 1.04; } },
     { id: 'weight', name: 'Weight reduction package', cost: 145000, tier: 2, hours: 10, d: 'Composite panels and a cleared cargo bay: 3,000 lb lighter, 4,000 lb more payload, six more seats.', fx: p => { p.empty -= 3000 * LB; p.pay += 4000 * LB; p.pax += 6; } },
@@ -213,7 +213,7 @@ const UPG = {
     { id: 're', name: 'Upgrade III: R/E Conversion', cost: 990000, tier: 4, hours: 28, d: 'Experimental: support 9/10, +15 armor, 10% heavier. Unlocks a side-mounted 46 mm cannon with rounds that steer themselves onto a locked target, a rack of 20 loitering munitions that find their own, and a second rotor that turns the aircraft into a coaxial heavy lifter.', fx: p => { p.tmax *= 1.2; p.hotK = 8200; p.maintK *= 1.4; } }
   ],
   v22: [
-    { id: 'inf', name: 'Upgrade I: Infantry Reimbursement', cost: 210000, tier: 3, hours: 10, d: 'Rebuilds the cabin and frame around troops: +3,000 lb payload, eight more seats and 25% more pay for moving soldiers. Opens battalion airlifts, emplacement support and mechanized assaults, which carry a 12,000 lb infantry fighting vehicle in the bay and put it down on the front line.', fx: p => { p.pax += 8; p.ifv = p.trp = 1; p.tmax *= 1.05; } },
+    { id: 'inf', name: 'Upgrade I: Infantry Reimbursement', cost: 210000, tier: 3, hours: 10, d: 'Rebuilds the cabin and frame around troops: +3,000 lb payload, eight more seats and 25% more pay for moving soldiers. Opens battalion airlifts, emplacement support and mechanized assaults, which carry a 3,000 lb missile buggy in the bay and put it down on the front line.', fx: p => { p.pax += 8; p.ifv = p.trp = 1; p.tmax *= 1.05; } },
     { id: 'mconv', name: 'Upgrade II: M Conversion', cost: 640000, tier: 3, hours: 20, d: 'Turns the Osprey into a gunship that fights from a distance: +30 armor, +4 support, 10% heavier. Unlocks a rack of 12 Hellfires in place of the cargo bay, a semi-automatic 20 mm cannon on each side, and a 105 mm howitzer firing out of the rear ramp with 24 rounds, or 40 with external ammunition.', fx: p => { p.tmax *= 1.13; p.maintK *= 1.25; p.ref = 38500; p.hotK = 5600; } },
     { id: 'over', name: 'Upgrade III: System Overhaul', cost: 1280000, tier: 4, hours: 30, d: 'Advanced engines, durable proprotors and composite armor: +4,000 lb payload, +50 armor, +5 support, 15% heavier. Unlocks external mounts that leave the hook and the whole bay free for cargo: a tail radar suite with five-barrel 12.7 mm gunpods, four torpedoes with sonobuoys, or gunpods with four 250 lb bombs. The four wing mounts can be loaded one by one with any cargo fit.', fx: p => { p.tmax *= 1.28; p.vne *= 1.06; p.hotK = 9500; p.maintK *= 1.4; p.wearK *= .75; p.hookK = 2; p.winchK = 1.6; p.stab = 1; p.ref = 40250; } }
   ],
@@ -542,7 +542,7 @@ const CARGO = {
   bird: { n: 'survey sensor', s: [1.2, 1, 4.2], m: [260, 420], fr: 1.2, tow: 1, mk: b => { const y = M(0xe5b52a, .4, .1); b.loft([[-2.1, .05, .05], [-1.6, .24, .24], [.8, .26, .26], [2, .1, .1]].map(q => ({ z: q[0], yb: .5 - q[1], yt: .5 + q[2], w: q[1] })), 16, y); for (let i = 0; i < 4; i++) { const a = i / 4 * TAU + PI / 4; b.box(Math.cos(a) * .32, .5 + Math.sin(a) * .32, 1.75, .5, .03, .5, MAT.black, { rz: a, c: 1 }); } b.cyl(0, .5, -.4, .27, .5, MAT.black, { rx: -PI / 2, s: 16 }); } },
   bucket: { n: 'water bucket', s: [2, 1.6, 2], m: [320, 320], fr: .1, wet: 1, mk: b => { const o = M(0xd9541e, .8, 0, PAT.canvas); b.cyl(0, 0, 0, .72, 1.5, o, { r2: 1.0, s: 24, open: 1 }); b.cyl(0, .03, 0, .7, .04, MAT.gun, { s: 24 }); b.tor(0, 1.5, 0, 1.0, .05, MAT.steel, { rx: PI / 2, s: 28 }); for (let i = 0; i < 8; i++) { const a = i / 8 * TAU; b.pipe([Math.cos(a) * .74, .02, Math.sin(a) * .74], [Math.cos(a) * 1.01, 1.5, Math.sin(a) * 1.01], .02, MAT.black, { s: 5 }); } } }
 };
-const CABIN = { parts: 'machine parts', mail: 'mail and parcels', food: 'food and dry goods', meds: 'vaccines and blood', ammo2: 'small-arms ammunition', tools: 'precision tools', batt: 'battery packs', ifv: 'infantry fighting vehicle' };
+const CABIN = { parts: 'machine parts', mail: 'mail and parcels', food: 'food and dry goods', meds: 'vaccines and blood', ammo2: 'small-arms ammunition', tools: 'precision tools', batt: 'battery packs', ifv: 'missile buggy' };
 const VEHS = {
   cargotruck: { name: 'Cargo truck', cost: 38000, tier: 0, type: 'boxtruck', color: 0xd8d6cf, d: 'Runs road-haulage jobs between connected depots on its own while you fly. Earns steady income.' },
   fueltruck: { name: 'Fuel truck', cost: 44000, tier: 1, type: 'fueltruck', color: 0xc9ccc8, d: 'Refuels your aircraft at any landing site without its own fuel, at 15% over base price.' },

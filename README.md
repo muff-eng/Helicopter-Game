@@ -153,7 +153,20 @@ A wealthy investor buys cars that arrive at the four international airports: Aud
 
 ## Army vehicles
 
-Nineteen army vehicles can ride inside the C-17, the C-130 or the CH-180L transport fit, or hang from a hook that is strong enough. Land near one and press `L`. Short ones ride two at a time: press `L` again while another waits behind the ramp. The C-130 bay is too narrow for tracked armor and folded helicopters.
+Nineteen army vehicles can ride inside the C-17, the C-130 or the CH-180L transport fit, or hang from a hook that is strong enough. Land near one and press `L`. Short ones ride two at a time: press `L` again while another waits behind the ramp. What each aircraft can move:
+
+| Aircraft | Heaviest vehicle | How |
+|---|---|---|
+| Little Bird, Apache, Comanche | None | No hook, no bay |
+| Kiowa with a hook | MRZR scout buggy | Hook, 2,000 lb (3,000 lb with the EX Conversion) |
+| Black Hawk, Seahawk | Humvee | Hook, 9,000 lb (8,000 lb before the hook upgrade) and 6,000 lb |
+| Osprey | Folded helicopter or M777 on the hook, a missile buggy in the cabin | Hook, 15,000 lb |
+| Chinook | LAV or JLTV | Hook, 26,000 lb |
+| Sea Stallion | Armored carrier or HIMARS | Hook, 36,000 lb |
+| C-130 | Humvees, JLTV, supply truck, HIMARS, towed guns, bulldozer | Bay |
+| CH-180L, C-17 | Everything, up to the Abrams | Bay, and the magnet on the CH-180L |
+
+The C-130 takes no armor, and folded helicopters are too wide and too tall for its bay.
 
 Once you set one down it goes to work by itself. `4` switches everyone between **Attack**, **Follow me** and **Hold here**.
 
@@ -254,7 +267,7 @@ The C-17's munition bay fires sideways like the AC-130: fly a left-hand circle, 
 | Fast-boat defence | Support 4 | Sink attack boats running at the carrier |
 | Column strike | Support 8 | Break up a convoy driving out of a militia outpost |
 | Sea rescue | Rescue hoist | Hoist survivors from a life raft |
-| Mechanized assault | Osprey Upgrade I | Carry a fighting vehicle and its infantry to the front, then support their attack |
+| Mechanized assault | Osprey Upgrade I | Carry a missile buggy and its infantry to the front, then support their attack |
 | Battalion airlift, Emplacement support | Osprey Upgrade I | Move large troop groups, or a gun on the hook with its crew in the cabin |
 | Tiltrotor express, Same-hour parts | Osprey | Urgent freight on a clock only a tiltrotor can beat |
 | Special operations raid | Little Bird Upgrade II | Fly operators in quietly, stand off while they set a charge, pick them up and bring them home |
@@ -275,7 +288,7 @@ The C-17's munition bay fires sideways like the AC-130: fly a left-hand circle, 
 | Fleet blackout | EC-130 | Blind a group of warships while they are attacked |
 | Strike package escort, Air defense suppression | EC-130 | Keep radars blind for friendly aircraft |
 | Airborne command post | EC-130 | Direct a ground battle from above |
-| Light armor to the fight, Stryker assault, Heavy armor to the fight | C-17, C-130, CH-180L | Bring army vehicles to an airfield under threat, then support their attack |
+| Light armor to the fight, Stryker assault, Heavy armor to the fight | C-17, CH-180L, and the C-130 for the light one | Bring army vehicles to an airfield under threat, then support their attack |
 | Armored platoon, Stryker brigade, folded helicopter and convoy airlifts, Abrams rapid deployment | C-17 | Load several vehicles in one flight and drive them out at the other end |
 | Battalion deployment, Theater resupply, Outsize freight charter, Data center move, Regional evacuation | C-17 | Loads that only the biggest bay can take |
 | Contested airlift | C-17 FORT | Fly armor past missile sites and attack drones and let the turrets deal with them |
@@ -300,7 +313,7 @@ Some customers ask for an aircraft by name. The contract board lists that work f
 | Apache | Convoy overwatch, drone swarm defence, armor park strike, target designation |
 | Comanche | Ghost reconnaissance, coastal radar survey, radar hunt, silent armor strike, drone interception, corvette strike, drone strike command, submarine hunt, bunker breaker, command ship strike, missile trials |
 | CH-180L | Mass evacuation, relief megadrop, field hospital move, whole house move, rescue submersible rush, rocket stage transfer, tracked and wheeled armor airlift, folded helicopter transport |
-| Hercules | Airport freight, machinery and vehicle airlift, armor by air, shift change, hospital transfer and evacuation flights, battalion rotation, relief and container airdrops, mass parachute drop, airtanker attacks, Humvee rotation, Stryker deployment, HIMARS rapid move, gun battery and truck company airlifts |
+| Hercules | Airport freight, machinery and vehicle airlift, shift change, hospital transfer and evacuation flights, battalion rotation, relief and container airdrops, mass parachute drop, airtanker attacks, Humvee rotation, HIMARS rapid move, gun battery and truck company airlifts |
 
 How the new kinds of work are flown:
 

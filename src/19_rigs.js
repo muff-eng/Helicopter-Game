@@ -2,6 +2,18 @@
 
 // what fits through the ramp. 1 drives itself in and out, 2 is pulled in on the cargo winch
 const VBAY = { mbt: 1, apc: 1, lav: 1, hmmwv: 1, pickup: 1, dozer: 1, mbtw: 2, howitzer: 2 };
+// Which vehicles an aircraft may take, on top of its payload rating
+const Fit = {
+  // what the real cargo hook is rated for (kg), whatever the engines could pull. Types not listed are held by payload alone
+  HOOK: { mh60r: 2722, uh60: 4082, v22: 6804, ch47: 11793, ch53: 16329 }, cap: ac => ac.type === 'oh58' ? packOf(ac)?.id === 'ex' ? 1361 : 907 : Fit.HOOK[ac.type] ?? 1e9,
+  // tracked and wheeled armor: only the big two have the floor for it
+  ARMOR: ['mbt', 'mbtw', 'm3', 'stryker', 'strmgs', 'apc', 'lav', 'mlrs', 'paladin'],
+  bay(t, ty) { return t === 'c130' && this.ARMOR.includes(ty) ? `The C-130 takes light vehicles and trucks only. The ${CARGO[ty].n} needs a bigger aircraft` : null; },
+  // contracts accepted before these limits existed can still be finished
+  old: L => { const q = L.q0 || L.vq; return !!q && !q.fit; }, max: (h, L) => Fit.old(L) ? Math.max(h.pf.hookMax, h.pf.hookOld) : h.pf.hookMax,
+  // heaviest vehicle a type can move, for the encyclopedia
+  most(t, P) { if (P.veh) return t === 'c130' ? 'Trucks and light vehicles, inside' : 'Main battle tank, inside'; if (AIR[t].plane) return 'None in this fit'; const l = Object.keys(VBAY).filter(v => !CARGO[v].car && CARGO[v].m[0] <= P.hookMax).sort((a, b) => CARGO[b].m[0] - CARGO[a].m[0]); return l.length ? `${CARGO[l[0]].n[0].toUpperCase() + CARGO[l[0]].n.slice(1)}, on the hook` : 'None'; }
+};
 const VBay = {
   get geo() { const a = Game.heli?.ac; return a?.type === 'c17' ? a.up.fort ? [6.8, 12.55, 1.63] : [6.2, 11.95, 1.63] : a?.type === 'c130' ? a.up.sup ? [6.93, 10.93, 1.05] : [4.9, 8.9, 1.05] : [4.95, 10.42, 1.47]; }, get EDGE() { return this.geo[0]; }, get FOOT() { return this.geo[1]; }, get FL() { return this.geo[2]; }, get REACH() { return Game.heli?.pf.plane ? 80 : 60; }, // ramp hinge line and foot, aft of the centre of gravity, and the height of the bay floor
   // where a vehicle's middle sits when it is stowed: a tank hangs its gun forward, so it rides near the ramp
@@ -20,7 +32,7 @@ const VBay = {
   next(h) { if (!h.vb || h.vb.vc || h.vb.tst === 2) return null; const L = this.near(h); return L && L.p.distanceTo(h.p) < 45 && this.loc(h, L).z > 0 && !this.why(h, L) && !(L.q0 && h.vb.q0 && L.q0 !== h.vb.q0) ? L : null; },
   half: L => CARGO[L.type].hl || L.s[2] / 2, name: L => CARGO[L.type].n,
   near(h = Game.heli, q) { let b = null, bd = this.REACH; for (const L of Load.all) { if (!VBAY[L.type] || L.held || L.gone || L.dead || L.vc?.st === 'done' || q && L.vq !== q || L.v.length() > .5 || Math.abs(L.p.y - h.p.y) > 9) continue; const d = hyp(L.p.x - h.p.x, L.p.z - h.p.z); if (d < bd) { bd = d; b = L; } } return b; },
-  why(h, L) { const p = h.pf, on = h.vbs.reduce((a, v) => a + v.mass, 0); if (!p.veh) return h.ac.type === 'ch180' ? 'Only the transport fit leaves the bay and ramp clear for a vehicle' : 'Too big for this aircraft'; const B = this.bay(h), s = CARGO[L.type]; if (L.s[0] > B.w || (s.th || L.s[1]) > B.h) return `The ${this.name(L)} is too ${L.s[0] > B.w ? 'wide' : 'tall'} for this bay`; if (!this.room(h, L)) return h.vbs.length > 1 ? 'The bay is full' : `No room left behind the ${this.name(h.vb)}`; if (h.ac.cabinKg > on + 1) return 'Empty the bay before loading a vehicle'; if (L.mass + on > p.cabin) return `The ${this.name(L)} is ${wt(L.mass)}: over the ${wt(p.cabin)} bay limit`; if (L.mass + on + (h.load ? h.load.mass * EXT : 0) > p.pay) return 'That would exceed the payload limit'; return null; },
+  why(h, L) { const p = h.pf, on = h.vbs.reduce((a, v) => a + v.mass, 0); if (!p.veh) return h.ac.type === 'ch180' ? 'Only the transport fit leaves the bay and ramp clear for a vehicle' : 'Too big for this aircraft'; const B = this.bay(h), s = CARGO[L.type], nf = !Fit.old(L) && Fit.bay(h.ac.type, L.type); if (nf) return nf; if (L.s[0] > B.w || (s.th || L.s[1]) > B.h) return `The ${this.name(L)} is too ${L.s[0] > B.w ? 'wide' : 'tall'} for this bay`; if (!this.room(h, L)) return h.vbs.length > 1 ? 'The bay is full' : `No room left behind the ${this.name(h.vb)}`; if (h.ac.cabinKg > on + 1) return 'Empty the bay before loading a vehicle'; if (L.mass + on > p.cabin) return `The ${this.name(L)} is ${wt(L.mass)}: over the ${wt(p.cabin)} bay limit`; if (L.mass + on + (h.load ? h.load.mass * EXT : 0) > p.pay) return 'That would exceed the payload limit'; return null; },
   // the load key: returns 1 when it has dealt with it
   key(h) {
     if (h.vb) { const n = this.more(h) || this.next(h); n ? this.start(h, n, 1) : this.start(h, h.vb, -1); return 1; } const g = Army.near(h); let L = this.near(h); if (!L && g) L = Army.back(g); if (L?.vq?.sp === 'lift') L = this.first(L.vq) || L; if (!L || !h.pf.veh && h.ac.type !== 'ch180') return 0; const cab = Game.S.jobs.find(q => { const P = q.cb || q.px; return P && (P.st === 'wait' && Game.onPad(Sites.map[q.from]) || P.st === 'aboard' && Game.dropPad(q)); }); if (cab && !(L.q0?.id === Game.S.track && !h.ac.cabinKg)) return 0;
