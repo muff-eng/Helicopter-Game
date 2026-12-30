@@ -97,7 +97,7 @@ The Osprey's nacelles tilt by themselves: it hovers like a helicopter and turns 
 - **Preview** shows a package, fit, piece of equipment or weapon on your aircraft, with the change in its stats, before you pay. Taking a weapon off a hardpoint is free.
 - Drag to look around the aircraft and scroll to zoom. The buttons underneath put it in the air or open its doors and bays.
 
-**Encyclopedia** on the main menu has every aircraft, gun, missile and bomb in 3D with a short description, its numbers and what carries it. Guns can be test fired. Guns that share a model on different aircraft share one page, such as 12.7 mm Standard, with a button for each mount.
+**Encyclopedia** on the main menu has every aircraft, ground vehicle, gun, missile and bomb in 3D with a short description, its numbers and what carries it. Guns can be test fired. Guns that share a model on different aircraft share one page, such as 12.7 mm Standard, with a button for each mount.
 
 ## The CH-180L and its magnet
 
@@ -129,10 +129,36 @@ The Hercules is an airplane, so it lives at airports. Buying it parks it at the 
 
 A wealthy investor buys cars that arrive at the four international airports: Audi R8s, Dodge Vipers and classic Mustang fastbacks, in different colours. Fly them to Halcyon Estate, a private airstrip and mansion in the west.
 
-- Park on the stand and press the load key. A C-130 with a clear bay takes all three: they drive in one after another. The CH-180L transport fit takes one per trip.
+- Park on the stand and press the load key. A C-130 with a clear bay takes all three: they drive in one after another. The CH-180L transport fit takes two per trip.
 - At the estate the load key drives them out to marked bays in front of the car gallery.
 - The cars are chained down but not armored. Hard landings, steep banks and high g scratch them, and the fee drops with their condition.
 - Cars stay aboard in a saved game. If you unload somewhere else, they wait there for you.
+
+## Army vehicles
+
+Nineteen army vehicles can ride inside the C-130 or the CH-180L transport fit, or hang from a hook that is strong enough. Land near one and press `L`. Short ones ride two at a time: press `L` again while another waits behind the ramp. The C-130 bay is too narrow for tracked armor and folded helicopters.
+
+Once you set one down it goes to work by itself. `4` switches everyone between **Attack**, **Follow me** and **Hold here**.
+
+| Vehicle | What it does |
+| --- | --- |
+| M1 Abrams | Closes in, uses cover and duels with armor |
+| M3 Bradley | Stands off, stops to launch missiles, keeps its cannon busy on the move |
+| Stryker | Drives up, drops its ramp and sends out a squad, then picks them up again |
+| Stryker gun carrier | Fires its big gun, backs off and returns from another side |
+| Gun Humvee, JLTV | Circle the target while firing |
+| Missile Humvee | Picks off vehicles from far away |
+| Avenger | Shoots down incoming missiles near it |
+| Repair Humvee | Repairs other vehicles, and your aircraft if you land beside it |
+| Ambulance | Treats wounded soldiers and brings a Stryker squad back to full strength |
+| Supply truck | Speeds up artillery reloads, refuels and rearms your aircraft |
+| MRZR scout buggy | Finds hidden targets and marks them for everyone |
+| M270, HIMARS | Fire rockets from far back, then move before reloading |
+| M109 Paladin | Digs in, fires four rounds and moves on |
+| M777 and M119 howitzers | The crew sets the gun up and fires for as long as there is a target |
+| Folded Black Hawk, folded Apache | The ground crew unfolds them, then they take off and join the fight |
+
+Three contracts end in a battle: **Light armor to the fight**, **Stryker assault** and **Heavy armor to the fight**. Bring the vehicles in, then support them until the hostile column is destroyed. You are paid even if some are lost, but you keep more of the fee when they survive.
 
 ## Countermeasures
 
@@ -228,6 +254,7 @@ The CH-180L starts with two optional 12.7 mm gatlings at the ramp. Upgrade I add
 | Fleet blackout | EC-130 | Blind a group of warships while they are attacked |
 | Strike package escort, Air defense suppression | EC-130 | Keep radars blind for friendly aircraft |
 | Airborne command post | EC-130 | Direct a ground battle from above |
+| Light armor to the fight, Stryker assault, Heavy armor to the fight | C-130, CH-180L | Bring army vehicles to an airfield under threat, then support their attack |
 | VIP vehicle transport | C-130, CH-180L | Fly collector cars from an international airport to a private airstrip |
 
 ## Work made for each aircraft
@@ -245,8 +272,8 @@ Some customers ask for an aircraft by name. The contract board lists that work f
 | Kiowa | Artillery spotting, convoy scout, trail crew shuttle, rapid response drop, plus inspections and herd counts |
 | Apache | Convoy overwatch, drone swarm defence, armor park strike, target designation |
 | Comanche | Ghost reconnaissance, coastal radar survey, radar hunt, silent armor strike, drone interception, corvette strike, drone strike command, submarine hunt, bunker breaker, command ship strike, missile trials |
-| CH-180L | Mass evacuation, relief megadrop, field hospital move, whole house move, rescue submersible rush, rocket stage transfer |
-| Hercules | Airport freight, machinery and vehicle airlift, armor by air, shift change, hospital transfer and evacuation flights, battalion rotation, relief and container airdrops, mass parachute drop, airtanker attacks |
+| CH-180L | Mass evacuation, relief megadrop, field hospital move, whole house move, rescue submersible rush, rocket stage transfer, tracked and wheeled armor airlift, folded helicopter transport |
+| Hercules | Airport freight, machinery and vehicle airlift, armor by air, shift change, hospital transfer and evacuation flights, battalion rotation, relief and container airdrops, mass parachute drop, airtanker attacks, Humvee rotation, Stryker deployment, HIMARS rapid move, gun battery and truck company airlifts |
 
 How the new kinds of work are flown:
 

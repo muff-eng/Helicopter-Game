@@ -131,7 +131,7 @@ const w2 = V3(), w3 = V3(); const Vlen2 = v => hyp(v.x, v.z);
 // Rigid slung/ground cargo
 class Load {
   constructor(type, mass, seed = .3) {
-    const d = CARGO[type]; this.type = type; this.tst = 0; this.d = d; this.mass = mass; this.s = d.s; this.p = V3(); this.v = V3(); this.w = V3(); this.q = new T.Quaternion(); this.dmg = 0; this.held = null; this.sleep = true; const [w, h, l] = d.s; this.I = V3((h * h + l * l) / 12, (w * w + l * l) / 12, (w * w + h * h) / 12).multiplyScalar(mass * 1.1); this.apex = V3(0, this.a0 = h / 2 + Math.max(1.1, Math.max(w, l) * .42), 0); this.cda = (w * h + l * h) * .5 * 1.05; this.g = new T.Group(); const b = new Builder(); b.push(0, -h / 2, 0); d.mk(b, seed); b.pop(); this.mesh = b.build(); this.g.add(this.mesh);
+    const d = CARGO[type]; this.type = type; this.tst = 0; this.d = d; this.mass = mass; this.s = d.s; this.p = V3(); this.v = V3(); this.w = V3(); this.q = new T.Quaternion(); this.dmg = 0; this.held = null; this.sleep = true; const [w, h, l] = d.s; this.I = V3((h * h + l * l) / 12, (w * w + l * l) / 12, (w * w + h * h) / 12).multiplyScalar(mass * 1.1); this.apex = V3(0, this.a0 = h / 2 + Math.max(1.1, Math.max(w, l) * .42), 0); this.cda = (w * h + l * h) * .5 * 1.05; this.g = new T.Group(); const b = new Builder(); b.push(0, -h / 2, 0); if (!d.grp) d.mk(b, seed); b.pop(); this.sd = seed; if (d.grp) { this.mesh = d.grp(); this.mesh.position.set(0, -h / 2, -(d.off || 0)); } else this.mesh = b.build(); this.g.add(this.mesh);
     const c = []; const kx = w * .44, kz = l * .4; for (const [a, e] of [[1, 1], [1, -1], [-1, -1], [-1, 1]]) c.push(V3(a * kx, h / 2, e * kz)); const lb = new Builder(); for (const q of c) lb.pipe([q.x, q.y, q.z], [0, this.apex.y, 0], .022, MAT.black, { s: 5 }); lb.tor(0, this.apex.y, 0, .1, .025, MAT.steel, { s: 12 }); this.rig = lb.build(); this.g.add(this.rig); this.cor = []; for (const x of [-1, 1]) for (const y of [-1, 1]) for (const z of [-1, 1]) this.cor.push(V3(x * w / 2, y * h / 2, z * l / 2)); Engine.scene.add(this.g); Load.all.push(this); this.mg = 0; this.mag(Load.mg);
   }
   // rigged for a lifting magnet: steel is grabbed directly, anything else hangs its slings from a steel plate
@@ -153,7 +153,7 @@ class Load {
     _q2.set(w.x * h * .5, w.y * h * .5, w.z * h * .5, 0); _q2.multiply(this.q); this.q.set(this.q.x + _q2.x, this.q.y + _q2.y, this.q.z + _q2.z, this.q.w + _q2.w).normalize(); if (!this.held) { if (nC >= 3 && v.length() < .15 && w.length() < .1) { this.st = (this.st || 0) + h; if (this.st > .5) { this.sleep = true; v.set(0, 0, 0); w.set(0, 0, 0); } } else this.st = 0; if (p.y < -40) { this.sleep = true; } }
   }
   static freeStep(h) { for (const L of Load.all) if (!L.held && !L.sleep) L.step(h, w3.set(0, 0, 0), _e.set(0, 0, 0), 0, null); }
-  remove() { this.g.removeFromParent(); this.mesh.geometry.dispose(); this.rig.geometry.dispose(); this.pl?.geometry.dispose(); Load.all = Load.all.filter(l => l !== this); }
+  remove() { this.g.removeFromParent(); this.mesh.geometry?.dispose(); this.rig.geometry.dispose(); this.pl?.geometry.dispose(); Load.all = Load.all.filter(l => l !== this); }
 }
 Load.all = []; Load.mg = 0; Load.rigAll = on => { Load.mg = on ? 1 : 0; for (const L of Load.all) L.mag(Load.mg); };
 // sling cable drawn as a sagging tube
