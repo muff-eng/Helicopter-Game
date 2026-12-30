@@ -122,7 +122,7 @@ The 155 mm howitzer rides inside the bay and only adds drag while it is lowered.
 The Hercules is an airplane, so it lives at airports. Buying it parks it at the nearest one, and the hangar pages work at any of the 13 airfields with a long runway. The tablet map shows them.
 
 - **Take off**: `I` starts the engines, hold `Space` for full power, and pull back (`S`) at the lift-off speed shown on screen. Flaps and landing gear work by themselves.
-- **Fly**: `Space` and `Left Shift` move the throttle and it stays where you leave it. The nose stays where you point it. `H` is the autopilot: it holds height, heading and speed.
+- **Fly**: `Space` and `Left Shift` move the throttle and it stays where you leave it. The nose stays where you point it. `H` holds height, heading and speed. Hold `Left Shift` with the throttle closed to open the speed brakes.
 - **Land**: line up with a runway and follow the guidance on screen. After touchdown hold `Left Shift` for brakes and reverse thrust. Held longer at a standstill, it backs the aircraft up.
 - **Base gear** is on the **Fit** page: an air-to-air refueling set, a MOAB that takes the whole bay, and JATO mounts (`O`), whose bottles fall off the racks when they burn out.
 - **Upgrade I** adds a ramp gun from 12.7 to 46 mm, where a bigger gun leaves less bay, and a pylon under each wing for a fuel tank or two Sidewinders.
@@ -131,7 +131,7 @@ The Hercules is an airplane, so it lives at airports. Buying it parks it at the 
 
 ## The C-17 Globemaster
 
-The rival of the Hercules: three times its weight, more than three times its payload and four and a half times its price. It handles like the Hercules, and the takeoff, landing and autopilot keys are the same. The model is built to the published size: 174 ft long, 169 ft 10 in across the winglets and 55 ft 1 in tall. Give it room when you taxi and turn.
+The rival of the Hercules: three times its weight, more than three times its payload and four and a half times its price. It handles like the Hercules, and the takeoff, landing and hold keys are the same. The model is built to the published size: 174 ft long, 169 ft 10 in across the winglets and 55 ft 1 in tall. Give it room when you taxi and turn.
 
 - **Bay**: 102 seats or 170,900 lb. The floor is wide enough for tracked armor and folded helicopters, and narrow vehicles such as Humvees park side by side in two lanes. `L` loads the next one until the floor or the payload is full. The side seats fold up by themselves.
 - **Base gear**: a refueling pod under each wing and twelve heavy JATO bottles. Four burn per press of `O`, so there are three boosts per load.
@@ -220,6 +220,17 @@ Totals follow published dispenser fits where there are any. How a mixed load is 
 Plug the stick in, press any button on it, then open **Flight stick** from the main or pause menu. Separate sticks, throttles and pedals work together. The game guesses a layout; **Guided setup** asks you to move each control and press a few buttons. Every axis and button can be set by hand, reversed or cleared, with a dead zone and response curve.
 
 In assisted flight the middle of the throttle holds height, forward climbs and back descends. In manual flight the throttle is the collective and takes over once it matches the current setting. In the gunner seat the stick aims the gun. The keyboard keeps working with a stick connected: a held key overrides the stick on that axis, and a collective key or hover hold takes over from the throttle until you move the lever again. Gamepads need no setup.
+
+## Autopilot
+
+A $5,000 upgrade for any aircraft, on the Upgrades page in the hangar. It stays in with every package and fit. `5` turns it on and off.
+
+- It flies to the tracked contract's next stop, or home when you have no contract, and climbs over the terrain on the way.
+- **Helicopters** take off, fly there and land on the pad. Over a sling load or a drop zone they stop and hand you the controls. They stop short of a fight.
+- **Airplanes** take off when lined up on a runway, line up at the other end, fly the approach, land and brake. They go around if the approach is bad.
+- Moving the stick gives you the controls straight away. `H` stops a helicopter in a hover.
+
+The simple hover and cruise hold on `H` is still free.
 
 ## Gunner seat
 
