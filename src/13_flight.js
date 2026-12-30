@@ -124,7 +124,7 @@ class Heli {
   release() { const L = this.load; this.mag = 0; if (!L) return null; L.held = null; L.soft = L.bottom() - Col.floor(L.p.x, L.p.z, L.p.y - L.s[1] * .4) < 2.6 ? 1.6 : 0; this.load = null; this.ten = 0; this.tenV.set(0, 0, 0); this.hook.p.copy(L.apexW(_a)); this.hook.v.copy(L.v); return L; }
   sway() { const L = this.load; if (!L) return null; const A = this.world(this.anchor, V3()), B = L.apexW(V3()), d = B.sub(A); return { x: d.x, z: d.z, y: d.y, ang: Math.atan2(hyp(d.x, d.z), -d.y) }; }
 }
-const JATO = { T: 4.2, a: .9, F: 390000, kg: { ch180: 230, c130: 270 }, gone: (ac, on) => clamp(3 - (ac.ammo?.jato || 0) - (on ? 1 : 0), 0, 3) * JATO.kg[ac.type] }; // one boost: seconds, and thrust as g on a light aircraft, capped in newtons for a heavy one
+const JATO = { T: 4.2, a: .9, F: 390000, kg: { ch180: 230, c130: 270, c17: 480 }, gone: (ac, on) => clamp(3 - (ac.ammo?.jato || 0) - (on ? 1 : 0), 0, 3) * JATO.kg[ac.type] }; // one boost: seconds, and thrust as g on a light aircraft, capped in newtons for a heavy one
 const MAGH = .95; // height of the lifting magnet, cable to face
 const w2 = V3(), w3 = V3(); const Vlen2 = v => hyp(v.x, v.z);
 
