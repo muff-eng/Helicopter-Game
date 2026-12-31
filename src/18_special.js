@@ -4,7 +4,7 @@ const quietK = h => !h ? 1 : Bays.quiet(h) ? .4 : h.pf.quiet ? .62 : 1; // how m
 const flatAt = (x, z, R = 17) => { const a = World.hAt(x, z); if (World.slope(x, z) > .1) return 0; for (let i = 0; i < 8; i++) for (const r of [R * .5, R]) if (Math.abs(World.hAt(x + Math.cos(i * PI / 4) * r, z + Math.sin(i * PI / 4) * r) - a) > r * .11) return 0; return 1; };
 const inMap = (p, m = WH - 800) => p && Math.max(Math.abs(p[0]), Math.abs(p[1])) < m;
 Object.assign(UNIT, {
-  drone: { hp: 150, armor: 0, r: 3.6, name: 'Recon drone', mk: b => { const G = M(0xb9bdbb, .55); b.loft([[-4.2, .12, -.1, .3], [-3.6, .42, -.3, .62], [-2.4, .46, -.36, .6], [1.5, .36, -.3, .34], [3.6, .2, -.1, .2]].map(([z, w, yb, yt]) => ({ z, w, yb, yt, nt: 2.4 })), 18, G); for (const q of [-1, 1]) { b.wing({ p: [q * .2, .12, -.3], c: 1.2, t: .14 }, { p: [q * 7.4, .32, .1], c: .55, t: .06 }, G); b.wing({ p: [q * .1, .1, 3.0], c: .9, t: .08 }, { p: [q * 1.7, 1.3, 3.3], c: .55, t: .05 }, G); } b.sph(0, -.4, -2.9, .26, MAT.gun, { s: 14 }); b.cyl(0, .05, 3.75, .1, .2, MAT.dsteel, { rx: -PI / 2, s: 10 }); b.box(0, -.02, 3.85, 2.2, .14, .03, MAT.black, { rz: .6 }); } }
+  drone: { hp: 150, armor: 0, r: 3.6, name: 'Recon drone', fly: 'recon', mk: b => DRONES.recon(b) }
 });
 const SPEC = {
   // ---------- special operations: put a team in quietly, wait for the charge, bring them home ----------

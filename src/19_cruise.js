@@ -19,7 +19,7 @@ const Bays = {
 // drones that ships and ground units launch. The torpedo carriers fly themselves, the rest are steered by the player (19_kami.js)
 const Links = {
   l: [], sites: ['carrier', 'brannock', 'kestrel', 'sabre', 'vulture', 'anvil'],
-  mesh: () => mkMesh(b => { const D = M(0x5e676b, .6, .1); b.loft([[-1.05, .02, -.02, .02], [-.85, .12, -.1, .09], [.4, .13, -.11, .11], [.9, .06, -.04, .07]].map(([z, w, yb, yt]) => ({ z, w, yb, yt, nt: 3 })), 16, D); b.sph(0, -.09, -.78, .085, OPTIC, { s: 14, t: 10 }); for (const q of [-1, 1]) { b.wing({ p: [q * .08, .03, -.15], c: .4, t: .05 }, { p: [q * 1.35, .06, .12], c: .2, t: .025 }, D); b.wing({ p: [q * .04, .05, .72], c: .24, t: .03 }, { p: [q * .42, .34, .85], c: .16, t: .02 }, D); } b.cyl(0, 0, .93, .05, .07, MAT.gun, { rx: PI / 2, s: 12 }); }),
+  mesh: () => droneMesh('link'),
   origin(h, sea) { let b = null, bd = 1e9; for (const k of sea ? ['carrier'] : this.sites) { const l = LOC[k], e = k === 'carrier' ? rand.pick(Sites.map.carrier.esc) : l, d = hyp(e.x - h.p.x, e.z - h.p.z); if (d < bd) { bd = d; b = { x: e.x, z: e.z, n: k === 'carrier' ? 'an escort ship' : l.name, y: Math.max(World.surf(e.x, e.z), 0) + (k === 'carrier' ? 12 : 4) }; } } return b; },
   add(h, o) { const s = this.origin(h, o.sub), m = this.mesh(), d = { p: V3(s.x, s.y, s.z), v: V3(0, 38, 0), t: 0, o: m, a: rand() * TAU, st: 'in', ...o }; Engine.scene.add(m); this.l.push(d); FX.flash(d.p, 40); for (let i = 0; i < 12; i++) FX.add(d.p.x, d.p.y, d.p.z, { vx: (rand() - .5) * 9, vy: rand() * 5, vz: (rand() - .5) * 9, s0: .8, s1: 5, l: 1.7, c: [.75, .74, .72], a: .55, t: 1, dr: 2 }); bus.emit('gun', 'rocket', d.p); return s; },
   // a Hercules pod guides three each
