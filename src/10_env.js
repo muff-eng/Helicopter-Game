@@ -15,6 +15,9 @@ const Engine = {
   applyQuality() { const q = Q(); this.sun.shadow.mapSize.set(q.shadow, q.shadow); if (this.sun.shadow.map) { this.sun.shadow.map.dispose(); this.sun.shadow.map = null; } const e = q.shadow > 3000 ? 105 : q.shadow > 1500 ? 80 : 60; const c = this.sun.shadow.camera; c.left = c.bottom = -e; c.right = c.top = e; c.near = 10; c.far = 900; c.updateProjectionMatrix(); this.shE = e; this.bloom.enabled = q.bloom; this.resize(); },
   rs: 1, resize() { const w = innerWidth, h = innerHeight, p = this.rs * (Math.min(devicePixelRatio, 2) >= 1 ? Q().pr * (settings.quality === 'high' ? 1 : Math.min(1, devicePixelRatio)) : 1); this.r.setPixelRatio(p); this.r.setSize(w, h, false); this.cmp.setPixelRatio(p); this.cmp.setSize(w, h); this.cam.aspect = w / h; this.cam.updateProjectionMatrix(); this.fin.uniforms.uAsp.value = w / h; bus.emit('resize'); },
   setNear(n) { if (this.cam.near !== n) { this.cam.near = n; this.cam.updateProjectionMatrix(); } },
+  // planes of the view and of the sun's shadow map, so things that show in neither can be left out
+  aim() { const c = this.cam, s = this.sun; c.updateMatrixWorld(); (this.fv ||= new T.Frustum()).setFromProjectionMatrix((this.m4 ||= new T.Matrix4()).multiplyMatrices(c.projectionMatrix, c.matrixWorldInverse)); s.updateMatrixWorld(); s.target.updateMatrixWorld(); s.shadow.updateMatrices(s); this.fs = s.shadow.getFrustum(); this.bs ||= new T.Sphere(); },
+  sees(x, y, z, r) { const b = this.bs; b.center.set(x, y, z); b.radius = r; if (this.fv.intersectsSphere(b)) return 1; b.radius = r + 3; return this.fs.intersectsSphere(b) ? 2 : 0; },
   render() { this.r.info.reset(); this.cmp.render(); }
 };
 
@@ -35,7 +38,7 @@ const Sky = {
         if(y>.004){ vec2 p=d.xz/(y+.09)*1.25; float n=cl(p); float th=mix(.68,.33,uCov); float a=smoothstep(th,th+.17,n); float n2=cl(p+uSun.xz*.22*(1.-uSun.y*.5)); float sh=clamp((n-n2)*3.2+.5,0.,1.); vec3 cc=mix(uCD,uCL,sh*(1.-uOver*.55)); cc+=uGlow*pow(s,8.)*.5*(1.-uOver); cc+=uFlash*vec3(.8,.85,1.)*smoothstep(.45,.7,n); float hz=smoothstep(.004,.16,y); c=mix(c,cc,a*hz*mix(.88,.99,uOver)); }
         c+=uFlash*.05; ${env ? 'c=mix(vec3(dot(c,vec3(.3,.59,.11))),c,.62);' : ''} gl_FragColor=vec4(c,1.);
         ${env ? '' : '#include <tonemapping_fragment>\n#include <colorspace_fragment>'} }` });
-    this.mesh = new T.Mesh(new T.SphereGeometry(1, 48, 32), mk(false)); this.mesh.frustumCulled = false; this.mesh.renderOrder = -10; scene.add(this.mesh); this.envS = new T.Scene(); const em = new T.Mesh(new T.SphereGeometry(10, 32, 24), mk(true)); em.frustumCulled = false; this.envS.add(em); this.lastEnv = V3(9, 9, 9);
+    this.mesh = new T.Mesh(new T.SphereGeometry(1, 48, 32), mk(false)); this.mesh.frustumCulled = false; this.mesh.renderOrder = 20; /* after everything solid, so clouds are only worked out where the sky is open */ scene.add(this.mesh); this.envS = new T.Scene(); const em = new T.Mesh(new T.SphereGeometry(10, 32, 24), mk(true)); em.frustumCulled = false; this.envS.add(em); this.lastEnv = V3(9, 9, 9);
   }
 };
 const WX = {

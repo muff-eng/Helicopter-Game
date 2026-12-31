@@ -66,7 +66,7 @@ const Terrain = {
   },
   // Quadtree of 64 x 64 meshes. A tile is split where the coarse mesh would be visibly wrong, not simply where it is close.
   build() {
-    this.farMap(); this.idx = this.index(this.NC); this.F = World.fields().map((f, i) => ({ ...f, ch: this.NC * f.c, mat: this.makeMat(i), E: null })); for (const f of this.F) this.err(f);
+    this.farMap(); this.idx = [1, 2, 4, 8, 16].map(s => this.index(this.NC, s)); this.F = World.fields().map((f, i) => ({ ...f, ch: this.NC * f.c, mat: this.makeMat(i), E: null })); for (const f of this.F) this.err(f);
     for (const [f, L] of [[this.F[0], 3], [this.F[1], 2]]) { const S = f.ch << L, n = f.W * 2 / S; for (let j = 0; j < n; j++) for (let i = 0; i < n; i++) { const x = -f.W + i * S, z = -f.W + j * S; if (f.o && Math.abs(x + S / 2) < CW && Math.abs(z + S / 2) < CW) continue; const r = this.node(f, L, x, z); r.root = 1; this.mesh(r); this.roots.push(r); } }
     this.buildFar();
   },
@@ -83,11 +83,15 @@ const Terrain = {
       }
     }
   },
-  index(n) {
-    const I = [], w = n + 1; for (let j = 0; j < n; j++) for (let i = 0; i < n; i++) { const a = j * w + i, b = a + 1, c = a + w, d = c + 1; if ((i + j) & 1) I.push(a, c, b, b, c, d); else I.push(a, c, d, a, d, b); }
-    let s = w * w; const edge = (f, flip) => { for (let i = 0; i <= n; i++) { if (i < n) { const a = f(i), b = f(i + 1), c = s + i, d = s + i + 1; flip ? I.push(a, b, c, b, d, c) : I.push(a, c, b, b, c, d); } } s += w; };
+  index(n, q) { // q: use every q-th vertex
+    const I = [], w = n + 1; for (let j = 0; j < n; j += q) for (let i = 0; i < n; i += q) { const a = j * w + i, b = a + q, c = a + w * q, d = c + q; if ((i + j) / q & 1) I.push(a, c, b, b, c, d); else I.push(a, c, d, a, d, b); }
+    let s = w * w; const edge = (f, flip) => { for (let i = 0; i < n; i += q) { { const a = f(i), b = f(i + q), c = s + i, d = s + i + q; flip ? I.push(a, b, c, b, d, c) : I.push(a, c, b, b, c, d); } } s += w; };
     edge(i => i, false); edge(i => n * w + i, true); edge(i => i * w, true); edge(i => i * w + n, false);
     return new T.BufferAttribute(new Uint16Array(I), 1);
+  },
+  // how far the ground would move if a tile were drawn with every 2nd, 4th, 8th or 16th vertex. Its shading comes from textures, so below a fraction of a pixel nothing changes on screen
+  slack(P) {
+    const n = this.NC, w = n + 1, out = [0]; for (const s of [2, 4, 8, 16]) { let m = 0; for (let j = 0; j < n; j += s) for (let i = 0; i < n; i += s) { const o = j * w + i, a = P[o * 3 + 1], b = P[(o + s) * 3 + 1], c = P[(o + w * s) * 3 + 1], d = P[(o + w * s + s) * 3 + 1], odd = (i + j) / s & 1; for (let v = 0; v <= s; v++) for (let u = 0; u <= s; u++) { const x = u / s, y = v / s, h = odd ? x + y <= 1 ? a + (b - a) * x + (c - a) * y : d + (c - d) * (1 - x) + (b - d) * (1 - y) : y >= x ? a + (c - a) * y + (d - c) * x : a + (b - a) * x + (d - b) * y, e = Math.abs(P[(o + v * w + u) * 3 + 1] - h); if (e > m) m = e; } } out.push(Math.max(m, out[out.length - 1])); } return out;
   },
   mesh(o) {
     const n = this.NC, st = 1 << o.L, w = n + 1, { H, c: CL, W, mat } = o.f, gi = (o.x0 + W) / CL, gj = (o.z0 + W) / CL, cnt = w * w + 4 * w, P = new Float32Array(cnt * 3), Nn = new Int8Array(cnt * 4), sp = st * 2 * CL;
@@ -97,7 +101,7 @@ const Terrain = {
     };
     for (let j = 0; j < w; j++) for (let i = 0; i < w; i++) put(j * w + i, i, j, 0);
     let s = w * w; const sk = 5 + (o.f.o ? 4 : 0) + o.err * 2.2 + (o.L ? 3 << o.L : 0); for (let i = 0; i < w; i++) { put(s + i, i, 0, sk); put(s + w + i, i, n, sk); put(s + 2 * w + i, 0, i, sk); put(s + 3 * w + i, n, i, sk); }
-    const g = new T.BufferGeometry(); g.setAttribute('position', new T.BufferAttribute(P, 3)); g.setAttribute('normal', new T.BufferAttribute(Nn, 4, true)); g.setIndex(this.idx); g.boundingSphere = new T.Sphere(V3(o.x0 + o.s / 2, (o.y0 + o.y1) / 2, o.z0 + o.s / 2), hyp(o.s * .7072, (o.y1 - o.y0) / 2 + sk));
+    const g = new T.BufferGeometry(); g.setAttribute('position', new T.BufferAttribute(P, 3)); g.setAttribute('normal', new T.BufferAttribute(Nn, 4, true)); g.setIndex(this.idx[0]); o.sl = this.slack(P); o.q = 0; g.boundingSphere = new T.Sphere(V3(o.x0 + o.s / 2, (o.y0 + o.y1) / 2, o.z0 + o.s / 2), hyp(o.s * .7072, (o.y1 - o.y0) / 2 + sk));
     const m = o.m = new T.Mesh(g, mat); m.receiveShadow = true; m.matrixAutoUpdate = false; m.visible = false; this.group.add(m); this.live = (this.live || 0) + 1;
   },
   // ground beyond the edge of the map: the same mountains, coarser, so the world does not stop at the border
@@ -112,7 +116,7 @@ const Terrain = {
     for (let v = 0; v < n; v++) for (let u = 0; u < n; u++) {
       const x0 = u * S * C - FAR, z0 = v * S * C - FAR; if (Math.max(Math.abs(x0 + S * C / 2), Math.abs(z0 + S * C / 2)) < WH) continue; const P = new Float32Array((C + 1) * (C + 1) * 3); let k = 0, top = -1e9;
       for (let j = 0; j <= C; j++) for (let i = 0; i <= C; i++) { const x = x0 + i * S, z = z0 + j * S, h = ht(x, z) * (1 - .92 * sstep(FAR - 2600, FAR - 200, Math.max(Math.abs(x), Math.abs(z)))); top = Math.max(top, h); P[k++] = x; P[k++] = h; P[k++] = z; } if (top < -6) continue;
-      const q = new T.BufferGeometry(); q.setAttribute('position', new T.BufferAttribute(P, 3)); q.setIndex(ix); q.computeVertexNormals(); q.computeBoundingSphere(); const m = new T.Mesh(q, mat); m.matrixAutoUpdate = false; m.receiveShadow = false; this.group.add(m);
+      const q = new T.BufferGeometry(); q.setAttribute('position', new T.BufferAttribute(P, 3)); q.setIndex(ix); q.computeVertexNormals(); q.computeBoundingSphere(); const m = new T.Mesh(q, mat); m.matrixAutoUpdate = false; m.receiveShadow = false; m.renderOrder = 15; this.group.add(m);
     }
     Relief.g = Relief.g2 = Relief.far = null;
   },
@@ -126,7 +130,8 @@ const Terrain = {
       } } show.push(o);
     };
     for (const r of this.roots) visit(r);
-    for (const o of this.shown) if (o.m) o.m.visible = false; for (const o of show) o.m.visible = true; this.shown = show;
+    for (const o of this.shown) if (o.m) o.m.visible = false; // drawn last and nearest first, so the costly ground shader only runs where the ground is really seen
+    const z = Math.tan(Engine.cam.fov * DEG / 2) / .6 * 4e-4; for (const o of show) { o.d = dist(o); const e = Math.max(.012, o.d * z); let q = 0; while (q < 4 && o.sl[q + 1] < e) q++; if (q !== o.q) o.m.geometry.setIndex(this.idx[o.q = q]); o.m.visible = true; } show.sort((a, b) => a.d - b.d); show.forEach((o, i) => o.m.renderOrder = 10 + i * .001); this.shown = show;
     if (this.live > this.CAP && now % 30 === 0) { const l = []; const walk = o => { if (o.kids) { for (const k of o.kids) walk(k); if (o.L < 4) for (const k of o.kids) if (k.m && now - k.t > 240) l.push(k); } }; for (const r of this.roots) walk(r); l.sort((a, b) => a.t - b.t); for (const o of l.slice(0, this.live - this.CAP + 40)) { o.m.geometry.setIndex(null); o.m.geometry.dispose(); o.m.removeFromParent(); o.m = null; this.live--; } }
   }
 };
@@ -181,7 +186,7 @@ const Trees = {
       s.fragmentShader = s.fragmentShader.replace('#include <normal_fragment_begin>', 'float faceDirection=1.; vec3 normal=normalize(vNormal); vec3 nonPerturbedNormal=normal;'); s.fragmentShader = s.fragmentShader.replace('#include <common>', '#include <common>\nvarying float vTrunk;').replace('#include <map_fragment>', 'if(vTrunk<.5){ vec4 t=texture2D(map,vMapUv); diffuseColor*=t; } '); s.uniforms.uAmbL = U.ambCol; s.fragmentShader = s.fragmentShader.replace('#include <common>', '#include <common>\nuniform vec3 uAmbL;').replace('#include <emissivemap_fragment>', 'totalEmissiveRadiance+=diffuseColor.rgb*uAmbL*.3;'); }; return m; };
     this.mat = patch(new T.MeshLambertMaterial({ map: this.tex, color: new T.Color(.74, .64, .8), vertexColors: true, alphaTest: .4, side: T.DoubleSide }));
     this.depthMat = patch(new T.MeshDepthMaterial({ depthPacking: T.RGBADepthPacking, map: this.tex, alphaTest: .4, side: T.DoubleSide }));
-    for (let t = 0; t < 4; t++) { const im = new T.InstancedMesh(this.geos[t], this.mat, 2600); im.instanceColor = new T.InstancedBufferAttribute(new Float32Array(2600 * 3).fill(1), 3); im.count = 0; im.castShadow = true; im.receiveShadow = true; im.customDepthMaterial = this.depthMat; im.frustumCulled = false; this.near.push(im); this.group.add(im); }
+    for (let t = 0; t < 4; t++) { const im = new T.InstancedMesh(this.geos[t], this.mat, 2600); im.instanceColor = new T.InstancedBufferAttribute(new Float32Array(2600 * 3).fill(1), 3); im.count = 0; im.castShadow = true; im.receiveShadow = true; im.customDepthMaterial = this.depthMat; im.frustumCulled = false; im.instanceMatrix.setUsage(T.DynamicDrawUsage); im.instanceColor.setUsage(T.DynamicDrawUsage); (this.all ||= []).push(new Float32Array(2600 * 20)); this.near.push(im); this.group.add(im); }
     this.bakeImpostors(renderer); this.scatter();
   },
   bakeImpostors(renderer) {
@@ -240,9 +245,12 @@ const Trees = {
     for (let j = Math.max(0, cj - w); j <= Math.min(this.NG - 1, cj + w); j++) for (let i = Math.max(0, ci - w); i <= Math.min(this.NG - 1, ci + w); i++) { const d = Math.max(0, hyp(cam.x - (i + .5) * CS + WH, cam.z - (j + .5) * CS + WH) - 724); if (d >= F) continue; const c = this.cells.get(i + j * 64); if (!c || !c.m && c.n) { todo.push([d, i, j]); continue; } c.t = now; if (!c.m) continue; c.m.visible = true; const far = d > 1900; c.m.geometry.instanceCount = far ? c.n0 : c.n; c.far = far; }
     if (todo.length) { todo.sort((a, b) => a[0] - b[0]); for (const [d, i, j] of todo) { if (performance.now() - t0 > (jump ? d < 1600 ? 1e9 : 60 : 3)) break; const c = this.cell(i, j); if (c.n && !c.m) { this.show(c); c.far = d > 1900; c.m.geometry.instanceCount = c.far ? c.n0 : c.n; } } }
     if (now % 120 === 0 && this.cells.size > 420) { const L = [...this.cells.values()].filter(c => now - c.t > 900).sort((a, b) => a.t - b.t); for (const c of L.slice(0, this.cells.size - 360)) { if (c.m) { c.m.removeFromParent(); c.m.geometry.setIndex(null); c.m.geometry.deleteAttribute('position'); c.m.geometry.dispose(); } this.cells.delete(c.k); } }
-    if (hyp(cam.x - this.lastX, cam.z - this.lastZ) < 14 && this.lastR === R) return; this.lastX = cam.x; this.lastZ = cam.z; this.lastR = R; this.bmat.uniforms.uR.value = R; const n = [0, 0, 0, 0], M = new T.Matrix4(), qn = new T.Quaternion(), Y = V3(0, 1, 0), p = V3(), s3 = V3(), col = new T.Color();
-    this.forNear(cam.x, cam.z, R + 20, (a, o) => { const x = a[o], z = a[o + 2]; if (hyp(x - cam.x, z - cam.z) > R + 16) return; const t = a[o + 3] | 0, s = (a[o + 3] - t) * 2; if (n[t] >= 2600) return; const j = (x * .37 + z * .73) % 1, jj = j < 0 ? j + 1 : j; qn.setFromAxisAngle(Y, jj * TAU); M.compose(p.set(x, a[o + 1], z), qn, s3.set(s, s, s)); const im = this.near[t]; im.setMatrixAt(n[t], M); im.setColorAt(n[t]++, col.setRGB(lerp(.82, 1.12, jj), lerp(.9, 1.02, jj), lerp(.75, .86, jj))); });
-    for (let t = 0; t < 4; t++) { const im = this.near[t]; im.count = n[t]; im.instanceMatrix.needsUpdate = true; im.instanceColor.needsUpdate = true; }
+    if (hyp(cam.x - this.lastX, cam.z - this.lastZ) < 14 && this.lastR === R) return this.pick(); this.lastX = cam.x; this.lastZ = cam.z; this.lastR = R; this.bmat.uniforms.uR.value = R; const n = [0, 0, 0, 0], M = new T.Matrix4(), qn = new T.Quaternion(), Y = V3(0, 1, 0), p = V3(), s3 = V3(), col = new T.Color();
+    this.forNear(cam.x, cam.z, R + 20, (a, o) => { const x = a[o], z = a[o + 2]; if (hyp(x - cam.x, z - cam.z) > R + 16) return; const t = a[o + 3] | 0, s = (a[o + 3] - t) * 2; if (n[t] >= 2600) return; const j = (x * .37 + z * .73) % 1, jj = j < 0 ? j + 1 : j; qn.setFromAxisAngle(Y, jj * TAU); M.compose(p.set(x, a[o + 1], z), qn, s3.set(s, s, s)); M.toArray(this.all[t], n[t] * 20); col.setRGB(lerp(.82, 1.12, jj), lerp(.9, 1.02, jj), lerp(.75, .86, jj)).toArray(this.all[t], n[t] * 20 + 16); this.all[t][n[t]++ * 20 + 19] = s; });
+    this.cnt = n; this.pick();
+  },
+  pick() {
+    for (let t = 0; t < 4; t++) { const im = this.near[t], A = this.all[t], M = im.instanceMatrix, C = im.instanceColor; let k = 0; for (let i = 0; i < this.cnt[t]; i++) { const o = i * 20, s = A[o + 19]; if (!Engine.sees(A[o + 12], A[o + 13] + 9 * s, A[o + 14], 12.5 * s)) continue; for (let j = 0; j < 16; j++) M.array[k * 16 + j] = A[o + j]; for (let j = 0; j < 3; j++) C.array[k * 3 + j] = A[o + 16 + j]; k++; } im.count = k; im.visible = k > 0; if (k) for (const [a, m] of [[M, 16], [C, 3]]) { a.clearUpdateRanges(); a.addUpdateRange(0, k * m); a.needsUpdate = true; } }
   }
 };
 

@@ -246,6 +246,10 @@ With a weapon aboard, `Y` puts you on the gun while an AI pilot flies. It takes 
 
 Every aircraft with hardpoints has its own list of stores, and each mount is picked separately on the **Fit** page, so the two sides never have to match. The support rating drops when a side carries no weapon. Every gun kicks: the mount slides back, the view jumps and the airframe takes the push, more for bigger calibers. Muzzle flash, tracers, smoke, recoil feel and sound are set per gun (`FIRE` in `src/12_data.js`, `VOICE` in `src/17_audio.js`), and rotary barrels spin up and coast down.
 
+All sound is worked out in code (`src/17_audio.js`), with no recordings. Each aircraft has its own voice in `ENGV`, and its rotor beat follows the real blade count and rotor speed of the model. Guns and explosions are built sample by sample, three takes each, a few milliseconds a frame after the first click. Direction, distance, Doppler, echo and the muffling of the cockpit are applied live, and a limiter stops loud moments from clipping.
+
+People are sculpted in `src/14_body.js` and drawn at three levels of detail. Ground tiles, trees, power-line towers and people are only drawn where the view or the sun's shadow can show them (`Engine.sees` in `src/10_env.js`).
+
 The Seahawk has four wing mounts, set to 4 Hellfires each at the start. Its fits add a bay machine gun, a 46 mm cannon whose rounds follow a locked target, 20 loitering munitions that pick their own targets, or torpedoes. The EWAR fit swaps the hook and cabin for a radome, a target designator and a jammer. The submarine hunter fit swaps them for a dipping sonar and 25 sonobuoys.
 
 The Osprey starts with a twin 14.5 mm door gun on the left that takes a third of the bay. Upgrade II adds a rack of 12 Hellfires in the bay, 20 mm cannons on both sides, or a 105 mm howitzer firing out of the ramp with 24 rounds, or 40 with the external racks. Upgrade III adds a tail radar with gunpods, torpedoes with sonobuoys, or gunpods with 250 lb bombs, and keeps the whole bay and the hook.

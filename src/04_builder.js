@@ -76,6 +76,8 @@ class Builder {
   }
   geo(g, mat, xf, flat) { if (flat && g.index) g = g.toNonIndexed(); if (flat) g.computeVertexNormals(); const p = g.attributes.position.array, n = g.attributes.normal.array; let I = g.index ? g.index.array : null; if (!I) { I = []; for (let i = 0; i < p.length / 3; i++) I.push(i); } return this.mesh(p, n, null, I, mat, xf); }
   xf(x, y, z, ry = 0, rx = 0, rz = 0, sx = 1, sy = 1, sz = 1) { return new T.Matrix4().compose(V3(x, y, z), new T.Quaternion().setFromEuler(new T.Euler(rx, ry, rz, 'YXZ')), V3(sx, sy, sz)); }
+  // ready-made vertices with their own colours and roughness
+  raw(P, N, C, R, I, p = 0) { const n = P.length / 3; this.grow(n); const F = this.F, e = this.m.elements, nm = new T.Matrix3().getNormalMatrix(this.m).elements; let o = this.n * 15; for (let i = 0; i < n; i++, o += 15) { const j = i * 3, x = P[j], y = P[j + 1], z = P[j + 2], a = N[j], b = N[j + 1], d = N[j + 2], u = nm[0] * a + nm[3] * b + nm[6] * d, v = nm[1] * a + nm[4] * b + nm[7] * d, w = nm[2] * a + nm[5] * b + nm[8] * d, l = 1 / (Math.sqrt(u * u + v * v + w * w) || 1); F[o] = e[0] * x + e[4] * y + e[8] * z + e[12]; F[o + 1] = e[1] * x + e[5] * y + e[9] * z + e[13]; F[o + 2] = e[2] * x + e[6] * y + e[10] * z + e[14]; F[o + 3] = u * l; F[o + 4] = v * l; F[o + 5] = w * l; F[o + 6] = C[j]; F[o + 7] = C[j + 1]; F[o + 8] = C[j + 2]; F[o + 9] = R[i]; F[o + 10] = F[o + 11] = 0; F[o + 12] = p; F[o + 13] = x; F[o + 14] = y; } for (const i of I) this.I.push(i + this.n); this.n += n; return this; }
   // box centred on x,z with base at y. bv = chamfer
   box(x, y, z, w, h, d, mat, o = {}) {
     const W = w / 2, D = d / 2, b = Math.min(o.bv ?? 0, W * .95, D * .95, h * .475), P = [], N = [], I = []; const X = [W - b, D - b], H = h / 2, Y = H - b;

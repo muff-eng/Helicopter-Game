@@ -152,10 +152,8 @@ function makeRotor({ n, R, chord, root, dir = 1, tip = 'swept', head, cuff, angs
 }
 const ghostMat = patchUber(new T.MeshStandardMaterial({ vertexColors: true }), {}); ghostMat.colorWrite = false; ghostMat.depthWrite = false;
 
-function human(b, o = {}) { // seated crew member, hips at origin, facing -z
-  const s = o.suit || M(0x5a5d48, .95), v = M(0x3e4133, .9), k = M(0xa87f62, .7, 0, PAT.skin); b.loft([[-.1, .15], [0, .2], [.3, .21], [.5, .2], [.58, .09]].map(q => ({ z: q[0], yb: -q[1] * .62, yt: q[1] * .62, w: q[1], nt: 2.4 })), 12, v, { xf: b.xf(0, 0, 0, 0, -PI / 2) }); const head = b => { b.sph(0, .73, -.02, .115, k, { s: 10, sy: 1.15 }); b.sph(0, .77, .01, .16, o.helm || M(0x4b4e3b, .5), { s: 14, t: 10, sz: 1.12 }); b.sph(0, .755, -.05, .148, M(0x0c0d0e, .1, .4), { s: 12, sy: .62, sz: 1.02 }); if (!o.fp) b.cyl(.09, .68, -.16, .02, .1, MAT.gun, { rz: 1.2 }); }; if (b.hd && !o.fp) b.hd.push([b.m.clone(), head]); else head(b); // heads turn on their own (lively)
-  for (const q of [-1, 1]) { b.pipe([q * .11, 0, -.02], [q * .16, .1, -.46], .085, s, { s: 8, r2: .065 }); b.pipe([q * .16, .1, -.46], [q * .15, -.33, -.62], .06, s, { s: 8, r2: .045 }); b.box(q * .15, -.42, -.68, .1, .1, .27, MAT.black, { bv: .03 }); const H = (q > 0 ? o.hr : o.hl) || [q * .16, .16, -.44], E_ = q > 0 && o.hr || q < 0 && o.hl ? [(q * .25 + H[0]) / 2 + q * .09, (.4 + H[1]) / 2 - .1, H[2] * .42 + .05] : [q * .29, .22, -.16]; b.pipe([q * .23, .47, 0], E_, .055, s, { s: 8 }); b.sph(...E_, .05, s, { s: 8, t: 6 }); b.pipe(E_, H, .046, s, { s: 8, r2: .034 }); b.sph(...H, .046, MAT.black, { s: 8, t: 6 }); b.sph(q * .23, .47, 0, .075, s, { s: 8, t: 6 }); }
-}
+// seated crew member or passenger, hips at the origin, facing -z. o: k outfit, suit and helm materials, hr/hl hand positions, fp the player's own body
+function human(b, o = {}) { Body.sit(b, { ...o, suit: o.suit?.c, helm: o.helm?.c, leg: o.leg }); }
 function crewSeat(b, x, y, z) { b.push(x, y, z); b.box(0, .02, .02, .5, .1, .48, MAT.black, { bv: .03 }); b.box(0, .08, .27, .5, .72, .1, MAT.black, { rx: -.14, bv: .03 }); for (const s of [-1, 1]) { b.box(s * .29, -.02, .1, .05, .75, .55, M(0x3a3d33, .8), { bv: .02 }); b.pipe([s * .2, -.32, -.15], [s * .2, .02, .1], .025, MAT.galv); } b.box(0, .8, .39, .3, .2, .08, MAT.black, { bv: .03 }); for (const s of [-1, 1]) b.box(s * .1, .2, .22, .045, .55, .02, M(0x5b5a45, .9), { rx: -.14 }); b.pop(); }
 
 // ---------- shared assembly ----------
