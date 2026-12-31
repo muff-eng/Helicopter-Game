@@ -358,6 +358,16 @@ These need a cabin, so refurbish the Black Hawk interior first.
 
 Rounds visit several places and pay at each stop. Exchanges bring a second load back. Fragile freight breaks in hard banks, sharp pull-ups and heavy landings.
 
+## Daily contracts
+
+The whole board is replaced every midnight in game time. Contracts you accepted stay yours, and offers you take are topped up during the day.
+
+## Site-404 (spoiler)
+
+A containment facility sits in the far north-west corner of the map and is on no chart. Land on its helipad to put it on your map and open contracts for the Foundation: containment crates, specimen tanks, cells and vaults, breach supplies, task force transport and a few cover stories. At most three are on the board at a time.
+
+The setting (the SCP Foundation, Mobile Task Forces, object classes and emblem) comes from the [SCP Wiki](https://scp-wiki.wikidot.com) community and is used under [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/). The Site-404 material in `06_sites_xscp.js` and `18_zscp.js` is shared under the same license.
+
 ## Building
 
 Source is in `src/`. `npm install && node build.mjs` writes `index.html`.

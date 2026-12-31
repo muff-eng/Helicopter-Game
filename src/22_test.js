@@ -3,7 +3,7 @@ const Testing = {
   MONEY: 5e7, god: 0, ammo: 0, fuel: 0, t: 0, say: '',
   // a separate company that lives only in memory
   start() {
-    this.god = 0; this.ammo = 1; this.fuel = 0; this.say = ''; Career.test = 1; const S = Career.fresh(); S.name = 'Test Flight'; S.money = this.MONEY; S.rep = TIERS[TIERS.length - 1][1]; S.fl.tut = 9; S.ac = []; S.uid = 1; for (const k in CUST) S.stand[k] = 80;
+    this.god = 0; this.ammo = 1; this.fuel = 0; this.say = ''; Career.test = 1; const S = Career.fresh(); S.name = 'Test Flight'; S.scp = 1; S.money = this.MONEY; S.rep = TIERS[TIERS.length - 1][1]; S.fl.tut = 9; S.ac = []; S.uid = 1; for (const k in CUST) S.stand[k] = 80;
     for (const k of ['ch180', ...Object.keys(AIR).filter(k => k !== 'ch180')]) { Career.buy(k, false); const a = S.ac[S.ac.length - 1]; a.mins = 60; a.ap = 1; for (const u of UPG[k]) { (a.own ||= {})[u.id] = 1; if (!isPack(k)) a.up[u.id] = 1; if (u.opt) (a.optb ||= {})[u.opt] = (a.opt ||= {})[u.opt] = 1; } a.hpf = a.arf = 1; const p = perf(a); a.fuel = p.fuelCap; Career.arm(a, 1); } S.active = S.ac[0].uid; for (const k in VEHS) Career.buyVeh(k);
     S.money = this.MONEY; S.ledger = []; S.tot = {}; S.offers = []; Career.restock(); Weather.day = 1; Weather.hour = 10; Weather.set('clear', true);
   },

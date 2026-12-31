@@ -79,7 +79,9 @@ const LOCS = [
   { id: 'hydra', name: 'Hydra Airfield', kind: 'foe', foe: 1, v: 4, x: 19000, z: -15300, r: 150, rx: 340, rz: 140, yaw: .3, desc: 'Captured airfield used by militia transports.' },
   { id: 'locust', name: 'Locust Depot', kind: 'foe', foe: 1, v: 2, x: 14200, z: -20100, r: 120, yaw: 1, desc: 'The militia\'s largest fuel and ammunition dump.' },
   { id: 'gorgon', name: 'Gorgon Citadel', kind: 'foe', foe: 1, v: 6, x: 21300, z: -20800, r: 145, yaw: -.4, desc: 'High command. The most heavily defended place on the map.' },
-  { id: 'kraken', name: 'Kraken Island Fortress', kind: 'foe', foe: 1, v: 1, x: 20500, z: -3600, r: 130, yaw: .6, desc: 'Island fort that shelters the militia\'s warships.' }
+  { id: 'kraken', name: 'Kraken Island Fortress', kind: 'foe', foe: 1, v: 1, x: 20500, z: -3600, r: 130, yaw: .6, desc: 'Island fort that shelters the militia\'s warships.' },
+  // ---- not on any chart until someone lands there ----
+  { id: 'site404', name: 'Site-404', kind: 'scp', sec: 1, x: -20050, z: -22900, r: 190, fuel: 1, mil: 1, yaw: .3, desc: 'Containment facility of the Foundation. Officially it does not exist. Setting by the SCP Wiki community (scp-wiki.wikidot.com), CC BY-SA 3.0.' }
 ];
 // Hostile territory: every offensive contract is fought in here
 const Zone = {
