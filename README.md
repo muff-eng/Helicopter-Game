@@ -138,7 +138,7 @@ The rival of the Hercules: three times its weight, more than three times its pay
 - **Upgrade I, Globe-sprinter** has bigger engines: about 100 knots more top speed and a shorter takeoff.
 - **Upgrade II, FORT** has a longer bay and cockpit, drop tanks and two weapons that run themselves. The laser turret tracks an incoming missile and burns out its seeker, so it flies wide or blows up early. The 23 mm flak turret folds out of the belly against aircraft, helicopters, drones and missiles, never against the ground. `U` holds its fire.
 - **Upgrade III, Offensive Conversion** gives the bay one of three fits, and each takes all the cargo space.
-  - **Drone center**: 25 suicide drones that you fly yourself and 50 loitering munitions, both launched from any distance.
+  - **Drone center**: 25 UD-8 Godray drones that you fly yourself and 50 LM-44 Vesuvius munitions, both launched from any distance.
   - **Munition bay**: a front, a middle and a rear gun on the left side. Every position takes a twin 14.5 mm LR, a 27 mm rapid fire, a GAU-8, a 30 mm or a 40 mm PER. The rear one also takes 90 mm twin cannons or a 155 mm howitzer.
   - **MQ-84K**: a delta wing strike drone. `U` slides it off the ramp, rockets bring it up to speed while its wings and fins unfold, and then you fly it. Its bay holds 2 250 lb bombs and 2 Sidewinders, 4 250 lb bombs, 2 500 lb guided bombs, 6 Hellfires, 4 Mavericks or 4 Sidewinders. `U` again sends it home to the ramp, where the crew loads it again: three more loads ride in the C-17. The AI pilot flies the C-17 meanwhile.
 
@@ -250,7 +250,7 @@ All sound is worked out in code (`src/17_audio.js`), with no recordings. Each ai
 
 People are sculpted in `src/14_body.js` and drawn at three levels of detail. Ground tiles, trees, power-line towers and people are only drawn where the view or the sun's shadow can show them (`Engine.sees` in `src/10_env.js`).
 
-The Seahawk has four wing mounts, set to 4 Hellfires each at the start. Its fits add a bay machine gun, a 46 mm cannon whose rounds follow a locked target, 20 loitering munitions that pick their own targets, or torpedoes. The EWAR fit swaps the hook and cabin for a radome, a target designator and a jammer. The submarine hunter fit swaps them for a dipping sonar and 25 sonobuoys.
+The Seahawk has four wing mounts, set to 4 Hellfires each at the start. Its fits add a bay machine gun, a 46 mm cannon whose rounds follow a locked target, 20 LM-44 Vesuvius munitions that pick their own targets, or torpedoes. The EWAR fit swaps the hook and cabin for a radome, a target designator and a jammer. The submarine hunter fit swaps them for a dipping sonar and 25 sonobuoys.
 
 The Osprey starts with a twin 14.5 mm door gun on the left that takes a third of the bay. Upgrade II adds a rack of 12 Hellfires in the bay, 20 mm cannons on both sides, or a 105 mm howitzer firing out of the ramp with 24 rounds, or 40 with the external racks. Upgrade III adds a tail radar with gunpods, torpedoes with sonobuoys, or gunpods with 250 lb bombs, and keeps the whole bay and the hook.
 
@@ -268,9 +268,9 @@ The cruise missile drops from the belly, unfolds its wings and follows the groun
 
 The CH-180L starts with two optional 12.7 mm gatlings at the ramp. Upgrade I adds a 155 mm howitzer that replaces the bay, lowers through the belly before it fires, moves only 5 degrees and shoves the aircraft backwards (12 rounds); a side 105 mm howitzer (36 rounds) and a side 27 mm cannon, alone or together; or a ramp rack of 48 Hellfires. Upgrade II adds the tall radome, four jamming pods and the longest radar range, with jamming that lasts twice as long. Upgrade III adds 12 vertical launch cells. Each missile splits into four munitions that chase their own targets.
 
-**Remote drones** (Comanche Upgrade II, AC-130 drone pods, C-17 drone center): press `U`, or select them and fire. The AI pilot circles the aircraft in a safe area while you fly each drone from its nose camera, starting about 600 m from the target. Steer with the flight keys, stick or mouse and hit the target: the drone explodes, and the next one starts on the next target. An orange marker stays on the current target, or sits at the edge of the screen and says which way to turn. Hostiles are outlined in red, even behind trees and hills. `K` or a click detonates early, `U` returns to the aircraft, and drones that have not exploded are not used up.
+**UD-8 Godray drones** (Comanche Upgrade II, AC-130 drone pods, C-17 drone center): press `U`, or select them and fire. The AI pilot circles the aircraft in a safe area while you fly each drone from its nose camera, starting about 600 m from the target. Steer with the flight keys, stick or mouse and hit the target: the drone explodes, and the next one starts on the next target. An orange marker stays on the current target, or sits at the edge of the screen and says which way to turn. Hostiles are outlined in red, even behind trees and hills. `K` or a click detonates early, `U` returns to the aircraft, and drones that have not exploded are not used up.
 
-`U` works the mission system: it jams radars in a radar fit and drops a sonobuoy in a submarine hunter fit, and on a Comanche or a Hercules with drone pods it starts a remote drone, or on the Comanche takes over a flying cruise missile. `F` lowers the dipping sonar.
+`U` works the mission system: it jams radars in a radar fit and drops a sonobuoy in a submarine hunter fit, and on a Comanche or a Hercules with drone pods it starts a UD-8 Godray, or on the Comanche takes over a flying cruise missile. `F` lowers the dipping sonar.
 
 The C-17's munition bay fires sideways like the AC-130: fly a left-hand circle, or press `Y` and let the AI pilot fly it. The 40 mm PER fires 90 rounds a minute, reaches further than any other gun and does great damage, but only when it hits directly. The 155 mm howitzer pushes the whole aircraft sideways and has the largest blast of any gun.
 
@@ -296,7 +296,7 @@ The C-17's munition bay fires sideways like the AC-130: fly a left-hand circle, 
 | High intercept | Apache Upgrade I or Comanche | Shoot down recon drones circling far overhead before they finish |
 | Ghost reconnaissance, Coastal radar survey | Comanche without wings | Photograph radar sites without letting one lock on |
 | Corvette strike | Support 8 | Sink missile corvettes before they reach the carrier group |
-| Drone strike command, Ship-launched drone strike | Comanche Upgrade II | Fly remote drones into hostile positions, with a bonus for each drone kill |
+| Drone strike command, Ship-launched drone strike | Comanche Upgrade II | Fly UD-8 Godray drones into hostile positions, with a bonus for each drone kill |
 | Linked submarine hunt | Comanche Upgrade II | Find submarines and have ship drones drop the torpedoes |
 | Bunker breaker, Command ship strike | Comanche cruise missile bay | Break a target only the cruise missile can hurt |
 | Cruise missile trials | Comanche cruise missile bay | Fly the missile by hand through gates and into a target |

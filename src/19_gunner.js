@@ -1,7 +1,7 @@
 // Gunner seat: the player works the guns while an AI pilot flies the aircraft
 const FLY = { // how the pilot flies each weapon: side = broadside circle, face = nose on, tail = tail on, ring = wide circle, run = straight passes
   door: ['side', 280, 95, 26], tw14: ['side', 300, 95, 27], dual20: ['side', 290, 95, 26], c46: ['side', 380, 120, 26], mgun: ['side', 240, 85, 24], ramp: ['tail', 260, 85, 11], how1: ['tail', 620, 150, 9],
-  gat: ['face', 420, 90, 12], rocket: ['face', 520, 100, 12], hell: ['face', 950, 130, 14], how: ['face', 650, 150, 9], tag: ['ring', 700, 170, 28], loit: ['ring', 800, 170, 28], bomb: ['run', 60, 150, 28], b250: ['run', 60, 150, 28], b500: ['run', 60, 190, 28], torp: ['run', 40, 45, 24],
+  gat: ['face', 420, 90, 12], rocket: ['face', 520, 100, 12], hell: ['face', 950, 130, 14], how: ['face', 650, 150, 9], tag: ['ring', 700, 170, 28], loit: ['ring', 800, 170, 28], b250: ['run', 60, 150, 28], b500: ['run', 60, 190, 28], torp: ['run', 40, 45, 24],
   m762: ['side', 230, 80, 25], p7: ['face', 400, 80, 14], p12: ['face', 420, 85, 14], p14: ['face', 430, 85, 14], p20: ['face', 440, 85, 14], mine: ['run', 50, 34, 24], line: ['face', 150, 42, 7], chin: ['face', 620, 120, 14], c50: ['face', 760, 130, 14], inc30: ['face', 560, 115, 14], c27: ['face', 560, 115, 14], x14: ['face', 560, 115, 14], mav: ['face', 1100, 150, 14],
   xm20: ['face', 560, 115, 14], harm: ['face', 1600, 150, 14], aim9: ['face', 1200, 150, 14], harp: ['face', 1700, 90, 14], cruise: ['face', 2400, 170, 14], link: ['ring', 900, 170, 28],
   p16: ['face', 430, 85, 14], p30: ['face', 520, 95, 14], n14: ['face', 480, 90, 14], hyg: ['face', 400, 80, 14],
